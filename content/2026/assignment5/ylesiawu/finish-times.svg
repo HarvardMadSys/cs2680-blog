@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 418" width="680" height="418" role="img" font-family="'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>When v1's Terminal-Bench tasks ended</title>
+<desc>Assignment 5, version 1 on Terminal-Bench: each of 89 tasks plotted at the minute it ended, measured from that task's own start. 29 tasks were solved, 27 of them within 15 minutes and the last at 30 minutes. The 60 unsolved tasks pile up at their own time limits (15, 20 and 30 minutes) and at the agent's 45-minute cap, where 7 tasks ended, none solved.</desc>
+<rect width="680" height="418" fill="#FFFFFF"/>
+<circle cx="30" cy="28" r="6" fill="#8C1515"/>
+<text x="42.0" y="33.0" font-size="15" fill="#3B4147" text-anchor="start" font-weight="400">Solved (29)</text>
+<circle cx="150" cy="28" r="6" fill="#B9BEC6"/>
+<text x="162.0" y="33.0" font-size="15" fill="#3B4147" text-anchor="start" font-weight="400">Not solved (60)</text>
+<text x="656.0" y="33.0" font-size="14" fill="#646A72" text-anchor="end" font-weight="400">One dot per task</text>
+<path d="M293.0 56 V356.0" stroke="#DEE2E7" stroke-dasharray="3 4"/>
+<path d="M458.0 56 V356.0" stroke="#DEE2E7" stroke-dasharray="3 4"/>
+<path d="M623.0 56 V356.0" stroke="#DEE2E7" stroke-dasharray="3 4"/>
+<text x="112.0" y="117.0" font-size="15" fill="#1E2126" text-anchor="end" font-weight="600">Solved</text>
+<path d="M122 121.0 H656" stroke="#DEE2E7"/>
+<circle cx="150.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="150.0" cy="106.5" r="3.5" fill="#8C1515"/>
+<circle cx="150.0" cy="98.5" r="3.5" fill="#8C1515"/>
+<circle cx="150.0" cy="90.5" r="3.5" fill="#8C1515"/>
+<circle cx="150.0" cy="82.5" r="3.5" fill="#8C1515"/>
+<circle cx="150.0" cy="74.5" r="3.5" fill="#8C1515"/>
+<circle cx="161.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="161.0" cy="106.5" r="3.5" fill="#8C1515"/>
+<circle cx="161.0" cy="98.5" r="3.5" fill="#8C1515"/>
+<circle cx="161.0" cy="90.5" r="3.5" fill="#8C1515"/>
+<circle cx="172.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="172.0" cy="106.5" r="3.5" fill="#8C1515"/>
+<circle cx="183.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="183.0" cy="106.5" r="3.5" fill="#8C1515"/>
+<circle cx="194.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="205.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="205.0" cy="106.5" r="3.5" fill="#8C1515"/>
+<circle cx="216.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="216.0" cy="106.5" r="3.5" fill="#8C1515"/>
+<circle cx="227.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="227.0" cy="106.5" r="3.5" fill="#8C1515"/>
+<circle cx="227.0" cy="98.5" r="3.5" fill="#8C1515"/>
+<circle cx="238.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="249.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="260.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="271.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="282.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="293.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<circle cx="458.0" cy="114.5" r="3.5" fill="#8C1515"/>
+<text x="112.0" y="349.0" font-size="15" fill="#1E2126" text-anchor="end" font-weight="600">Not solved</text>
+<path d="M122 353.0 H656" stroke="#DEE2E7"/>
+<circle cx="161.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="161.0" cy="338.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="172.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="194.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="216.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="216.0" cy="338.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="238.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="238.0" cy="338.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="260.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="338.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="330.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="322.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="314.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="306.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="298.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="290.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="282.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="274.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="266.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="258.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="250.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="242.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="234.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="226.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="218.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="210.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="202.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="194.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="186.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="178.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="170.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="293.0" cy="162.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="348.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="348.0" cy="338.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="348.0" cy="330.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="348.0" cy="322.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="359.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="392.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="436.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="458.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="458.0" cy="338.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="458.0" cy="330.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="458.0" cy="322.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="458.0" cy="314.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="458.0" cy="306.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="458.0" cy="298.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="458.0" cy="290.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="458.0" cy="282.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="458.0" cy="274.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="458.0" cy="266.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="568.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="568.0" cy="338.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="623.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="623.0" cy="338.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="623.0" cy="330.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="623.0" cy="322.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="623.0" cy="314.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="634.0" cy="346.5" r="3.5" fill="#B9BEC6"/>
+<circle cx="634.0" cy="338.5" r="3.5" fill="#B9BEC6"/>
+<text x="309.5" y="96.0" font-size="15" fill="#1E2126" text-anchor="start" font-weight="600">27 of 29 solves</text>
+<text x="309.5" y="114.0" font-size="15" fill="#3B4147" text-anchor="start" font-weight="400">within 15 min</text>
+<text x="607.6" y="284.0" font-size="15" fill="#1E2126" text-anchor="end" font-weight="600">7 ran to the cap,</text>
+<text x="607.6" y="302.0" font-size="15" fill="#3B4147" text-anchor="end" font-weight="400">none solved</text>
+<text x="128.0" y="376.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">0</text>
+<text x="293.0" y="376.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">15</text>
+<text x="458.0" y="376.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">30</text>
+<text x="623.0" y="376.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">45</text>
+<text x="392.0" y="402.0" font-size="15" fill="#3B4147" text-anchor="middle" font-weight="400">Minutes from the task's start to its end</text>
+</svg>
