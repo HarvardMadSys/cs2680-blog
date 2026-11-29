@@ -26,7 +26,7 @@ Over the course of Assignments 2 through 5, I learned how to budget a coding age
 
 **Upfront diagnosis.** Starting with v20, Expert investigated the task and made plans restricted to no-edit mode, while Standard was then handed over the investigation results and the plans and made the actual edits. The v20 run solved two previously never solved tasks, but failed to solve six tasks that earlier versions sometimes solved.
 
-**One mistake.** When first implementing Expert diagnosis, the diagnosis turns counted toward the turn cap for mandatory first grading submission, which means the Expert could use up 25 of the 60 turns before the first submission, leaving Standard with fewer turns to make actual edits. To correct this mistake, I moved the diagnosis phase outside the 60 turn budget for first submission while still keeping it inside the 150-turn total turn cap. The revised version solved 18/26 of the leaderboard tasks in its best run. 
+**One mistake.** When first implementing Expert diagnosis, the diagnosis turns counted toward the turn cap for mandatory first grading submission, which means the Expert could use up 25 of the 60 turns before the first submission, leaving Standard with fewer turns to make actual edits. To correct this mistake, I moved the diagnosis phase outside the 60-turn budget for first submission while still keeping it inside the 150-turn total turn cap. The revised version solved 18/26 of the leaderboard tasks in its best run. 
 
 ## 3. Concurrency, cache pressure, and turns per task
 
@@ -34,7 +34,7 @@ Over the course of Assignments 2 through 5, I learned how to budget a coding age
 
 **What I tried next.**
 
-![Assignment 4 local runs on the 25 provided tasks with one server setup (LPM scheduling and a 4 GB host cache), changing only how many tasks were open at once. 12 open: 16 solved, 110.6 min, 5.9 s median reply, 91% cache hits. 16 open: 20 solved, 99.4 min, 8.5 s, 80%. 20 open: 17 solved, 104.1 min, 13.3 s, 66%. All 25 open: 11 solved, 85.8 min, 16 s, 60%.](concurrency.svg "Figure 1. Assignment 4 local runs comparing four concurrency settings with longest-prefix scheduling and a 4 GB host cache.")
+![Assignment 4 local runs on the 25 provided tasks with one server setup (longest-prefix scheduling and a 4 GB host cache), changing only how many tasks were open at once. 12 open: 16 solved, 110.6 min, 5.9 s median reply, 91% cache hits. 16 open: 20 solved, 99.4 min, 8.5 s, 80%. 20 open: 17 solved, 104.1 min, 13.3 s, 66%. All 25 open: 11 solved, 85.8 min, 16 s, 60%.](concurrency.svg "Figure 1. Assignment 4 local runs comparing four concurrency settings with longest-prefix scheduling and a 4 GB host cache.")
 
 With longest-prefix scheduling and a 4 GB host cache, I compared 12, 16, 20, and 25 open tasks. As shown in the figure, having 12 tasks open gave the fastest median replies at 5.9 seconds and the highest cache hit rate at 91%. With 16 tasks open, the agent solved 20 out of 25 tasks, the most among the four settings I tested. Having 25 open finished the full run fastest at 85.8 minutes but with the lowest solve count at 11/25. 
 
