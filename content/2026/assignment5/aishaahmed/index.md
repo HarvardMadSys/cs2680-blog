@@ -66,7 +66,7 @@ These are five investigations, followed by seven smaller findings I wanted to ke
 
 I let the server handle fewer requests at once, expecting the run to finish sooner. It took longer. Where did the time go?
 
-<a class="case-poster" href="#evidence-1"><img src="case1-vanishing-notes.svg" alt="Case 1 poster, The vanishing notes: the KV cache is a whiteboard that fits 391K tokens of notes, with some notes half-erased. 25 agents needed 926K, so they kept erasing each other's notes and rewriting their own from scratch: thrashing. 25 agents: cache reuse 16%, median request 47 s. 8 agents: notes stayed up, cache reuse 93%, median request 2.2 s. Stamp: CLOSED. Links to the evidence pile."></a>
+<a class="case-poster" href="#evidence-1"><img src="case1-vanishing-notes.svg" alt="Case 1 poster, The vanishing notes: the KV cache is a whiteboard that fits 391K tokens of notes, with some notes half-erased. 25 agents needed 926K, so they kept erasing each other's notes and rewriting their own from scratch: thrashing. Real agent runs: 25 agents (F60B2), cache reuse 16%, median request 47 s; 8 agents (s2_ABC), notes stayed up, cache reuse 93%, median request 2.2 s. Stamp: CLOSED. Links to the evidence pile."></a>
 
 ### What I predicted
 
@@ -84,7 +84,7 @@ Later, starting from a different baseline, F60B2, I admitted eight active tasks,
 
 $$391\text{K} \times 0.8 \div {\sim}40\text{K} \approx 8$$
 
-A subsequent controlled replay tested the same 1,112-turn trace at concurrency 25 and eight. Reuse rose from 36.7% to 96.4%, and median request latency fell from 32.7 to 4.7 seconds. The replay omitted tool pauses and used fixed response lengths, so it tested serving behavior rather than complete agent performance.
+A subsequent controlled replay tested the same 1,112-turn trace at concurrency 25 and eight. Reuse rose from 36.7% to 96.4%, and median request latency fell from 32.7 to 4.7 seconds. The replay omitted tool pauses and used fixed response lengths, so it tested serving behavior rather than complete agent performance. The poster shows the real agent runs instead: 16% reuse and a 47.3-second median in F60B2, against 93% and 2.2 seconds in s2_ABC. Those two runs also differed in other harness changes, which is why I lean on the replay for the comparison.
 
 The exact constraint remained open. This hybrid model also used a Mamba-state cache, retaining recurrent state between computations. I hadn’t isolated whether KV capacity or Mamba-state availability was the binding limit.
 
@@ -275,7 +275,7 @@ Every harness carries choices about its model, tasks, and constraints. I’m lea
 
 <p class="scoreline">Final score: Aisha <b>1*</b> : Cases <b>4</b></p>
 
-Several cases are still open
+Several cases are still open.
 
 ## Evidence file {#evidence}
 
@@ -317,7 +317,7 @@ Several cases are still open
 
 | Runs | Version | Result | Turns | Tokens |
 |---|---|---|---|---|
-| b1–b4 | v1.1–v4 | 0/4 | 16, 13, 25, 22 | see table above |
+| b1–b4 | v1.1–v4 | 0/4 | 16, 13, 25, 22 | 124,156; 83,789; 234,382; 229,370 |
 | `saved_runs/t9_v5_run1..3_*` | v5 | 0/3 | 28, 30, 37 | 344,470; 414,088; 442,498 |
 | `saved_runs/t9_v6_run1..3/` | v6 (fingerprint eb6b141af3a0a588) | 0/3 | 31, 35, 28 | 415,420; 496,108; 273,154 |
 | `saved_runs/t9_v7_run1..3/` | v7 (e1c5c2f18f24fdf9) | **3/3** | 41, 37, 34 | 508,254; 544,694; 484,147 |
@@ -362,7 +362,7 @@ Several cases are still open
 
 </div>
 
-<p class="exhibit-cap">SGLang server startup lines. Line 1: baseline server, F60B2 replay job (bench_f60_server_9932.log, line 52). Line 2: MTP server; the log stayed on the cluster, and this line is cut off where the preserved copy ends.</p>
+<p class="exhibit-cap">SGLang server startup lines. Line 1: baseline server, F60B2 replay job (bench_f60_server_9932.log, line 52). The s2_ABC baseline replay in Case 3 ran on an earlier server with the same flags, which logged the same cap: 21 running requests, 108 Mamba states (bench_server_baseline.log, line 47). Line 2: MTP server; the log stayed on the cluster, and this line is cut off where the preserved copy ends.</p>
 
 <p><a class="back-btn" href="#case-3">↑ Back to Case 3</a></p>
 
@@ -422,7 +422,7 @@ Several cases are still open
 
 </div>
 
-<p class="exhibit-cap">Agent trace, A5 smoke3 task 2 (openssl-selfsigned-cert), steps 18–20, as preserved in a Claude Code session log. “…” marks cuts; the throwaway key's base64 lines are removed.</p>
+<p class="exhibit-cap">Agent trace, A5 smoke3 task 2 (openssl-selfsigned-cert), steps 18–20, as preserved in a Claude Code session log. “…” marks cuts; the throwaway key's base64 lines are removed. At step 18, the strict check for <code>BEGIN RSA PRIVATE KEY</code> fails, because the file starts with <code>BEGIN PRIVATE KEY</code> (step 19). At step 20, the agent swaps in a looser <code>grep -c</code> count that passes. The checklist was satisfied, but the requirement wasn’t checked.</p>
 
 <p><a class="back-btn" href="#case-5">↑ Back to Case 5</a></p>
 
