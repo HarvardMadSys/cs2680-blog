@@ -11,17 +11,17 @@ In [the bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html
 
 Staying within the band of problems that these very language models are well-trained on likely takes the best advantage of the fact that models are also constantly in flux, and are chasing increased performance with widely popular harnesses as our own harnesses chase improved performance with widely popular models. Jediah Katz, from SpaceXAI, [spoke about this exact problem in a speaker event](https://www.youtube.com/watch?v=7Y4sbZgBdnc), which is analogous to the [Red Queen Hypothesis](https://en.wikipedia.org/wiki/Red_Queen_hypothesis), a concept from evolutionary biology to which I find many parallels. We now find ourselves trying to create value in a world that is not, and will never be, in homeostasis, as all elements are chasing ever-increasing performance relative to each other.
 
-### Keep it Short
+## Keep It Short
 
 In Assignment 2, I had tried asking AI to generate a prompt for the agent harness itself, and asked it to continue iterating on the prompt as we kept attempting the tests. The AI kept adding more and more instructions to the prompt, and I quickly found myself with over 740 words. I saw the performance was abysmal, and decided to take a look and was dumbfounded by how massive the system prompt had become.
 
-I recalled from lecture that the most effective system prompt instructions usually involve telling agents what NOT to do, so I removed almost all of the prompt and switched it to a series of DO and DO NOT statements focused mostly on what makes this coding-agent environment unique.
+I recalled from lecture that short, explicit DO / DO NOT rules work better than long step-by-step procedures, so I removed almost all of the prompt and switched it to a series of DO and DO NOT statements focused mostly on what makes this coding-agent environment unique.
 
 ![Old ~740-word prompt vs new ~200-word DO/DO NOT prompt](prompt-ablation.svg "Replacing a ~740-word step-by-step prompt with a ~200-word DO / DO NOT prompt improved isort from 4/7 to 7/7.")
 
 In my ablation, on `isort` the shorter prompt went from 4/7 to 7/7 requirements passing (and preserved the Python-Markdown edge case). Allowing agents to act in their best interests helped them resolve situations within the band of how they were trained, and in ways that may be more efficient than the heuristics we might define. I learned that an overly elaborate system prompt may put agents in situations that are seriously out of band with the training information on which they were fine-tuned.
 
-### Enforce Ownership
+## Enforce Ownership
 
 In Assignment 3, one issue I had was that, in trying to design a multi-model harness using powerful and standard models, I found myself running out of money from using the powerful model too much, or running out of time because the standard model never succeeded in solving the problem. When I took a look at what was happening, the issue was that either the standard model never felt like it needed to hand off the problem to the expert model, or the expert model never felt like it ought to hand the problem back to the standard model.
 
@@ -31,7 +31,7 @@ Instead, I switched simply to using the standard model for everything, and using
 
 I learned here that while we humans may have an intuitive sense of when to hand off work, agents may not, even if explicitly prompted to do so. What was rather interesting was that students who were able to implement such a system, according to the student sharing sessions for assignment 3, relied on explicit turn limits to force handoffs, which highlights how AI models, if left to their own devices, are fairly overconfident in their own abilities.
 
-### Avoid Bureaucracy
+## Avoid Bureaucracy
 
 In Assignment 4, I was getting frustrated with how often the models would spend hours on a test only to fail when new hidden tests were added. Even if the model felt sure that it had solved the problem, it probably forgot about a few key requirements in the beginning. To address this, I tried having the model write tests at the very beginning, while the requirements were fresh, before beginning the problem and clouding its judgment with too many context tokens.
 
@@ -39,7 +39,7 @@ In Assignment 4, I was getting frustrated with how often the models would spend 
 
 This was a mistake, however, as the agent could spend an indefinite amount of time just writing tests, and so I actually dropped to 0/26 Assignment 4 tasks passing. If test writing was interrupted, we would end up with tests that could never pass, effectively dooming the run. After several attempts to determine how to allow test writing at the start, I realized that until the model actually tries to get started with the codebase, it will not develop enough intuition to understand what reasonable tests might be. This was another example of how agents work differently from humans: although software engineers are often instructed to embrace [test-driven development](https://en.wikipedia.org/wiki/Test-driven_development), this is not necessarily the case for AI agent harnesses.
 
-### Don't be too fancy
+## Don't Be Too Fancy
 
 Finally, in Assignment 5, I was also blindly trying to use speculative decoding from the lectures when in reality it may not have been a good fit for coding agents on a wide variety of tasks. I took a look at the [Cursor implementation](https://cursor.com/blog/instant-apply) and used SGLang's n-gram flag to enable using the existing code as the draft upon which the target model could act as a verifier.
 
