@@ -54,6 +54,6 @@ This course demonstrated that building an agent harness is far from intuitive. S
 Ultimately, collaboration and brainstorming are where learning really shines. Being social creatures is one of humanity's superpowers, and we would be foolish to forego one of the most critical, powerful, and fun parts of the human experience.
 
 
-## AI use
+## AI Use
 
 I wrote this post myself, but I did use AI to help with spelling mistakes and grammatical errors. The diagrams here were also generated with AI.
