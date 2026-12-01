@@ -195,8 +195,8 @@ limit. In the misses, the median episode left 23 of 40 replies and 89.1 of 120 r
 
 *Figure 3. Budget used by the 12 episodes that missed the site group. Each one ended by the agent's own choice.*
 
-They also skipped the check that would show the group. In at least 9 of the 12 misses, no turn split the pages by
-site. Some misses did look at sites, but at a level where the group does not show. In case 17, Sonnet sliced the
+They also skipped the check that would show the group. In at least 9 of the 12 misses, no turn ran the site split that
+shows the group. Some misses did look at sites, but at a level where the group does not show. In case 17, Sonnet sliced the
 pages by URL shape, by domain and by the year in the URL, each against hardness, and wrote: "No metadata feature
 identifies the hard pages." The year slice touches the planted group (dated pages). Against hardness its signal is
 weak; against accuracy on held-out pages, the same feature shows a 19-point drop.
