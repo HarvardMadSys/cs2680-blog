@@ -1,0 +1,238 @@
+---
+title: "What Should an Agent Remember? Structured Project State vs. Summaries on NL2Repo-Bench"
+date: 2026-12-08
+authors: ["Kojo Acheampong"]
+summary: "Under a 64k-token budget, compacting the history in place of stopping added about 9–10 points of tests passed on NL2Repo-Bench, but a structured project state did no better than a plain free-text summary."
+tags: ["Context-Management", "Agent-Design", "Benchmarks"]
+draft: true
+toc: true
+# cover: "cover.webp"
+---
+
+DRAFT — written for Kojo to rewrite in his own words. Every number comes from `results/` through
+`analysis/summarize.py`, `analysis/probes.py` and `docs/FACTS.md`; `TODO(results)` marks what is filled
+in once the boundary (128k) runs finish.
+
+When a coding agent builds a whole project from a spec, the conversation outgrows any context window long
+before the project is done. Something has to be thrown away. This post tests one answer to *what should
+survive*: a small, structured project state (the spec's requirements with a status each, the design
+decisions, the open work, and facts the harness measures itself) instead of a free-text summary or plain
+truncation.
+
+<!--more-->
+
+## The problem
+
+NL2Repo-Bench gives an agent a natural-language specification (`start.md`) and an empty folder, and grades
+the repository it builds with the original project's hidden test suite. The specs are long (the 17 tasks
+I use run from 4.0k to 16.0k tokens), and the agent works for hundreds of turns. In the paper's runs, Qwen3-235B
+passed 13.8–17.9% of tests on average, and the authors call out two failure patterns: stopping early, and
+not tracking what is left to do. Tool use for task tracking correlated with score (r = 0.71).
+
+That made me ask a narrower question than "which agent is best": **under a fixed per-call context budget,
+does keeping an explicit project state help more than the usual ways of shrinking the context?** If the
+agent loses track of requirements when old turns are dropped, a state that carries them forward should
+help, and it should help most on tasks whose context fills fastest.
+
+**The gap.** NL2Repo's harness (OpenHands-CodeAct) runs with no condenser and truncates history when it
+overflows. Hu et al. found that context compression can *hurt* coding agents on ProgramBench, and nobody
+has tested a requirements-preserving state on repository generation from a spec. So the experiment asks
+whether a structured state beats truncation and a generic summary when everything else is held fixed.
+
+## What I built
+
+![The four arms differ only in what is sent once the budget is reached](context_trace.svg)
+
+All four configurations are the same agent: [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent)
+(bash only, linear history) with the same prompt, tools, model and limits. The prompt is NL2Repo's own
+instruction plus the full `start.md`, so the spec is part of every request in every arm. Before each model
+call, the harness counts the request with the model's own tokenizer and chat template. Below 48k tokens (a 64k budget minus a 16k reply allowance) all four arms run exactly the same
+code: given the same history they send byte-identical requests (an offline test checks this), and real
+runs differ only because sampling is random. They differ only in what happens at the trigger:
+
+| Arm | At 48k input tokens |
+|---|---|
+| **B1 unmodified** | The run ends, as it would on a 64k-context model. The workspace is graded as it is. |
+| **B2 truncate** | Drop the oldest turns until the request is at half the trigger. This is NL2Repo/OpenHands' policy (`condenser=noop`, `enable_history_truncation=true`). |
+| **A generic summary** | One extra call: "summarize the work so far so you can continue from it." Keep the summary and the newest ~12k tokens of turns. |
+| **T project state** | Same trigger, same kept turns and the same one extra call, but the call updates a fixed JSON schema instead of writing prose. |
+
+The project state has two kinds of fields. The model maintains **requirements** (each distinct module,
+class, function or behaviour that `start.md` asks for, with status todo / partial / done / verified and a
+short piece of evidence), **decisions**, and **open work**. The harness maintains, without the model,
+the **files** in the workspace with their line counts and the **last pytest result** found in the
+transcript. On a calibration run, the first update pulled 20 requirements out of the cherry spec, e.g.
+"R16 [todo]: write cache using zlib compression — Bug: zlib.compress doesn't take compresslevel".
+
+The design choice that matters for the comparison: **T and A follow the same code path until the first compaction
+and cost the same one extra call per compaction, with the same 4,096-token output cap.** Any difference between
+them comes from *what* survives, not from more compute.
+
+**Model and serving.** I served Qwen3.6-35B-A3B (NVFP4) myself with SGLang on one RTX PRO 4500 (32 GB),
+reusing my Assignment 4/5 setup, and ran the agents on an EC2 box. My token counter reads exactly 11 tokens
+below the server's prompt count on every call (0.04–0.1%), so the trigger is where I say it is.
+
+## How I evaluated it
+
+- **Tasks.** NL2Repo-Bench at a pinned commit, official grader unchanged. I filtered the 104 tasks by fixed
+  rules (image ≤ 1 GB, spec ≤ 80 KB, no documented grader bugs, an explicit pytest path), shuffled each
+  difficulty tier with seed 2680, and took the first tasks that passed a **grader check**: an empty
+  submission must score ≤ 10%, and the upstream release, where it exists on PyPI, should score near 100%.
+  That check threw out autorccar (an empty folder scores 46%) and two tasks whose images ship the real
+  package in site-packages (the agent could have copied it). I ended with 3 calibration tasks and **14
+  held-out tasks: 8 Easy, 4 Medium, 2 Hard**.
+- **Sandbox.** Each run gets the task's own grading image with `/workspace` emptied (right Python, deps
+  installed, hidden tests gone) and **no network**. One NL2Repo reproduction found a task going from 52 to
+  203 passed tests when the agent could reach the internet.
+- **Limits.** 150 agent steps, 60 minutes, 180 s per command, the same in every arm.
+- **Protocol.** 14 tasks × 4 arms × 3 runs = 168 runs in a seeded random order, 16 at a time on one GPU, so
+  every arm saw the same server load. I froze the protocol in a commit 10 seconds before the first held-out
+  run started, after a 12-run calibration on separate tasks. Only infrastructure failures could be rerun.
+- **Metric.** The official score: tests passed / tests declared, averaged over runs and then over tasks.
+  I compare arms as paired per-task differences with a 95% bootstrap confidence interval over tasks.
+- **Boundary.** B1 vs T on six of the tasks with a 128k budget (96k trigger), 3 runs each.
+
+## Results
+
+The short version: **giving the agent any way to keep going past the budget helps, but the structure of
+what it keeps did not matter.** Over 168 runs:
+
+| | B1 unmodified | B2 truncate | A summary | T state |
+|---|---|---|---|---|
+| Mean tests passed (over 14 tasks) | 38.7% | 43.4% | **49.0%** | 47.3% |
+| Runs that pass every test | 1/42 | 3/42 | 4/42 | 4/42 |
+| Runs that hit the 48k trigger | 90% | 93% | 93% | 90% |
+| Steps per run | 32 | 115 | 110 | 111 |
+| Compactions per run | — | 3.5 | 3.1 | 3.3 |
+| Wall time per run | 17 min | 47 min | 46 min | 47 min |
+
+![Per-task pass rate by arm](pass_by_task.svg)
+
+![Paired differences with 95% bootstrap confidence intervals over the 14 tasks](paired_diffs.svg)
+
+Paired by task (each task's mean over its three runs), with 95% bootstrap confidence intervals:
+
+- **T vs B1: +8.5 points [+1.5, +15.6]**, T ahead on 10 of 14 tasks. The project state clearly beats
+  stopping at the budget. This was the primary hypothesis, and it holds.
+- **T vs A: −1.7 points [−6.8, +2.5]**, 7 wins and 5 losses. The structured state did **not** beat a
+  generic summary; if anything it was slightly worse. This is the comparison that tests the mechanism,
+  and the hypothesis that structure helps beyond summarizing is not supported.
+- **T vs B2: +3.8 points [−2.1, +9.7]**, 8 wins and 4 losses. Ahead of plain truncation on average, but the
+  interval includes zero, so I can't claim it.
+- **A vs B1: +10.3 points [+5.0, +16.3]** — the largest and clearest effect in the study is simply
+  summarizing instead of stopping.
+
+The tiers tell the same story. On the 8 Easy tasks, A averaged 74.5% and T 70.7%; on the 4 Medium tasks,
+T 20.7% and A 19.2%; on the 2 Hard tasks both were at about 6.5%. One Medium task, typing_extensions,
+scored 0 in every run of every arm, so it adds nothing to any comparison.
+
+Some tasks swing wildly from run to run. python-slugify went from 0% to over 70% between runs of the
+same arm (T: 48.4% ± 34.3; B2: 23.2% ± 32.8), which is why I average three runs per task and compare by
+task rather than by run.
+
+### Was the mechanism exercised?
+
+Yes. 90–93% of runs reached the 48k trigger, and the compacting arms compacted three to four times per
+run. B1 hit the trigger at step 34 on average, so without compaction the agent gets under a quarter of the
+150-step budget. About half of the B2, A and T runs ended at a cap rather than by submitting: 11–14 hit
+the step limit and 7–9 the 60-minute limit (the GPU was shared by 16 runs at once). The arms hit the caps
+at the same rate, but it means most runs were still working when they stopped.
+
+### Context pressure
+
+![Effect by context pressure: tasks split by how fast B1 filled its context](pressure.svg)
+
+I pre-registered a split of the tasks by how fast the unmodified agent filled its context (B1's step at
+the trigger: 15 steps for xlrd and voluptuous, over 100 for decouple and coverage_shield, whose agents
+usually finished first). The predicted pattern shows up for T vs B1: +10.0 points on the faster-filling
+half vs +7.1 on the slower half. But the intervals overlap almost entirely ([+0.0, +20.3] vs
+[−2.7, +16.6]), so this is a direction, not a finding. T vs A was +0.3 on the high-pressure half and −3.8
+on the low half: even where context filled fastest, structure only caught up with the summary.
+
+### What it cost
+
+![Input tokens and wall time per run](cost.svg)
+
+The compacting arms used about 4.4× the input tokens of B1 (3.6–3.7M vs 0.85M per run), almost all of it
+from running ~110 steps instead of ~32. T and A cost the same in total, but **T's compaction call is more
+expensive**: 1,319 output tokens and 40 seconds per compaction against A's 563 tokens and 23 seconds,
+because it rewrites the whole JSON state each time. That is 133 s of each T run spent compacting vs 72 s
+for A.
+
+### One level deeper
+
+I logged what the agent did after each compaction:
+
+| per run | B2 truncate | A summary | T state |
+|---|---|---|---|
+| rewrites of files that already existed, per 100 steps after the first compaction | 20.1 | 15.5 | 17.6 |
+| pytest runs | 3.1 | 2.3 | 3.8 |
+| re-reads of `start.md` per 100 steps after the first compaction | 0.05 | 0.02 | 0.14 |
+| compactions followed by fewer passing tests | 3% | 5% | 4% |
+
+Truncation leads to the most rewriting of files the agent had already written (it forgets they exist).
+Both summaries reduce that, but the state, which lists every file with its line count, did not reduce it
+more than the free-text summary. The agent almost never re-reads the spec in any arm because the spec is
+in every request, which hints at why the requirements checklist added little: the information it carries
+forward was never lost in the first place. The one thing T measurably changed was testing: its agents ran
+pytest 65% more often than A's, perhaps because the state shows "last test run" prominently.
+
+### Why didn't structure help?
+
+My best explanations, from the logs:
+
+1. **The spec never leaves the prompt.** I kept `start.md` in every request in every arm, so the
+   requirements the state tracks are always visible anyway. The proposal's premise, that requirements get
+   lost, doesn't apply when the spec is pinned.
+2. **The free-text summary keeps procedure.** A's summaries are the model's own prose (median 239 words);
+   81% of them mention tests and 30% mention failures. T's schema forces short entries (≤ 20–25 words)
+   with a status label, which leaves less room for how things were run and what broke. This is a
+   plausible reason, not one I tested.
+3. **The measured fields were thin.** The agent ran pytest only 2–4 times per run, so at 62% of T's
+   compactions (87 of 140) there was no test result yet for the harness to record.
+
+## Boundary condition (128k budget)
+
+TODO(results): B1 vs T on six tasks with a 96k trigger; does the T−B1 gap shrink when the budget doubles?
+
+## Limitations
+
+- **One model, one scaffold, 14 tasks.** A 14-task bootstrap only detects large effects; a confidence
+  interval that spans zero is inconclusive, not evidence of no effect.
+- **The step and time caps** end many runs before the agent is done, and long runs hit the 60-minute limit
+  more often when the GPU is busy. The caps are equal across arms and the order is shuffled, but they shape
+  what "longer working memory" can buy.
+- **B1 is weak by construction.** Ending at the trigger is what an unmodified harness does on a 64k model,
+  but it also means B1 gets far fewer steps. B2 and A are the fair comparisons for the mechanism.
+- **Grader quirks.** The official grader overlays the agent's files on the image and deletes packaging files
+  but not `*.egg-info`; in calibration one plac run lost every test to a `pkg_resources.VersionConflict`.
+  A submission whose tests hang scores 0 (the official grader has no timeout at all).
+- **Install failures don't zero a run.** The grading image puts `/workspace` on `PYTHONPATH`, so 17 of
+  the 22 runs whose `pip install` failed still scored 61–100%.
+- **The generic summary prompt is one of many.** A stronger summarizer (e.g. OpenHands' structured condenser
+  prompt) would sit between A and T.
+
+## Goals and what changed since the proposal
+
+- **Model:** the proposal used Qwen3-Coder-Next. At 4-bit it is ~45–48 GB, which does not fit one 32 GB GPU,
+  and on my laptop a cold 48k prompt takes 2–2.5 minutes. I switched to Qwen3.6-35B-A3B, which I could
+  already serve and whose model card reports higher SWE-bench and Terminal-Bench scores.
+- **Second baseline:** instead of running the whole OpenHands framework, I reproduced the NL2Repo setup's
+  context policy (truncation) inside the same scaffold, so the comparison is controlled.
+- **Tasks:** 14 held-out tasks (8/4/2) plus 3 calibration, instead of 12 + 6.
+- **Goals:** 75% (working harness with calibration results) reached Dec 1. 100% (the full held-out matrix
+  with repeats, both baselines, the ablation and the 128k boundary): the 64k matrix finished Dec 2 with no
+  infrastructure failures; boundary TODO(results).
+
+## Links
+
+- Code, raw results and figure scripts: TODO(repo URL)
+- Demo: TODO
+
+## AI use
+
+TODO(Kojo): what I delegated to Claude Code (harness code, grader validation, analysis scripts, this draft),
+what I did myself, where it helped, where it misled me and how I caught it (for example: it first set the
+grader timeout as an infrastructure failure, which would have rerun hanging submissions until they passed;
+it mis-stated the freeze time in the pre-registration and corrected it from the commit timestamp), and
+what it cost.
