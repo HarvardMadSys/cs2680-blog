@@ -231,8 +231,6 @@ TODO(results): B1 vs T on six tasks with a 96k trigger; does the T−B1 gap shri
 
 ## AI use
 
-TODO(Kojo): what I delegated to Claude Code (harness code, grader validation, analysis scripts, this draft),
-what I did myself, where it helped, where it misled me and how I caught it (for example: it first set the
-grader timeout as an infrastructure failure, which would have rerun hanging submissions until they passed;
-it mis-stated the freeze time in the pre-registration and corrected it from the commit timestamp), and
-what it cost.
+TODO(Kojo): write this in your own words. The facts (what was delegated, what you decided, where Claude
+Code misled or slipped and how each was caught, and the cost) are collected in the project repo's
+`docs/AI_USE_NOTES.md`.
