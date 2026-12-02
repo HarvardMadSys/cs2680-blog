@@ -10,8 +10,8 @@ toc: true
 ---
 
 DRAFT — written for Kojo to rewrite in his own words. Every number comes from `results/` through
-`analysis/summarize.py`, `analysis/probes.py` and `docs/FACTS.md`; `TODO(results)` marks what is filled
-in once the boundary (128k) runs finish.
+`analysis/summarize.py`, `analysis/probes.py`, `analysis/boundary.py` and `docs/FACTS.md`. Delete this
+paragraph before publishing.
 
 When a coding agent builds a whole project from a spec, the conversation outgrows any context window long
 before the project is done. Something has to be thrown away. This post tests one answer to *what should
@@ -193,7 +193,25 @@ My best explanations, from the logs:
 
 ## Boundary condition (128k budget)
 
-TODO(results): B1 vs T on six tasks with a 96k trigger; does the T−B1 gap shrink when the budget doubles?
+To see whether the project state matters less when the model simply has more room, I reran B1 and T on six
+of the tasks (2 per tier) with the budget doubled to 128k (trigger at 96k), three runs each.
+
+| 6 boundary tasks | B1 @64k | T @64k | B1 @128k | T @128k |
+|---|---|---|---|---|
+| mean tests passed | 12.6% | 26.9% | 20.7% | 31.4% |
+| steps per run | 25 | 118 | 76 | 120 |
+| compactions per run | — | 3.9 | — | 1.2 |
+
+The gap between T and B1 shrank from **+14.3 points [+4.5, +24.8]** at 64k to **+10.7 [+1.9, +19.6]** at
+128k, a change of −3.6 points [−12.1, +1.9]. That is the direction I predicted (more room, less to gain from
+compaction), but the interval includes zero, and most of it comes from one task (jsonlines: +32 → +9).
+The unmodified agent is the one that benefits from the bigger budget: it gets 76 steps instead of 25 before
+it stops.
+
+One deviation from the plan: I ran the 128k phase 8 runs at a time instead of 16, because each 128k
+context needs about twice the GPU cache. The lighter load made T's model calls faster at 128k (17 s vs
+30 s per call) and no 128k run hit the time limit, which favours T at 128k. That pushes the measured
+change toward zero, so the real shrinkage is, if anything, larger than −3.6.
 
 ## Limitations
 
@@ -220,14 +238,16 @@ TODO(results): B1 vs T on six tasks with a 96k trigger; does the T−B1 gap shri
 - **Second baseline:** instead of running the whole OpenHands framework, I reproduced the NL2Repo setup's
   context policy (truncation) inside the same scaffold, so the comparison is controlled.
 - **Tasks:** 14 held-out tasks (8/4/2) plus 3 calibration, instead of 12 + 6.
-- **Goals:** 75% (working harness with calibration results) reached Dec 1. 100% (the full held-out matrix
-  with repeats, both baselines, the ablation and the 128k boundary): the 64k matrix finished Dec 2 with no
-  infrastructure failures; boundary TODO(results).
+- **Goals:** 75% (working harness with calibration results) reached Dec 1. **100% reached Dec 2**: the full
+  held-out matrix (14 tasks × 4 arms × 3 runs) with both baselines and the ablation, plus the 128k boundary,
+  with no infrastructure failures. The 125% goal (a 256k condition) was not attempted.
 
 ## Links
 
-- Code, raw results and figure scripts: TODO(repo URL)
-- Demo: TODO
+- Code, raw results (every run's `result.json`, per-call logs and full trajectories) and the scripts that make
+  every figure: <https://github.com/Mascerade/structured-memory-coding-agents>
+- Demo: `demo/replay.html` in the repository — download and open it in a browser; it replays one task's A and
+  T runs side by side, step by step, with what each kept after every compaction.
 
 ## AI use
 
