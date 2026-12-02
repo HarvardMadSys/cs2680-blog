@@ -235,6 +235,11 @@ change toward zero, so the real shrinkage is, if anything, larger than −3.6.
   the 22 runs whose `pip install` failed still scored 61–100%.
 - **The generic summary prompt is one of many.** A different summarizer could change A's result. OpenHands
   ships a structured condenser whose fields are close to T's, but I found no published evaluation of it.
+- **T replaces the summary rather than adding to it.** T's compaction call returns only the JSON state
+  (requirements, decisions, open work), and the harness adds the file list and the last test result. Nothing
+  in it records what was tried or what is half-done, which A's free-text summary can. So T ≈ A could mean
+  the structure helped about as much as losing that narrative hurt. An arm with both (summary plus state)
+  was not part of the pre-registered study.
 
 ## Goals and what changed since the proposal
 
