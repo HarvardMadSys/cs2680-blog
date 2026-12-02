@@ -27,17 +27,23 @@ NL2Repo-Bench gives an agent a natural-language specification (`start.md`) and a
 the repository it builds with the original project's hidden test suite. The specs are long (the 17 tasks
 I use run from 4.0k to 16.0k tokens), and the agent works for hundreds of turns. In the paper's runs, Qwen3-235B
 passed 13.8–17.9% of tests on average, and the authors call out two failure patterns: stopping early, and
-not tracking what is left to do. Tool use for task tracking correlated with score (r = 0.71).
+not tracking what is left to do. Across nine models, use of the task-tracking tool correlated with score
+(r = 0.71). That is a comparison between models, not evidence that tracking causes the higher scores.
 
 That made me ask a narrower question than "which agent is best": **under a fixed per-call context budget,
 does keeping an explicit project state help more than the usual ways of shrinking the context?** If the
 agent loses track of requirements when old turns are dropped, a state that carries them forward should
 help, and it should help most on tasks whose context fills fastest.
 
-**The gap.** NL2Repo's harness (OpenHands-CodeAct) runs with no condenser and truncates history when it
-overflows. Hu et al. found that context compression can *hurt* coding agents on ProgramBench, and nobody
-has tested a requirements-preserving state on repository generation from a spec. So the experiment asks
-whether a structured state beats truncation and a generic summary when everything else is held fixed.
+**The gap.** Most published comparisons of context strategies come from issue-fixing benchmarks. The
+best known, [The Complexity Trap](https://arxiv.org/abs/2508.21433), found that masking old tool outputs
+matches LLM summaries at about half the cost on SWE-bench Verified, where tool outputs fill most of each
+turn. On ProgramBench, which also builds programs from scratch, [Salle et al.](https://arxiv.org/abs/2610.31778)
+found scores roughly flat across compaction strategies, but summaries silently dropped rules stated only in
+the conversation. NL2Repo's own harness configures no condenser (more on its truncation setting below). I
+found no controlled test of a requirements-preserving state against truncation and a generic summary on
+repository generation from a spec, so the experiment asks whether a structured state beats both when
+everything else is held fixed.
 
 ## What I built
 
@@ -53,7 +59,7 @@ runs differ only because sampling is random. They differ only in what happens at
 | Arm | At 48k input tokens |
 |---|---|
 | **B1 unmodified** | The run ends, as it would on a 64k-context model. The workspace is graded as it is. |
-| **B2 truncate** | Drop the oldest turns until the request is at half the trigger. This is NL2Repo/OpenHands' policy (`condenser=noop`, `enable_history_truncation=true`). |
+| **B2 truncate** | Drop the oldest turns until the request is at half the trigger. This follows OpenHands' conversation-window truncation: keep the system prompt and task plus the most recent turns. OpenHands keeps about half of the events; B2 cuts by tokens. |
 | **A generic summary** | One extra call: "summarize the work so far so you can continue from it." Keep the summary and the newest ~12k tokens of turns. |
 | **T project state** | Same trigger, same kept turns and the same one extra call, but the call updates a fixed JSON schema instead of writing prose. |
 
@@ -227,16 +233,20 @@ change toward zero, so the real shrinkage is, if anything, larger than −3.6.
   A submission whose tests hang scores 0 (the official grader has no timeout at all).
 - **Install failures don't zero a run.** The grading image puts `/workspace` on `PYTHONPATH`, so 17 of
   the 22 runs whose `pip install` failed still scored 61–100%.
-- **The generic summary prompt is one of many.** A stronger summarizer (e.g. OpenHands' structured condenser
-  prompt) would sit between A and T.
+- **The generic summary prompt is one of many.** A different summarizer could change A's result. OpenHands
+  ships a structured condenser whose fields are close to T's, but I found no published evaluation of it.
 
 ## Goals and what changed since the proposal
 
 - **Model:** the proposal used Qwen3-Coder-Next. At 4-bit it is ~45–48 GB, which does not fit one 32 GB GPU,
   and on my laptop a cold 48k prompt takes 2–2.5 minutes. I switched to Qwen3.6-35B-A3B, which I could
   already serve and whose model card reports higher SWE-bench and Terminal-Bench scores.
-- **Second baseline:** instead of running the whole OpenHands framework, I reproduced the NL2Repo setup's
-  context policy (truncation) inside the same scaffold, so the comparison is controlled.
+- **Second baseline:** the proposal planned to reproduce NL2Repo's own context policy inside the same
+  scaffold. Its released config pins OpenHands 0.56 with `condenser = "noop"` and
+  `enable_history_truncation = true`, but in that version an overflow only emits a condensation request,
+  which the no-op condenser ignores, so nothing is actually truncated (from reading the 0.56 source; I did
+  not run it). B2 therefore follows OpenHands' conversation-window truncation instead, still inside the
+  same scaffold, so the comparison stays controlled.
 - **Tasks:** 14 held-out tasks (8/4/2) plus 3 calibration, instead of 12 + 6.
 - **Goals:** 75% (working harness with calibration results) reached Dec 1. **100% reached Dec 2**: the full
   held-out matrix (14 tasks × 4 arms × 3 runs) with both baselines and the ablation, plus the 128k boundary,
