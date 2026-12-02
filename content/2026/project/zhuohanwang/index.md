@@ -2,7 +2,7 @@
 title: "12 of 12 episodes against 0 of 12: agents find the planted cause that comes with a ready check"
 date: 2026-12-02
 authors: ["Zhuohan Wang"]
-summary: "Teams are building AI scientists, but benchmarks rarely show whether an agent found out why something happened. We plant a hidden cause inside real ML training, so the answer is known. In a pre-registered test on eight new cases, the top three models found planted label noise, which comes with a ready check, in 12 of 12 episodes, and a planted site group, which needs a check the agent must build, in 0 of 12. They stopped with budget left: the median miss left 23 of 40 replies and 89 of 120 run-minutes unused."
+summary: "Teams are building AI scientists, but benchmarks rarely show whether an agent found out why something happened. We plant a hidden cause inside real ML training, so the answer is known. In a blind-frozen test on eight new cases, the top three models found planted label noise, which comes with a ready check, in 12 of 12 episodes, and a planted site group, which needs a check the agent must build, in 0 of 12. They stopped with budget left: the median miss left 23 of 40 replies and 89 of 120 run-minutes unused."
 tags: ["evaluation", "benchmarks", "scientific-discovery"]
 draft: false
 cover: "cover.webp"
@@ -21,14 +21,15 @@ We built a test where we know the answer, because we plant it. We plant a hidden
 show the agent the symptom, and let it run its own experiments.
 
 The result in one line: **the agents find the cause that comes with a ready check, and miss the cause that needs a
-check they must invent.** In a pre-registered test on eight new cases, the top three models found planted label
+check they must invent.** In a blind-frozen test on eight new cases (its rules were frozen with a public timestamp
+before anyone opened an outcome), the top three models found planted label
 noise in **12 of 12** episodes and a planted site group in **0 of 12**, with no false alarm. Every episode ended by
 the agent's own choice, and the median miss left more than half of its budget unused. A benchmark that graded only
 the agents' numeric predictions would have passed 10 of the 12 misses. The cause they found is also the one the
 papers name, so we cannot yet say whether the ready check or the familiarity made it easy to find.
 
 **Track.** Research track, agent-side: a benchmark with planted causes, a measurement made with it, and a
-pre-registered test of that measurement.
+blind-frozen test of that measurement.
 
 ## Why discovery is hard to measure
 
@@ -64,7 +65,7 @@ that reads the answers.
 | MLE-bench (Chan et al. 2024), RE-Bench (Wijk et al. 2024), MLGym (Nathani et al. 2025) | Real ML engineering and research tasks | A score, not a cause | Yes | No |
 | LUCA and Treating the symptom (Gogleva et al. 2026a, 2026b), ACED-Bench (Chen et al. 2026), SciGame (Zhao et al. 2026) | Diagnoses a planted fault, or infers a law, in a simulated system | Yes | No | No |
 | Liu (2026) | Decides if a planted return signal exists in simulated finance data | Yes | No | Yes |
-| AI Research World Models (Wang et al. 2026b) | Predicts the measured gain of a given ML experiment; runs no experiments | Yes | Yes | No |
+| AI Research World Models (Wang et al. 2026) | Predicts the measured gain of a given ML experiment; runs no experiments | Yes | Yes | No |
 | **This work** | Finds which of four planted causes acts in a real training pipeline | Yes | Yes | Yes |
 
 The gap: benchmarks with a known answer use simulated worlds, and benchmarks on real systems have no known cause.
@@ -152,7 +153,7 @@ check" go together. We come back to this below.
 
 - **Cause.** A blind reader (Opus 5.5 with a fixed rubric) reads only the final answer and names one of the four
   causes. A second reader from another model family agrees on 66 of 72 answers in the first study and on 24 of 24
-  in the pre-registered test.
+  in the blind-frozen test.
 - **Predictions.** Code checks the three predicted production accuracies against a tolerance: the largest error,
   over the 12 cases, of a script that is told the planted cause and then measures in the sandbox. An episode is **solved** if the
   cause and the predictions are both right.
@@ -173,10 +174,10 @@ dated pages). The top three played each case once: 24 episodes.
 
 ![Grouped bars, in episodes, for Opus 5.5, Sonnet 5.5, GPT-6.1 Terra and all three. Label noise found: 4 of 4, 4 of 4, 4 of 4, 12 of 12. Site group found: 0 of 4, 0 of 4, 0 of 4, 0 of 12.](fig9_v2_found.svg)
 
-*Figure 2. The pre-registered test, all 24 episodes. Cases 15 and 16 planted both causes, so the contrast also
+*Figure 2. The blind-frozen test, all 24 episodes. Cases 15 and 16 planted both causes, so the contrast also
 holds inside the same case.*
 
-| Episodes | Found where planted | 95% interval | False alarms where absent |
+| Episodes | Found where planted | 95% interval (Wilson) | False alarms where absent |
 |---|---|---|---|
 | Label noise | **12 of 12** | 76% to 100% | 0 of 12 |
 | Site group | **0 of 12** | 0% to 24% | 0 of 12 |
@@ -184,7 +185,7 @@ holds inside the same case.*
 Cases with both causes count in both rows. The result held. In the two site-group-only cases, all 6 answers said "no cause". In the two cases with both
 causes, all 6 answers named label noise only. In each of the 8 new cases, the three models gave the same reading.
 Each 12 is 4 cases played by three models, so the unit that matters is smaller: at the level of cases, the site
-group was found in 0 of 4 (95% interval 0% to 49%).
+group was found in 0 of 4 (95% Wilson interval 0% to 49%).
 
 ## Result 2: they stop early
 
@@ -305,7 +306,7 @@ On November 6 we set new tiers:
 - **75%: a validated instrument.** One real world, the shortcut checks passed, six models scored. *Reached.*
 - **100%: the finding, explained one level deeper.** Which experiments the agents ran, a scripted baseline, a
   reproduction of the published effect, and a boundary condition in a second world. *Reached.*
-- **Beyond the plan.** A pre-registered test on new cases: *reached, all 24 episodes.* Follow-ups on the confound:
+- **Beyond the plan.** A blind-frozen test on new cases: *reached, all 24 episodes.* Follow-ups on the confound:
   *F-1 and F-2 ran; the paired control ran and is not read yet.*
 - **125%: vaguer task texts and the hint ladder in the real world.** *Not reached.*
 
@@ -316,7 +317,8 @@ On November 6 we set new tiers:
   timestamps, the full results (every table, the follow-up details, the corrections) and the scripts behind every
   number.
 - **Demo:** an offline replay of saved episodes: what the agent ran, what it skipped, and what it concluded, then
-  the planted cause. It runs on a laptop with no model calls (`python demo/demo_replay.py` in the repository).
+  the planted cause. It runs on a laptop with no model calls (`python demo/demo_replay.py`), and it will be available when the
+  repository opens.
 - **License:** the code is under the MIT License; the text and figures are under CC BY 4.0.
 
 ## AI use
@@ -366,7 +368,7 @@ On November 6 we set new tiers:
 - Qwen Team (2024). Qwen2.5 technical report. arXiv:2412.15115.
 - Sorscher, B., Geirhos, R., Shekhar, S., Ganguli, S., and Morcos, A. S. (2022). Beyond neural scaling laws: Beating
   power law scaling via data pruning. NeurIPS 2022. arXiv:2206.14486.
-- Wang, Z., Liu, Z., Lin, M., et al. (2026b). Language models as AI research world models. arXiv:2610.12235.
+- Wang, Z., Liu, Z., Lin, M., et al. (2026). Language models as AI research world models. arXiv:2610.12235.
 - Wijk, H., Lin, T., Becker, J., et al. (2024). RE-Bench: Evaluating frontier AI R&D capabilities of language model
   agents against human experts. arXiv:2411.15114.
 - Zhao, Y., He, B., Liu, X., and Li, M. (2026). SciGame: Let agents play the scientific discovery games in the real
