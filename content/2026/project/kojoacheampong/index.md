@@ -220,6 +220,39 @@ within 2.2 points of their main-study means. So explanation 2 gets no support: p
 changed nothing measurable, which leaves the pinned spec (explanation 1) as the likelier reason. The
 intervals are wide, though; with 14 tasks, an effect of a few points either way would not show up.
 
+### Follow-up 2 (exploratory): drop the code, not the history
+
+Counting what fills the context explains why neither summary nor state could do much. At the 48k trigger,
+the agent's own file writes (the code inside its heredoc commands) are 54% of the request, and about half of
+those copies are stale because the file was rewritten later; tool outputs are only 8%. So I tried an arm that
+removes exactly that block. At the trigger, **E** replaces the body of every heredoc file write older than
+the newest ~12k tokens with one line, `[omitted by the harness to save context: N lines written to PATH; the
+file is on disk, read it for its current contents]`, and keeps the rest of the history word for word. If
+that brings the request under 36k, there is no summary call; otherwise A's summary follows. (Stripping old
+write bodies is not new: CliffCompaction does it in mini-swe-agent too.) Predictions were written down first
+(`docs/PREREG_E.md`), with A re-run in the same session: 14 tasks × 2 arms × 3 runs = 84 runs, no reruns.
+
+| same session | A summary | E stub old writes |
+|---|---|---|
+| mean tests passed | 46.4% | 40.5% |
+| summary calls per run | 2.83 | 2.02 |
+| seconds in summary calls per run | 67 | 39 |
+| first summary (median step) | 31 | 56 |
+
+The mechanism worked as predicted: each elision freed about 12k tokens, 40% of triggers needed no model call,
+and E made 0.81 fewer summary calls per run [0.50, 1.14]. The pass rate did not follow: **E − A = −6.0 points
+[−14.2, +1.9]**, inconclusive but leaning the wrong way.
+
+The likely reason is a failure mode I had predicted would not happen. In 14 of the 42 E runs the agent
+re-issued one of its old commands as it now appeared, a heredoc whose body was the placeholder line, and so
+overwrote a real source file with one line of text (21 times in all). Most files were rewritten within a few
+steps; six never were. Splitting the runs after the fact, the E runs that never copied the placeholder scored
+47.8% against A's 49.8% on the same tasks, and the ones that did scored 25.8% against 39.7%. That split is
+correlational (a run that is already going badly may be likelier to copy), but it says where the loss is. A
+placeholder that sits where the code used to be looks like code to copy. A safer version would replace the
+whole command with a shell comment, so a copy does nothing, or point to an interface map that the harness
+rebuilds from the files on disk.
+
 ## Boundary condition (128k budget)
 
 To see whether the project state matters less when the model simply has more room, I reran B1 and T on six
@@ -263,6 +296,8 @@ change toward zero, so the real shrinkage is, if anything, larger than −3.6.
   in it records what was tried or what is half-done, which A's free-text summary can. So T ≈ A could mean
   the structure helped about as much as losing that narrative hurt. I tested an arm with both afterwards
   (exploratory, see "Follow-up" above), and it did no better.
+- **E's result is about one placeholder design.** E's placeholder sat inside the agent's own command, and a
+  third of E runs copied it over real files. That tests this placeholder, not eliding old writes in general.
 
 ## Goals and what changed since the proposal
 
