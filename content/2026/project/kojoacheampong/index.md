@@ -320,8 +320,8 @@ change toward zero, so the real shrinkage is, if anything, larger than −3.6.
 
 - Code, raw results (every run's `result.json`, per-call logs and full trajectories) and the scripts that make
   every figure: <https://github.com/Mascerade/structured-memory-coding-agents>
-- Demo: `demo/replay.html` in the repository — download and open it in a browser; it replays one task's A and
-  T runs side by side, step by step, with what each kept after every compaction.
+- Demo: <https://mascerade.github.io/structured-memory-coding-agents/demo/replay.html> (also `demo/replay.html` in the repository, which works offline). It replays one task's A
+  and T runs side by side, step by step, with what each kept after every compaction.
 
 ## AI use
 
