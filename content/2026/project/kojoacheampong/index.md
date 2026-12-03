@@ -243,10 +243,11 @@ The mechanism worked as predicted: each elision freed about 12k tokens, 40% of t
 and E made 0.81 fewer summary calls per run [0.50, 1.14]. The pass rate did not follow: **E − A = −6.0 points
 [−14.2, +1.9]**, inconclusive but leaning the wrong way.
 
-The likely reason is a failure mode I had predicted would not happen. In 14 of the 42 E runs the agent
+The likely reason is a failure mode I had predicted would not happen. In 13 of the 42 E runs the agent
 re-issued one of its old commands as it now appeared, a heredoc whose body was the placeholder line, and so
-overwrote a real source file with one line of text (21 times in all). Most files were rewritten within a few
-steps; six never were. Splitting the runs after the fact, the E runs that never copied the placeholder scored
+overwrote a project file with one line of text (18 times in all; a 14th run did the same to three scratch
+scripts). Most of those files were rewritten within a few steps; three never were. Splitting the runs after
+the fact, the E runs that never copied the placeholder scored
 47.8% against A's 49.8% on the same tasks, and the ones that did scored 25.8% against 39.7%. That split is
 correlational (a run that is already going badly may be likelier to copy), but it says where the loss is. A
 placeholder that sits where the code used to be looks like code to copy. A safer version would replace the
@@ -296,8 +297,8 @@ change toward zero, so the real shrinkage is, if anything, larger than −3.6.
   in it records what was tried or what is half-done, which A's free-text summary can. So T ≈ A could mean
   the structure helped about as much as losing that narrative hurt. I tested an arm with both afterwards
   (exploratory, see "Follow-up" above), and it did no better.
-- **E's result is about one placeholder design.** E's placeholder sat inside the agent's own command, and a
-  third of E runs copied it over real files. That tests this placeholder, not eliding old writes in general.
+- **E's result is about one placeholder design.** E's placeholder sat inside the agent's own command, and in 13
+  of 42 E runs the agent copied it over project files. That tests this placeholder, not eliding old writes in general.
 
 ## Goals and what changed since the proposal
 
