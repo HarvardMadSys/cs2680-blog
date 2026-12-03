@@ -197,6 +197,29 @@ My best explanations, from the logs:
 3. **The measured fields were thin.** The agent ran pytest only 2–4 times per run, so at 62% of T's
    compactions (87 of 140) there was no test result yet for the harness to record.
 
+### Follow-up (exploratory): does T need the summary too?
+
+Explanation 2 suggests T lost the narrative that a summary keeps. So after the main study I added an arm,
+**TS**, that gets both at every compaction: A's summary call and T's state call, sent in parallel from the
+same context, with the summary placed before the state. Everything else is unchanged. I wrote down the
+predictions before running it (`docs/PREREG_TS.md`) and re-ran A and T in the same session as controls, so
+all three arms share the same server and load: 14 tasks × 3 arms × 3 runs = 126 runs (one rerun under the
+infrastructure rule, when a finished workspace failed to copy out). It was decided after seeing the main
+results, so treat it as exploratory.
+
+| same session | A summary | T state | TS state + summary |
+|---|---|---|---|
+| mean tests passed | 46.8% | 47.7% | 46.2% |
+| output tokens per compaction | 617 | 1,280 | 1,936 |
+| seconds per compaction | 26 | 41 | 49 |
+
+TS did not beat the summary alone, **TS − A = −0.6 points [−9.8, +9.8]**, and adding the summary to the
+state did not help the state either, **TS − T = −1.5 [−6.3, +2.9]**. The rerun also reproduced the main
+study's null: T − A came out at +0.9 [−5.7, +10.6] this time, against −1.7 before, and A and T each scored
+within 2.2 points of their main-study means. So explanation 2 gets no support: putting the narrative back
+changed nothing measurable, which leaves the pinned spec (explanation 1) as the likelier reason. The
+intervals are wide, though; with 14 tasks, an effect of a few points either way would not show up.
+
 ## Boundary condition (128k budget)
 
 To see whether the project state matters less when the model simply has more room, I reran B1 and T on six
@@ -238,8 +261,8 @@ change toward zero, so the real shrinkage is, if anything, larger than −3.6.
 - **T replaces the summary rather than adding to it.** T's compaction call returns only the JSON state
   (requirements, decisions, open work), and the harness adds the file list and the last test result. Nothing
   in it records what was tried or what is half-done, which A's free-text summary can. So T ≈ A could mean
-  the structure helped about as much as losing that narrative hurt. An arm with both (summary plus state)
-  was not part of the pre-registered study.
+  the structure helped about as much as losing that narrative hurt. I tested an arm with both afterwards
+  (exploratory, see "Follow-up" above), and it did no better.
 
 ## Goals and what changed since the proposal
 
