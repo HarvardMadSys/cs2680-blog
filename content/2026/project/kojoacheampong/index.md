@@ -190,10 +190,11 @@ My best explanations, from the logs:
 1. **The spec never leaves the prompt.** I kept `start.md` in every request in every arm, so the
    requirements the state tracks are always visible anyway. The proposal's premise, that requirements get
    lost, doesn't apply when the spec is pinned.
-2. **The free-text summary keeps procedure.** A's summaries are the model's own prose (median 239 words);
-   81% of them mention tests and 30% mention failures. T's schema forces short entries (≤ 20–25 words)
-   with a status label, which leaves less room for how things were run and what broke. This is a
-   plausible reason, not one I tested.
+2. **The free-text summary keeps procedure.** When the summary call worked, A's summaries are the model's
+   own prose (median 262 words); 92% of them mention tests and 41% mention failures. T's schema forces short
+   entries (≤ 20–25 words) with a status label, which leaves less room for how things were run and what
+   broke. This is a plausible reason, not one I tested. (The call often did not work; see "A's summary call
+   often returned no summary" under Limitations.)
 3. **The measured fields were thin.** The agent ran pytest only 2–4 times per run, so at 62% of T's
    compactions (87 of 140) there was no test result yet for the harness to record.
 
@@ -218,7 +219,10 @@ state did not help the state either, **TS − T = −1.5 [−6.3, +2.9]**. The r
 study's null: T − A came out at +0.9 [−5.7, +10.6] this time, against −1.7 before, and A and T each scored
 within 2.2 points of their main-study means. So explanation 2 gets no support: putting the narrative back
 changed nothing measurable, which leaves the pinned spec (explanation 1) as the likelier reason. The
-intervals are wide, though; with 14 tasks, an effect of a few points either way would not show up.
+intervals are wide, though; with 14 tasks, an effect of a few points either way would not show up. And I
+found afterwards that TS's summary call returned a command instead of a summary at 58% of its compactions
+(see Limitations), so TS often had no narrative to add. That makes it a weaker test of explanation 2 than
+I meant it to be.
 
 ### Follow-up 2 (exploratory): drop the code, not the history
 
@@ -278,6 +282,16 @@ change toward zero, so the real shrinkage is, if anything, larger than −3.6.
 
 ## Limitations
 
+- **A's summary call often returned no summary.** I found this after every run was done, while adding TS to
+  the demo. The summary request said "reply with the summary only; do not call any tool," but in 49 of A's
+  130 summary calls in the main study (38%, in 26 of the 39 runs that compacted) the model kept working
+  instead and wrote its next bash command. The server passed that text back as the reply, the harness only
+  checked that the reply was not empty, and the command went into the request where the summary belonged,
+  replacing the previous summary. TS's summary call did this 58% of the time. T's state call did not: its
+  reply must parse as JSON, and all 140 parsed on the first try. So the defect works against A, not T, and
+  cannot be why T failed to beat A; T − A compares T with A as it actually ran. T − B1 is unaffected. A fix
+  for a next version is to treat a reply that contains a tool call as a failed summary, retry, and keep the
+  previous summary (`docs/summary_quality.md`, `analysis/summary_quality.py`).
 - **One model, one scaffold, 14 tasks.** A 14-task bootstrap only detects large effects; a confidence
   interval that spans zero is inconclusive, not evidence of no effect.
 - **The step and time caps** end many runs before the agent is done, and long runs hit the 60-minute limit
@@ -320,8 +334,9 @@ change toward zero, so the real shrinkage is, if anything, larger than −3.6.
 
 - Code, raw results (every run's `result.json`, per-call logs and full trajectories) and the scripts that make
   every figure: <https://github.com/Mascerade/structured-memory-coding-agents>
-- Demo: <https://mascerade.github.io/structured-memory-coding-agents/demo/replay.html> (also `demo/replay.html` in the repository, which works offline). It replays one task's A
-  and T runs side by side, step by step, with what each kept after every compaction.
+- Demo: <https://mascerade.github.io/structured-memory-coding-agents/demo/replay.html> (also `demo/replay.html` in the repository, which works offline). It replays one task's A,
+  T and TS runs side by side, step by step, with what each kept after every compaction, and flags each
+  summary call that returned a command instead of a summary.
 
 ## AI use
 
