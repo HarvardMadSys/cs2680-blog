@@ -293,7 +293,12 @@ change toward zero, so the real shrinkage is, if anything, larger than −3.6.
   for a next version is to treat a reply that contains a tool call as a failed summary, retry, and keep the
   previous summary (`docs/summary_quality.md`, `analysis/summary_quality.py`).
 - **One model, one scaffold, 14 tasks.** A 14-task bootstrap only detects large effects; a confidence
-  interval that spans zero is inconclusive, not evidence of no effect.
+  interval that spans zero is inconclusive, not evidence of no effect. T − A could reliably detect (80%
+  power) only a difference of about 7 points or more, so it cannot tell a small benefit of structure from
+  none, though its upper bound does rule out structure adding more than about 2.5 points. Nearly all of the
+  variance in T − A is run-to-run randomness (the same arm on the same task varies by several points), so
+  more runs per task would be the cheapest way to narrow it; T − B1 varies mostly because tasks differ, which
+  only more tasks would fix (`docs/power.md`).
 - **The step and time caps** end many runs before the agent is done, and long runs hit the 60-minute limit
   more often when the GPU is busy. The caps are equal across arms and the order is shuffled, but they shape
   what "longer working memory" can buy.
