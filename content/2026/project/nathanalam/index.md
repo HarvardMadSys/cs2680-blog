@@ -2,49 +2,53 @@
 title: "Smaller Weights, Leaner Harnesses: Local 3D CAD Agents on a Single RTX 4070"
 date: 2026-12-05
 authors: ["Nathan Shiham Alam"]
-summary: "Evaluating five local Ollama models on a single 12 GB RTX 4070 SUPER across the industry-standard MeshCoder and 3DCodeBench benchmarks reveals why 1.58-bit ternary weights and lean ~850-token harnesses outperform heavier 4-bit models and bloated tool surfaces—while exposing exact VRAM, token-budget, and vision-feedback failure modes."
+summary: "A first-principles investigation into running 3D CAD coding agents locally on a single 12 GB RTX 4070 SUPER—comparing five local Ollama models on MeshCoder and 3DCodeBench, dissecting what actually happens inside the harness, and documenting the surprising ways things break."
 tags: ["agent-harness", "3d-cad", "local-inference", "quantization", "benchmarking"]
 cover: "cover.webp"
 coverAlt: "Five local Ollama models on an RTX 4070 SUPER compared across the industry-standard MeshCoder and 3DCodeBench benchmarks."
-coverCaption: "Five local Ollama models running on a single RTX 4070 SUPER (12 GB VRAM) across two industry-standard 3D-code benchmarks: MeshCoder (8,193-point cloud to executable geometry) and 3DCodeBench (text to 3D geometry)."
+coverCaption: "Five local Ollama models running on a single RTX 4070 SUPER (12 GB VRAM) across two industry-standard 3D-code benchmarks: MeshCoder and 3DCodeBench."
 toc: true
 mermaid: true
 draft: false
 ---
 
-## Problem Setup: Why 3D CAD Breaks Standard Coding Agents
+## The Puzzle
 
-Recent frontier demonstrations—such as GPT-Astra and Claude Fable driving Blender through MCP—show that language models can author visually striking 3D scenes. In real mechanical engineering, architecture, and reality-capture workflows, however, those stacks rarely survive contact with production work. Unlike ordinary software engineering, 3D geometry editing combines four unforgiving constraints:
+If you have watched recent demos of frontier language models driving Blender—projects like GPT-Astra or Claude Fable—it is easy to come away thinking that 3D modeling is basically solved. You type a sentence, the model clicks around Blender through an MCP server, and out pops a pretty render.
 
-1. **Metric spatial precision:** Shifting a chair leg by 15 cm or swapping `+Y`-up (glTF/Brush) with `+Z`-up (CAD/engineering) immediately produces floating or inverted geometry.
-2. **Unstructured geometric inputs:** Reality-capture scans and LiDAR/photogrammetry outputs arrive as noisy triangle soups or dense point clouds with thousands of vertices—not clean semantic scene graphs.
-3. **Heavyweight execution overhead:** Driving a full Blender GUI over MCP adds process startup latency, brittle state synchronization, and opaque IPC failures on every mundane edit.
-4. **Strict binary validity:** A single malformed index buffer or NaN vertex invalidates the entire output mesh (scoring `0.0`).
+Then you try to use it for actual work, and the magic evaporates very quickly.
 
-When I tried to move this workflow from cloud frontier APIs onto a single consumer GPU—an **NVIDIA GeForce RTX 4070 SUPER (12 GB VRAM)**—the standard coding-agent stack collapsed immediately. Dropping a local model (`bonsai-2:9b`) into **OpenCode** (a general-purpose coding CLI) scored **0.0 / 100** and hit the **180-second timeout** without emitting a single valid `.glb` file.
+In real engineering, interior design, and reality capture, "looks nice from one camera angle" is not enough. If a table leg is fifteen centimeters off the floor, the simulation breaks. If a script confuses `+Y` up (what glTF and reality-capture tools like Brush use) with `+Z` up (what mechanical engineers use), your desk lamp ends up lying on its side. Worse still, real-world scans do not arrive as tidy lists of named objects; they arrive as messy clouds of tens of thousands of triangles with floating dust and crooked walls. Driving a full desktop copy of Blender over an IPC bridge just to straighten a wall or move a chair is like renting a crane to move a coffee cup—slow, brittle, and expensive.
 
-This project builds and evaluates **`brush-agent`** ([github.com/rush-automations/brush-agent](https://github.com/rush-automations/brush-agent)), a direct **GLB → GLB** 3D coding agent, to answer two systems questions:
-- **Why do smaller-weight local models fail or succeed inside a 12 GB consumer GPU envelope?**
-- **How much of local 3D agent performance comes from the model weights versus the harness around them?**
+So I asked a simple question: **could I get rid of Blender, get rid of cloud APIs, and run a genuinely accurate 3D geometry agent right on my own desk, on a single consumer NVIDIA RTX 4070 SUPER with 12 gigabytes of VRAM?**
+
+The first time I tried it, it was a complete disaster. I took a small local model (`bonsai-2:9b`), plugged it into a standard coding-agent CLI (**OpenCode**), and asked it to do a straightforward 3D edit. It sat there chewing through tokens for three full minutes, hit the 180-second timeout, and never wrote a single valid 3D file. Score: **0.0 out of 100**.
+
+Now, it is very tempting at that moment to shrug and say, "Well, local models are just too dumb for 3D." But whenever something fails that completely, it is worth stopping and looking closely at *why* it failed. Was the model actually incapable of doing high-school coordinate geometry, or had we handed a carpenter a forty-page corporate handbook before asking him to saw a board in half?
+
+This project—built around an open-source **GLB → GLB** 3D coding agent called **`brush-agent`** ([github.com/rush-automations/brush-agent](https://github.com/rush-automations/brush-agent))—is the story of taking that system apart piece by piece, testing five different local models on two recognizable industry-standard 3D benchmarks, and finding out which parts actually mattered and which clever ideas made things worse.
 
 ---
 
-## Why Smaller-Weight Local Models Matter
+## Why Bother With Small Local Models?
 
-Running 3D CAD and reality-capture agents locally on a 12 GB consumer GPU is not just a cost-saving exercise—it changes where 3D agents can be deployed:
+Before getting into the experiments, it is worth asking why anyone should care about squeezing a 3D agent onto a 12-gigabyte gaming card when giant cloud models exist.
 
-- **Data privacy and IP:** Mechanical CAD assemblies, manufacturing fixtures, and scanned commercial interiors are often proprietary; many teams cannot upload raw scans to third-party cloud endpoints.
-- **Zero marginal API cost & offline reliability:** Iterative 3D editing requires dozens of rapid trial-and-error edits per scene. Local inference removes per-token billing, rate limits, and network jitter.
-- **Interactive latency:** On local GPU inference, a well-tuned harness completes a full 3D edit in **12–27 seconds**, beating the **47.1 s** cloud frontier reference (`google/gemini-4-neon` over OpenRouter).
-- **The 12 GB VRAM Squeeze (Weights vs. KV Cache):** On a 12 GB card, total VRAM must simultaneously hold **model weights + KV cache + runtime buffers**. A standard 4-bit quantized 14B model (`qwen2.5-coder:14b`, **9.0 GB** weights) leaves barely 3 GB for KV cache and crashes with `HTTP 500` OOM errors on long multi-turn point-cloud prompts. By contrast, a **1.58-bit ternary model** (`bonsai-2:27b`, **8.3 GB** weights) packs nearly **2× as many parameters into less VRAM**, leaving 3.7 GB of KV-cache headroom and running 100% GPU-resident with zero OOMs.
+The first reason is simple: **real 3D data is often private.** A factory floor scan, an unreleased mechanical part, or a client's commercial interior cannot always be shipped off to a third-party cloud endpoint. If the model runs locally on the workstation, the geometry never leaves the building. The second reason is **economics and feel.** Editing 3D geometry is an iterative, back-and-forth craft. You nudge a shelf, check the clearance, tweak a color, and try again. Paying per token and waiting nearly a minute per cloud round-trip (our `google/gemini-4-neon` reference took **47.1 seconds** for a single task) kills that rhythm. Locally, a tuned setup finishes in **12 to 27 seconds** with zero marginal API cost and no rate limits.
+
+The third reason turned out to be the most interesting systems lesson of the whole project. Think of a 12 GB graphics card as a workbench. You do not just put the model's weights on the table; you also need empty table space for the **KV cache**—the model's working scratchpad as it reads a prompt and writes multi-turn Python scripts. If the weights take up 9.0 gigabytes of a 12-gigabyte table, there is barely room left for the scratchpad.
+
+That is why **1.58-bit ternary weights** (where each parameter is compressed to just $\{-1, 0, +1\}$) change the game on consumer hardware. A standard 4-bit quantized 14-billion-parameter model (`qwen2.5-coder:14b`) occupies **9.0 GB** on disk and in VRAM. Prism ML's ternary **`bonsai-2:27b`** packs **nearly twice as many parameters (27 billion)** into **less space (8.3 GB)**. That 700-megabyte difference—combined with twice the parameter capacity—turned out to be the difference between crashing with out-of-memory errors and sailing through every single benchmark task.
 
 ![Model weight footprint vs MeshCoder accuracy inside 12 GB VRAM](fig_vram_pareto.svg "Model weight footprint (GB) versus MeshCoder score on an RTX 4070 SUPER (12 GB). 1.58-bit ternary weights pack 27B parameters into 8.3 GB—avoiding the KV-cache OOM cliff that hit 4-bit qwen2.5-coder:14b at 9.0 GB.")
 
 ---
 
-## Harness Analysis: OpenCode vs. Lean Native vs. Bloated Tooling
+## Taking the Harness Apart
 
-To isolate what actually governs local 3D agent reliability, I compared three distinct harness designs around the exact same local Ollama server:
+When `bonsai-2:9b` scored zero inside OpenCode, I looked at what OpenCode was actually sending to Ollama on Turn 1. It was roughly **13,000 tokens** of general-purpose software engineering instructions, shell tool schemas, file-patching rules, and multi-agent boilerplate. None of it had anything to do with 3D coordinates, and all of it ate straight into the local model's attention and KV cache before the user's request even began.
+
+So I threw out Blender and threw out the general-purpose CLI, and built a direct **GLB → GLB** Python loop (`brush_agent/native_harness.py`). Every input and output stays in binary glTF 2.0 (`.glb`)—the native format of Brush reality-capture scans—with per-vertex sRGB colors and zero GUI overhead.
 
 ```mermaid
 flowchart LR
@@ -56,52 +60,43 @@ flowchart LR
     E -- "Pass / DONE" --> F["output.glb"]
 ```
 
+The whole idea rests on three straightforward engineering choices. First, **keep the prompt short**: the lean native harness uses roughly **850 tokens** instead of 13,000, a 15× reduction that tells the model just enough about the `+Z`-up coordinate contract and the `MeshBuilder` API to write one self-contained Python script. Second, **measure the world before asking the model to think**: instead of forcing a small model to waste turns writing exploratory scripts just to find out how tall a chair is, a pure-NumPy inspector runs before Turn 1 and hands the model exact meter bounding boxes, connected components, and height-band point-cloud slices as compact JSON. Third, **talk directly to Ollama's serving knobs**: the native client sets `reasoning_effort`, `temperature`, and `max_tokens` explicitly and bypasses local HTTP proxies, so nothing is hidden behind a wrapper.
+
+Wait—if giving the model helpful tools is good, is giving it *even more* tools even better? We tested that too, by accident and then on purpose. Later in development, we added an expressive set of curved sculpting tools (`rounded_box`, `lathe`, `loft`, `sdf_sculpt`, `deform_region`) along with a prompt instruction telling the model to avoid blocky primitives. That expanded the prompt from ~850 tokens to ~1,450 tokens—and gave us a third harness configuration (**Bloated Native**) to compare directly against **OpenCode** and **Lean Native**.
+
 | Harness Design | System Prompt | Turn-1 Geometry Context | Serving & Tool Surface | Empirical Outcome |
 | :--- | :---: | :--- | :--- | :--- |
-| **OpenCode CLI** (general coding agent) | ~13,000 tok | None (agent must shell-explore) | Generic shell/file tools; no direct `reasoning_effort` control | **0.0 / 100** (180 s timeout on local `bonsai-2:9b`) |
-| **Lean Native (`native_harness.py` v5)** | ~850 tok (15× smaller) | Pre-computed JSON bounds, components, and height slices | Minimal `MeshBuilder`, `slice_clusters`, surgical edit ops, direct Ollama `reasoning_effort`/`temperature`/`max_tokens` | **91.5 / 100** on MeshCoder (6/6 pass); **48.8 / 100** on 3DCodeBench; **96.3 / 100** on 20-task ablation suite |
-| **Bloated Native (+`modifiers` / SDF)** | ~1,450 tok | Same Turn-1 JSON | Added `rounded_box`, `lathe`, `loft`, `sdf_sculpt`, `deform_region` + "avoid blocky primitives" rule | **−14.2 pts & 2.9× slower** on 3DCodeBench (`48.8 → 34.6`, `31.7 s → 91.7 s`); triggered API signature crashes on Qwen 14B/7B |
-
-Three harness mechanisms explain almost the entire performance gap:
-
-1. **Prompt & KV-cache compression (~13,000 → ~850 tokens):** Eliminating generic shell/editor tool definitions cuts prefill latency ~15× and preserves KV-cache capacity inside 12 GB VRAM.
-2. **Pre-computed Turn-1 geometric grounding:** Instead of forcing a small model to write exploratory Python scripts just to measure bounding boxes, the harness computes exact meter bounds, connected components, and height-band slices in pure NumPy before Turn 1 and injects them as compact JSON.
-3. **Minimal, crash-proof API surface (avoiding tool-surface bloat):** Adding expressive sculpting primitives (`sdf_sculpt`, `rounded_box`, `loft`) to the default system prompt **hurt** performance across model families. Models spent 2–3× more tokens attempting complex curves and crashed on argument mismatches (`TypeError: sdf_sphere() missing 1 required positional argument: 'r'` on `qwen2.5-coder:14b`; wrong numpy array arguments to `rounded_box()` on `qwen2.5-coder:7b`).
+| **OpenCode CLI** | ~13,000 tok | None (shell exploration) | Generic shell/file tools; no direct `reasoning_effort` | **0.0 / 100** (180 s timeout on local `bonsai-2:9b`) |
+| **Lean Native (v5)** | ~850 tok | Pure-NumPy JSON bounds, components, height slices | Minimal `MeshBuilder`, `slice_clusters`, surgical edit ops, direct Ollama controls | **91.5 / 100** on MeshCoder (6/6 pass); **48.8 / 100** on 3DCodeBench; **96.3 / 100** on 20-task ablation suite |
+| **Bloated Native** | ~1,450 tok | Same Turn-1 JSON | Added `rounded_box`, `lathe`, `loft`, `sdf_sculpt`, `deform_region` | **−14.2 pts & 2.9× slower** on 3DCodeBench (`48.8 → 34.6`, `31.7 s → 91.7 s`); API signature crashes on Qwen |
 
 ---
 
-## Industry-Standard Evaluation Setup
+## How We Measured Everything (Without Making Up Our Own Evals)
 
-To avoid relying on homemade toy tasks, the primary cross-model evaluation uses **two recognizable, peer-reviewed 3D-code benchmarks** constructed directly from official [`YipengGao/3DCode`](https://huggingface.co/datasets/YipengGao/3DCode) assets (`ArmChair`, `CoffeeTable`, `SimpleDesk`, `DeskLamp`, `Sofa`, `LargeShelf`, decoded to clean binary GLB via `@gltf-transform/cli dequantize`):
+It is very easy to fool yourself if you only test your agent on benchmarks you wrote yourself. If I invent a toy cube task and then tune my prompt until the agent aces it, all I have proved is that I can overfit a prompt.
 
-1. **MeshCoder Protocol** (*Dai et al., 2025 — MeshCoder: LLM-Powered Structured Mesh Code Generation from Point Clouds*):
-   - **What it tests:** Grounded 3D reverse-engineering. For each of the 6 official furniture objects, we sample an unstructured **8,193-point surface cloud** from the ground-truth mesh and feed it as `input.glb`. The agent must analyze the raw 3D coordinates and emit executable Python geometry code (`MeshBuilder`) that reconstructs the clean, structured, multi-part mesh in exact meters.
-   - **Tolerance:** Surface F1 tolerance `τ = 0.08 m`.
-2. **3DCodeBench Official** (*Gao et al., 2025 — 3DCodeBench / `YipengGao/3DCode`*):
-   - **What it tests:** Ungrounded text-to-3D code generation. The agent receives **zero input geometry**—only the verbatim official `prompt_description.txt` and `prompt_instruction.txt` from `3DCodeBench`—and must synthesize executable 3D geometry code from scratch, scored directly against the official dequantized `_geo.glb` ground truth.
-   - **Tolerance:** Surface F1 tolerance `τ = 0.10 m` (raw unaligned coordinates, making canonical orientation and unstated proportions strictly penalized).
+So for the core cross-model evaluation, I used **two recognizable, peer-reviewed 3D-code benchmarks** built directly from official [`YipengGao/3DCode`](https://huggingface.co/datasets/YipengGao/3DCode) furniture objects (`ArmChair`, `CoffeeTable`, `SimpleDesk`, `DeskLamp`, `Sofa`, and `LargeShelf`, decoded to clean binary GLB ground truth via `@gltf-transform/cli dequantize`).
 
-In addition, for controlled **serving-parameter and multimodal ablations** (`reasoning_effort`, `max_tokens`, `--vision`, and a single-task `google/gemini-4-neon` cloud reference), we report our 20-task GLB-editing diagnostic suite (`brush-core` / `brush-hard` / `brush-real`, adapting BlenderBench, 3DCodeBench, and MeshCoder editing patterns into Brush's GLB format).
+The first benchmark is the **MeshCoder Protocol** (*Dai et al., 2025 — MeshCoder: LLM-Powered Structured Mesh Code Generation from Point Clouds*). For each of the six official objects, we sample an unstructured **8,193-point surface cloud** from the ground-truth mesh and pass it to the agent as `input.glb`. There are no labels and no clean parts—just 8,193 floating points in space. The agent has to inspect those coordinates and write executable Python geometry code that reconstructs the clean, multi-part 3D object in exact meters (evaluated at surface tolerance $\tau = 0.08\text{ m}$).
 
-### Hardware, Models, and Scoring Protocol
-- **Hardware:** NVIDIA GeForce RTX 4070 SUPER (12,282 MiB VRAM, Driver `610.88`), Windows, Ollama `0.40.19`–`0.40.21`, Python `3.14.3`.
-- **Five Local Models Evaluated (all 100% single-GPU targets):**
-  - `bonsai-2:27b` (8.3 GB, 1.58-bit ternary, Prism ML, `reasoning_effort=none`, `t=0.0`)
-  - `bonsai-2:9b` / `bonsai-2-32k` (3.2 GB, 1.58-bit ternary, Prism ML, `reasoning_effort=low`, `t=0.0`)
-  - `qwen2.5-coder:14b` (9.0 GB, Q4_K_M dense coding model, Alibaba, `t=0.0`)
-  - `qwen2.5-coder:7b` (4.7 GB, Q4_K_M compact coding model, Alibaba, `t=0.0`)
-  - `mimo-v2.6:latest` (6.6 GB, Xiaomi MiMo, `t=0.0`)
-- **Metric:** Strict binary glTF 2.0 validity gate (invalid outputs score `0.0`), followed by 5,000 area-weighted surface samples:
+The second benchmark is **3DCodeBench Official** (*Gao et al., 2025*). Here we take away the point cloud completely. The agent gets **zero input geometry**—only the verbatim official `prompt_description.txt` and `prompt_instruction.txt` from `3DCodeBench`—and has to imagine and code the 3D object from scratch. We score the output directly against the official dequantized `_geo.glb` ground truth in raw, unaligned coordinates ($\tau = 0.10\text{ m}$), which makes this a brutal test of spatial intuition and canonical orientation.
+
+Alongside those two external standards, we also kept a 20-task GLB-editing diagnostic suite (`brush-core`, `brush-hard`, and `brush-real`, adapting BlenderBench, 3DCodeBench, and MeshCoder editing patterns into Brush's format) strictly for controlled serving ablations (`reasoning_effort`, `max_tokens`, and `--vision`) and our cloud reference (`google/gemini-4-neon`).
+
+Everything ran on the exact same machine: an **NVIDIA GeForce RTX 4070 SUPER (12,282 MiB VRAM, driver `610.88`)**, Windows, **Ollama `0.40.19`–`0.40.21`**, and **Python `3.14.3`**, at `temperature=0.0` for determinism. I tested five local Ollama models that all target single-GPU 12 GB deployment: **`bonsai-2:27b`** (8.3 GB, 1.58-bit ternary), **`bonsai-2:9b` / `bonsai-2-32k`** (3.2 GB, 1.58-bit ternary), **`qwen2.5-coder:14b`** (9.0 GB, 4-bit Q4_K_M), **`qwen2.5-coder:7b`** (4.7 GB, 4-bit Q4_K_M), and **`mimo-v2.6:latest`** (6.6 GB).
+
+Every generated mesh first has to pass a **strict binary glTF 2.0 validity gate**—if the file is missing, empty, or has invalid indices, it scores `0.0`. Valid meshes are uniformly sampled at 5,000 area-weighted surface points and scored out of 100:
 
 $$\text{Score} = 100 \times \bigl(0.60 \cdot \text{Surface F1}_{\tau} + 0.25 \cdot \text{3D BBox IoU} + 0.15 \cdot \text{Color Accuracy}\bigr)$$
 
-We also report **valid rate**, **pass rate (≥ 70/100)**, **symmetric Chamfer distance (m)**, and **average wall-clock latency per task (s)**.
+We also log **symmetric Chamfer distance (in meters)**, **pass rate ($\ge 70$)**, and **wall-clock time per task**.
 
 ---
 
-## Results
+## Five Local Models on One RTX 4070 SUPER
 
-### Five Local Models on Industry-Standard Benchmarks (RTX 4070 SUPER)
+Running all five models sequentially on the same GPU produced a remarkably clear picture—and a couple of genuine surprises.
 
 | Local Model (Ollama) | Weight Size & Quant | MeshCoder Score (6 obj) | MeshCoder Valid / Time | 3DCodeBench Score (6 obj) | 3DCodeBench Valid / Time |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -114,99 +109,94 @@ We also report **valid rate**, **pass rate (≥ 70/100)**, **symmetric Chamfer d
 
 ![Five local Ollama models on MeshCoder and 3DCodeBench](fig_multimodel_standard.svg "Cross-model comparison on a single RTX 4070 SUPER (12 GB). Left: On MeshCoder (8,193-point cloud to GLB), 1.58-bit bonsai-2:27b reaches 91.5/100 (6/6 pass, 0.0415 m Chamfer) while 4-bit qwen2.5-coder:14b suffers VRAM OOMs at 9.0 GB. Right: On ungrounded 3DCodeBench (text to GLB), lean ~850-token bonsai-2:27b leads at 48.8/100, while adding curved modifiers drops it to 34.6 and triples latency.")
 
-Three concrete findings emerge from the 5-model sweep:
+Look at what happened on **MeshCoder**. **`bonsai-2:27b`** sailed through all six objects, scoring **91.5 / 100** with a **0.0415 m** mean Chamfer distance in **26.6 seconds per task**. Even the tiny **3.2 GB `bonsai-2:9b`** got 100% valid meshes and averaged **61.1 / 100**.
 
-1. **1.58-bit ternary weights dominate inside 12 GB VRAM:** `bonsai-2:27b` (8.3 GB) achieves **91.5 / 100 (6/6 pass, 0.0415 m mean Chamfer)** on MeshCoder in **26.6 s/task**—and even the tiny **3.2 GB `bonsai-2:9b`** (`61.1 / 100`, 100% valid) beats both 4-bit Qwen models on MeshCoder overall.
-2. **4-bit 14B hits a VRAM/KV-cache OOM cliff on long prompts:** `qwen2.5-coder:14b` (9.0 GB) actually scored **90.0 / 100** on `DeskLamp` and **89.0 / 100** on `LargeShelf` when it stayed in memory, proving its coding quality is strong—but its 9.0 GB weight footprint caused Ollama `HTTP 500` server errors on `ArmChair` and `CoffeeTable` plus a 122 s timeout on `SimpleDesk`, dragging its suite mean down to **29.8 / 100**.
-3. **Grounded geometry (`MeshCoder`) vs. ungrounded imagination (`3DCodeBench`):** Every local model dropped sharply on `3DCodeBench` (best raw score **48.8 / 100**, ~71% yaw-aligned F1@10cm; `qwen2.5-coder:7b` was fastest at `12.0 s/task` with 100% valid GLBs but only `21.5 / 100`). When the agent can measure a point cloud or existing mesh, local models excel; when asked to invent canonical proportions and orientations from text alone, a large gap remains.
+Now look at **`qwen2.5-coder:14b`**, which only averaged **29.8 / 100**. At first glance you might think Qwen 14B is bad at 3D coding. It is not! On the two tasks where it stayed inside VRAM (`DeskLamp` and `LargeShelf`), it scored **90.0** and **89.0**. Its real problem was purely physical: at **9.0 GB** of 4-bit weights, the extra Turn-1 point-cloud JSON pushed it over the 12 GB VRAM edge, causing Ollama to return `HTTP 500` server errors on `ArmChair` and `CoffeeTable` and a timeout on `SimpleDesk`. Meanwhile, `mimo-v2.6` (6.6 GB) spent nearly three minutes per task writing prose without ever producing a valid `.glb` file (`0.0 / 100`).
 
-### Qualitative Visual Comparison: What the Models Actually Built
+On **3DCodeBench** (text only, zero input geometry), every model came back down to earth. The lean ~850-token `bonsai-2:27b` still led at **48.8 / 100** raw (~71% yaw-aligned F1 at 10 cm, `31.7 s/task`), and `qwen2.5-coder:7b` was the speed demon at **12.0 s/task** with 100% valid files (`21.5 / 100`). The lesson is stark: when a local model can *measure* a point cloud or an existing mesh, it is remarkably accurate; when you ask it to invent canonical proportions and orientations out of thin air, there is still a wide gap.
 
-Numbers alone hide *how* 3D agents succeed or fail. Rendering the actual binary `.glb` outputs from the exact same locked 3/4 isometric camera reveals concrete geometric failure modes across all five models:
+---
+
+## Looking at What the Models Actually Built
+
+Tables of Chamfer distances are nice, but in 3D you should never trust a number until you actually look at the object. So I rendered the real `.glb` outputs from the exact same locked 3/4 isometric camera angle and bounding-box scale. The pictures tell stories the numbers completely hide.
 
 ![Rendered MeshCoder GLB reconstructions across local RTX 4070 models](fig_visual_meshcoder.webp "MeshCoder Protocol (8,193-point cloud to executable Python geometry): Ground Truth and Input Point Cloud compared side-by-side against actual rendered GLB outputs from four local RTX 4070 SUPER models.")
 
-- **On MeshCoder (grounded point clouds):** `bonsai-2:27b` faithfully recovers the base, stem, and shade proportions of `DeskLamp` (**98.0 / 100**, `0.025 m` Chamfer), the vertical frame of `LargeShelf` (**91.7 / 100**), and the stepped profile of `Sofa` (**73.9 / 100**). Visually inspecting the other models exposes two subtle failure modes: `qwen2.5-coder:14b` scored `90.0 / 100` on `DeskLamp` by stacking bulbous ellipsoids that overlap the ground-truth volume (highlighting why visual checks complement Chamfer/F1), `bonsai-2:9b` left disconnected floating shelves on `LargeShelf`, and `qwen2.5-coder:7b` collapsed `LargeShelf` into a solid cylinder (`41.1`) yet outperformed `bonsai-2:27b` on `Sofa` (`87.2` vs `73.9`).
+On **MeshCoder**, you can immediately see why `bonsai-2:27b` won: its `DeskLamp` (**98.0**, `0.025 m` Chamfer) has the exact base, stem, and shade proportions, its `LargeShelf` (**91.7**) hits the exact vertical envelope, and its `Sofa` (**73.9**) captures the stepped profile. Yet look closely at `qwen2.5-coder:14b` on `DeskLamp`: it scored **90.0 / 100** by stacking two bulbous ellipsoids that happen to overlap the ground-truth volume—a textbook reminder that geometric overlap metrics can be fooled by blobby approximations. Meanwhile, `bonsai-2:9b` built floating, disconnected shelves on `LargeShelf`, and `qwen2.5-coder:7b` turned `LargeShelf` into a solid black cylinder (`41.1`)—yet unexpectedly beat `bonsai-2:27b` on `Sofa` (**87.2** vs `73.9`).
 
 ![Rendered 3DCodeBench text-to-GLB outputs across five local RTX 4070 models](fig_visual_3dcodebench.webp "3DCodeBench Official (verbatim text prompt to GLB with zero input geometry): Ground Truth compared side-by-side against actual rendered outputs from all five local RTX 4070 SUPER models.")
 
-- **On 3DCodeBench (text-only, zero input geometry):** The renders immediately explain why raw scores sit in the `20–58` range. `qwen2.5-coder:14b` built both `CoffeeTable` (`27.1`) and `SimpleDesk` (`15.4`) **upside-down** with legs pointing straight up into the air; `qwen2.5-coder:7b` flattened `SimpleDesk` into a floor slab with crossed bars (`13.5`); and `bonsai-2:27b` was the only model to consistently produce right-side-up, structurally recognizable furniture across all three rows (a two-tier pedestal `CoffeeTable` at `58.4`, an angled-leg `SimpleDesk` at `40.9`, and an open-front `LargeShelf` at `34.8`), while `mimo-v2.6` produced a clean `SimpleDesk` (`48.3` in `19 s`) on the 50% of tasks where it emitted a valid GLB.
+The **3DCodeBench** renders are even more revealing. Why did `qwen2.5-coder:14b` score `27.1` on `CoffeeTable` and `15.4` on `SimpleDesk`? Look at the middle column: **it built both of them upside-down, with the legs sticking straight up into the air!** `qwen2.5-coder:7b` flattened `SimpleDesk` into a slab with two crossed sticks on the floor (`13.5`). Only `bonsai-2:27b` consistently generated right-side-up, structurally sensible furniture across all three rows—a two-tier pedestal `CoffeeTable` (`58.4`), an angled-leg `SimpleDesk` (`40.9`), and an open-front `LargeShelf` (`34.8`)—while `mimo-v2.6` produced a very clean `SimpleDesk` (`48.3` in `19 s`) on the half of tasks where it actually wrote a valid file.
 
-### Fixed-Model Harness Visual Ablation (`bonsai-2:27b`)
+---
 
-Because `bonsai-2:27b` emerged as the clear leader on the RTX 4070 SUPER, we next held **`bonsai-2:27b` (`reasoning_effort=none`, `t=0.0`) completely fixed** and varied only the harness toolset and prompt across both benchmarks:
+## Holding the Model Fixed: What the Harness Does Visually
+
+Since `bonsai-2:27b` was clearly the best model on the 4070 SUPER, I ran one more controlled experiment: hold **`bonsai-2:27b` (`reasoning_effort=none`, `t=0.0`) completely fixed**, and swap *only* the harness tools and prompts around it.
 
 ![Fixed-model bonsai-2:27b harness visual ablation on MeshCoder](fig_harness_visual_meshcoder.webp "Holding bonsai-2:27b fixed on MeshCoder (8,193-point cloud to GLB) across four harnesses: Bare Python (trimesh), MeshBuilder without Turn-1 scene_inspect, Lean Native (+inspect), and Full + Modifiers.")
 
-- **MeshCoder (`bonsai-2:27b` fixed):** Without `brush_agent` (`Bare Python / trimesh`), the model rotated `DeskLamp` **90° sideways** due to `+Y`-up vs. `+Z`-up confusion (`70.6` in `244 s`) and crashed on `LargeShelf` and `Sofa` (`23.5` mean). Removing Turn-1 `scene_inspect` (`MeshBuilder Only`) dropped the model to **0.0 / 100 (0/3 valid)**—proving that structured Turn-1 geometric bounds and height slices are the single most critical harness ingredient. Adding `scene_inspect` restored upright `DeskLamp` (`95.4` in `31 s`) and `Sofa` (`69.7`), and `Full + Modifiers` reached **84.8 / 100 (3/3 valid)** in `136.6 s` total (`2.8×` faster than Bare Python).
+On **MeshCoder**, the visual progression is dramatic. With **Bare Python (`trimesh`, zero custom tools)**, `bonsai-2:27b` got tangled up in `+Y`-up vs. `+Z`-up coordinates and rendered `DeskLamp` **rotated 90° sideways** (`70.6`, taking 244 seconds), then crashed on `LargeShelf` and failed trying to install PyPI dependencies on `Sofa` (`23.5` mean, `384 s` total). Next, I gave it `MeshBuilder` **without** Turn-1 `scene_inspect`—and it collapsed all the way to **0.0 / 100 (0/3 valid)**. Without pre-computed height slices and bounding boxes on Turn 1, the exact same 27B model could not reconstruct a single object. Turning `scene_inspect` back on immediately restored an upright `DeskLamp` (`95.4` in `31 s`) and a detailed `Sofa` (`69.7`), and enabling the full primitive set reached **84.8 / 100 (3/3 valid)** in just `136.6 s`—**2.8× faster** than Bare Python.
 
 ![Fixed-model bonsai-2:27b harness visual ablation on 3DCodeBench](fig_harness_visual_3dcodebench.webp "Holding bonsai-2:27b fixed on 3DCodeBench (verbatim text to GLB) across four harnesses: Bare Python (trimesh), Lean Native, Full + Modifiers, and Lean + Vision (multimodal PNG loop).")
 
-- **3DCodeBench (`bonsai-2:27b` fixed):** `Bare Python (trimesh)` failed 2 of 3 objects (`17.8` mean, `841 s` total), though it built a clean `SimpleDesk` (`53.3`). `Lean Native` missed the desk legs on `SimpleDesk` (`46.0`), whereas `Full + Modifiers` connected all four angled trapezoidal legs (`40.9`) and achieved **3/3 valid (`47.8` mean)**. Finally, `Lean + Vision` illustrated the exact trade-off of closed-loop PNG feedback on text-only tasks: it lifted `CoffeeTable` to **73.9 / 100** (`0.051 m` Chamfer, crisp pedestal proportions), yet over-corrected `SimpleDesk` on Turn 2 and collapsed its legs into flat stubs (`10.1`).
+On **3DCodeBench**, holding `bonsai-2:27b` fixed exposed a much subtler trade-off. **Bare Python (`trimesh`)** failed on two of three objects (`17.8` mean, burning `841 s`), though it did build a clean `SimpleDesk` (`53.3`). **Lean Native** built `SimpleDesk` (`46.0`) as a floating tabletop and lower shelf with **no legs**, whereas **Full + Modifiers** connected all four angled trapezoidal legs (`40.9`) and hit **3/3 valid (`47.8` mean)**. And **Lean + Vision** (feeding a 256×256 rendered preview PNG back to the model) showed both sides of visual feedback in one strip: on `CoffeeTable`, seeing its own render lifted `bonsai-2:27b` to **73.9 / 100** (`0.051 m` Chamfer, clean symmetrical pedestals), while on `SimpleDesk` a Turn-2 visual rewrite over-corrected and collapsed the legs into tiny stubs (`10.1`).
 
-### Controlled Harness & Serving Ablations (Including Negative Results)
+---
+
+## Things That Backfired (Negative Results & Ablations)
+
+Some of the most useful lessons came from ideas that sounded smart on paper and failed when I measured them.
 
 ![Controlled harness and serving ablations showing gains vs negative results](fig_harness_anatomy.svg "Score deltas across six controlled ablations. Prompt compression (+96.3) and domain-agnostic point-cloud slicing (+88.2) delivered massive gains, while tool-surface bloat (−14.2), multimodal --vision PNGs (−0.1, 2.1× slower), and capped reasoning tokens (−31.4, 5.8× slower) all hurt.")
 
 ![Serving-parameter and harness Pareto frontier on RTX 4070 SUPER](fig_pareto_latency.svg "Serving-parameter Pareto frontier across our 20-task diagnostic suite and cloud reference. Disabling reasoning on bonsai-2:27b hits 96.3/100 in 19.3 s/task—2.4× faster than cloud gemini-4-neon (47.1 s) and 5.8× faster than reasoning_effort=low.")
 
-Four negative results directly shaped the final system:
+First, **more tools can hurt.** Expanding the default prompt on the full 6-object `3DCodeBench` sweep with curved modifiers and SDF sculpting (`rounded_box`, `lathe`, `loft`, `sdf_sculpt`) dropped `bonsai-2:27b` from **48.8 → 34.6** and made it **2.9× slower** (`31.7 s → 91.7 s/task`), because the model kept reaching for elaborate curved primitives that timed out or drifted. On `qwen2.5-coder:14b` and `7b`, those extra primitives directly triggered signature crashes (`sdf_sphere()` and `rounded_box()` `TypeError`s).
 
-- **Tool-Surface Bloat Hurt Both Speed and Accuracy (−14.2 pts, 2.9× slower):** Expanding `native_harness.py` with curved modifiers (`rounded_box`, `lathe`, `loft`, `sdf_sculpt`) dropped `bonsai-2:27b` on official `3DCodeBench` from **48.8 → 34.6** and inflated runtime from **31.7 s → 91.7 s/task**, while causing signature-error crashes on `qwen2.5-coder:14b` and `7b`.
-- **The Token-Budget Cliff (Exp 8 — −31.4 pts, 5.8× slower):** Running `bonsai-2:27b` with `reasoning_effort="low"` and `max_tokens=2048` dropped score from **96.4 → 65.0** and burned **743.1 s** (vs `127.8 s` at `none`), because hidden reasoning traces exhausted the 2,048-token cap before emitting complete Python code. Notably, optimal `reasoning_effort` flips by model size: `bonsai-2:9b` *needed* `low` (`69.0 → 82.4`), whereas `bonsai-2:27b` achieved **96.3 / 100 (20/20 pass)** in **19.3 s/task** at `reasoning_effort="none"`.
-- **Multimodal `--vision` Feedback Doubled Latency for Zero Gain (Exp 15 — −0.1 pts, 2.1× slower):** Feeding 256×256 2×2 preview PNGs back to `bonsai-2:27b` slowed runs from **74.5 s → 154.9 s** while scoring **95.2 vs 95.3**, because exact Turn-1 JSON meter bounds already carry higher spatial precision than low-resolution renders.
-- **Room-Only Domain Assumption Failure (MeshCoder Before — 3.2 / 100):** Assuming every dense triangle soup was a room scan (`fastpass`) scored **3.2 / 100 (1/6 valid)** on unseen `MeshCoder` objects before generalizing to `inspect_point_cloud` + `slice_clusters` (**91.5 / 100**, 6/6 pass).
-- **Where Cloud Frontier Still Wins:** On `blenderbench_side_tables`, `google/gemini-4-neon` (OpenRouter + OpenCode) scored **99.7 / 100** in `47.1 s` versus **87.5 / 100** for `bonsai-2:27b` (`none`, `13.3 s`)—though `bonsai-2:27b` with `reasoning_effort="low"` tied it at **99.7 / 100** in `33.6 s`.
+Second, **reasoning tokens have a sharp cliff—and optimal effort flips with model size.** On the 9B model (`bonsai-2:9b`), turning on `reasoning_effort="low"` was essential, lifting `brush-core` from `69.0 → 82.4` and reaching `87.8 / 100` across 20 tasks. On the 27B model, however, extra thinking tokens bought almost nothing while slowing runs down **5.8×**. Worse, when I ran `bonsai-2:27b` with `reasoning_effort="low"` under a `max_tokens=2048` cap (Exp 8), the model spent its entire 2,048-token budget inside its hidden reasoning trace and died before emitting valid Python—crashing `brush-hard` from **96.4 → 65.0** and burning **743.1 s**. Turning reasoning *off* (`reasoning_effort="none"`, `t=0.0`) on `bonsai-2:27b` hit **96.3 / 100 (20/20 pass)** in **19.3 s/task**—2.4× faster than the `google/gemini-4-neon` cloud reference (`47.1 s`).
 
-{{< collapse summary="Per-object MeshCoder & 3DCodeBench task breakdown across all 5 local models" >}}
+Third, **always-on `--vision` doubled latency for zero gain on grounded edits.** On `brush-core` (Exp 15), feeding 256×256 preview PNGs back to `bonsai-2:27b` doubled wall-clock time (`74.5 s → 154.9 s`) while scoring **95.2 vs. 95.3**. When Turn 1 already gives the model exact meter coordinates as JSON, a tiny PNG adds prefill cost without adding precision.
+
+Fourth, **hidden domain assumptions break generalization.** My earliest harness assumed every dense triangle soup was a room scan (`fastpass`). On unseen single-object `MeshCoder` point clouds, that assumption scored **3.2 / 100 (1/6 valid)** until I replaced it with domain-agnostic `inspect_point_cloud` and `slice_clusters` (**91.5 / 100**, 6/6 pass).
+
+And finally, **cloud frontier models still hold an edge on tight ungrounded layouts.** On `blenderbench_side_tables`, `google/gemini-4-neon` scored **99.7 / 100** (`47.1 s`) compared to **87.5 / 100** for `bonsai-2:27b` at `reasoning_effort="none"` (`13.3 s`)—though turning on `reasoning_effort="low"` let `bonsai-2:27b` tie **99.7 / 100** in `33.6 s`.
+
+{{< collapse summary="Per-object MeshCoder & 3DCodeBench numbers across all 5 local models" >}}
 
 **MeshCoder Protocol (8,193-pt cloud → GLB, 6 official objects):**
 - `bonsai-2:27b` (8.3 GB): `ArmChair` 91.5 · `CoffeeTable` 93.9 · `SimpleDesk` 99.7 · `DeskLamp` 98.0 · `Sofa` 73.9 · `LargeShelf` 91.7 → **Mean 91.5** (159.8 s)
 - `bonsai-2:9b` (3.2 GB): `ArmChair` 34.0 · `CoffeeTable` 79.7 · `SimpleDesk` 66.2 · `DeskLamp` 66.9 · `Sofa` 32.2 · `LargeShelf` 87.7 → **Mean 61.1** (486.1 s)
-- `qwen2.5-coder:7b` (4.7 GB): `ArmChair` 0.0 (empty mesh) · `CoffeeTable` 84.0 · `SimpleDesk` 28.5 · `DeskLamp` 0.0 (`rounded_box` TypeError) · `Sofa` 87.2 · `LargeShelf` 41.1 → **Mean 40.1** (185.5 s)
+- `qwen2.5-coder:7b` (4.7 GB): `ArmChair` 0.0 · `CoffeeTable` 84.0 · `SimpleDesk` 28.5 · `DeskLamp` 0.0 (`rounded_box` TypeError) · `Sofa` 87.2 · `LargeShelf` 41.1 → **Mean 40.1** (185.5 s)
 - `qwen2.5-coder:14b` (9.0 GB): `ArmChair` 0.0 (HTTP 500 OOM) · `CoffeeTable` 0.0 (HTTP 500 OOM) · `SimpleDesk` 0.0 (timeout) · `DeskLamp` 90.0 · `Sofa` 0.0 (`sdf_sphere` TypeError) · `LargeShelf` 89.0 → **Mean 29.8** (865.4 s)
-- `mimo-v2.6` (6.6 GB): 0/6 valid GLBs (emitted prose/reasoning without writing valid `./output.glb`) → **Mean 0.0** (1076.0 s)
+- `mimo-v2.6` (6.6 GB): 0/6 valid GLBs → **Mean 0.0** (1076.0 s)
 
 **3DCodeBench Official (verbatim text → GLB, raw unaligned, 6 official objects):**
 - `bonsai-2:27b` (lean ~850 tok): `ArmChair` 40.2 · `CoffeeTable` 73.7 · `SimpleDesk` 43.6 · `DeskLamp` 77.3 · `Sofa` 24.6 · `LargeShelf` 33.5 → **Mean 48.8** (190.4 s)
 - `bonsai-2:27b` (+modifiers bloat): `ArmChair` 0.0 (timeout) · `CoffeeTable` 58.4 · `SimpleDesk` 40.9 · `DeskLamp` 41.4 · `Sofa` 32.1 · `LargeShelf` 34.8 → **Mean 34.6** (550.3 s)
-- `qwen2.5-coder:14b` (9.0 GB): `ArmChair` 24.6 · `CoffeeTable` 28.9 · `SimpleDesk` 31.8 · `DeskLamp` 31.4 · `Sofa` 27.6 · `LargeShelf` 35.9 → **Mean 30.0** (307.8 s)
-- `qwen2.5-coder:7b` (4.7 GB): `ArmChair` 18.8 · `CoffeeTable` 17.5 · `SimpleDesk` 26.8 · `DeskLamp` 21.1 · `Sofa` 18.0 · `LargeShelf` 26.8 → **Mean 21.5** (71.7 s)
+- `qwen2.5-coder:14b` (9.0 GB): `ArmChair` 24.6 · `CoffeeTable` 27.1 · `SimpleDesk` 15.4 · `DeskLamp` 37.9 · `Sofa` 30.8 · `LargeShelf` 44.5 → **Mean 30.0** (307.8 s)
+- `qwen2.5-coder:7b` (4.7 GB): `ArmChair` 18.8 · `CoffeeTable` 17.9 · `SimpleDesk` 13.5 · `DeskLamp` 22.8 · `Sofa` 17.6 · `LargeShelf` 38.4 → **Mean 21.5** (71.7 s)
 - `mimo-v2.6` (6.6 GB): `ArmChair` 34.6 · `CoffeeTable` 0.0 · `SimpleDesk` 48.3 · `DeskLamp` 0.0 · `Sofa` 0.0 · `LargeShelf` 42.5 → **Mean 20.9** (677.9 s)
-- `bonsai-2:9b` (3.2 GB): `ArmChair` 0.0 · `CoffeeTable` 15.4 · `SimpleDesk` 31.5 · `DeskLamp` 0.0 · `Sofa` 37.8 · `LargeShelf` 39.6 → **Mean 20.7** (495.9 s)
+- `bonsai-2:9b` (3.2 GB): `ArmChair` 0.0 · `CoffeeTable` 15.4 · `SimpleDesk` 31.5 · `DeskLamp` 0.0 · `Sofa` 30.4 · `LargeShelf` 46.9 → **Mean 20.7** (495.9 s)
 
 {{< /collapse >}}
 
 ---
 
-## Limitations & Threats to Validity
+## Limitations, What Changed Since the Proposal, and Where We Landed
 
-- **6-object external sample size:** While every external object uses verbatim official `3DCodeBench` prompts and dequantized ground-truth meshes, 6 furniture categories do not cover organic shapes, mechanical assemblies with tight CAD tolerances, or full architectural buildings.
-- **Unaligned text-to-3D scoring:** Official `3DCodeBench` prompts do not always pin canonical yaw or exact meter dimensions, so raw unaligned F1 penalizes valid 90°-rotated reconstructions (yaw-aligned F1@10cm on `bonsai-2:27b` is ~71% vs. 48.8 raw).
-- **Single-task cloud baseline & deterministic runs:** `google/gemini-4-neon` was measured on a single reference task (`47.1 s`, `99.7 / 100`) due to API budget; local runs used `temperature=0.0` for determinism, so multi-seed variance is not reported.
-- **Ollama KV-cache configuration:** `qwen2.5-coder:14b`'s `HTTP 500` OOMs occurred at Ollama's default context/KV settings inside 12 GB VRAM; aggressively lowering `num_ctx` or using Q8_0 KV-cache quantization might recover its validity rate at the cost of shorter multi-turn history.
+To be honest about the boundaries of these results: six official furniture categories do not cover organic sculptures, tight-tolerance mechanical gears, or whole multi-story buildings. Raw unaligned scoring on `3DCodeBench` strictly penalizes valid 90°-rotated reconstructions (yaw-aligned F1 on `bonsai-2:27b` is ~71% vs. 48.8 raw). Due to API budget, our cloud baseline (`google/gemini-4-neon`) was measured on a single reference task rather than all external objects, and all local runs used `temperature=0.0` for repeatability rather than multi-seed variance bands. Also, `qwen2.5-coder:14b`'s `HTTP 500` OOMs happened at Ollama's default KV-cache settings; aggressively shrinking `num_ctx` or quantizing the KV cache to Q8_0 could likely recover its validity at the cost of shorter multi-turn memory.
 
----
+Looking back at my original proposal, every milestone target—the **75% goal** (functional GLB mesh interface, iterative agent loop, and interactive Mini Brush Studio demo), the **100% goal** (multi-task benchmark suite, baselines, and ablations across five local models), and the **125% goal** (zero-shot transfer to unseen `MeshCoder` point clouds at 91.5 / 100 and a 5.8× latency reduction)—was reached.
 
-## Proposal Goals Reached & Scope Changes
-
-| Proposal Target | Original Scope | Outcome |
-| :--- | :--- | :--- |
-| **75% Goal** | Core 3D mesh interface + functional iterative agent loop | **Reached** — Pure-NumPy GLB → GLB toolkit (`brush-agent`), `native_harness.py`, and Mini Brush Studio web demo. |
-| **100% Goal** | Multi-task benchmark suite + baseline evaluations | **Reached** — Five local Ollama models evaluated on industry-standard `MeshCoder` and `3DCodeBench`, plus OpenCode & cloud baselines and 15+ controlled ablations. |
-| **125% Goal** | Zero-shot transfer to unseen meshes + latency optimizations | **Reached** — 91.5 / 100 (6/6 pass) zero-shot on unseen `MeshCoder` point clouds and 5.8× latency reduction (`19.3–26.6 s/task` on RTX 4070 SUPER). |
-
-### Substantive Pivots Since the Proposal
-1. **72B multi-GPU → 5 local models on one 12 GB RTX 4070 SUPER:** Shifted focus to smaller-weight local models (`3.2–9.0 GB`), uncovering the 1.58-bit ternary vs. 4-bit KV-cache headroom advantage.
-2. **Blender MCP → Direct binary GLB → GLB:** Removed Blender completely to eliminate GUI/IPC overhead and match Brush's native format.
-3. **Hausdorff + normal consistency → Validity-gated Surface F1 + BBox IoU + Color + Chamfer:** Replaced raw Hausdorff distance (which explodes on single scan outlier vertices) with area-weighted Surface F1 and symmetric Chamfer distance.
-4. **Always-on vision loop → Turn-1 JSON geometry first:** Exp 15 showed exact JSON bounds outperform 256×256 PNG feedback on both speed (2.1× faster) and precision.
+At the same time, four big things changed once reality pushed back. Instead of tuning for a 72B cloud or multi-GPU model, I pivoted to **smaller-weight local models (3.2–9.0 GB)** on a single 12 GB RTX 4070 SUPER, which uncovered the 1.58-bit vs. 4-bit KV-cache story. I dropped **Blender MCP** entirely in favor of direct **binary GLB → GLB** Python execution. I replaced raw **Hausdorff distance and normal consistency** (which explode on a single floating reality-capture vertex) with validity-gated **Surface F1, 3D BBox IoU, Vertex-Color Accuracy, and symmetric Chamfer distance**. And instead of running an image encoder and renderer on every single step as proposed, I moved to **Turn-1 structured JSON geometry** with opt-in vision, because the data showed JSON was faster and more precise on grounded tasks.
 
 ---
 
-## Reproducing the Results
+## Reproducing Everything
 
-All code, external benchmark builders, raw JSON logs (`.brush-bench-cache/`), multi-model runner (`scripts/run_standard_evals.py`), and figure generator (`scripts/generate_figures.py`) live in [`github.com/rush-automations/brush-agent`](https://github.com/rush-automations/brush-agent):
+All code, benchmark builders, raw JSON logs (`.brush-bench-cache/`), multi-model and harness sweep scripts, and figure/render generators live in [`github.com/rush-automations/brush-agent`](https://github.com/rush-automations/brush-agent):
 
 ```bash
 git clone https://github.com/rush-automations/brush-agent.git
@@ -219,13 +209,15 @@ ollama pull bonsai-2:9b
 ollama pull qwen2.5-coder:14b
 ollama pull qwen2.5-coder:7b
 
-# Run the 5-model MeshCoder & 3DCodeBench sweep and regenerate all SVG/PNG figures
+# Run the 5-model sweep, fixed-model harness sweep, and regenerate all charts & 3D renders
 uv run python scripts/run_standard_evals.py
+uv run python scripts/run_harness_ablation_visuals.py
 uv run --with matplotlib --with pillow python scripts/generate_figures.py --out-dir docs/figures
+uv run --with matplotlib --with pillow python scripts/render_visual_comparisons.py
 ```
 
 ---
 
 ## AI Use
 
-I designed the `brush-agent` architecture, configured and ran all local RTX 4070 SUPER and external benchmark sweeps, and analyzed the harness and VRAM failure modes. I used AI coding assistants (Claude Code / Antigravity) to help implement geometry utilities, automate the multi-model benchmark runner and matplotlib figure scripts from raw JSON logs, and refine the prose of this write-up. Every reported number is read programmatically from the raw JSON outputs in `.brush-bench-cache/`.
+I designed the `brush-agent` architecture, ran all local RTX 4070 SUPER and external benchmark sweeps, and diagnosed the VRAM, coordinate, and harness failure modes. I used AI coding assistants (Claude Code / Antigravity) to help implement geometry utilities, automate the benchmark and plotting/rendering scripts from raw JSON logs, and refine the prose of this write-up. Every number and rendered image in this post comes directly from the raw JSON outputs and `.glb` files in `.brush-bench-cache/`.
