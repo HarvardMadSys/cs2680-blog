@@ -120,6 +120,18 @@ Three concrete findings emerge from the 5-model sweep:
 2. **4-bit 14B hits a VRAM/KV-cache OOM cliff on long prompts:** `qwen2.5-coder:14b` (9.0 GB) actually scored **90.0 / 100** on `DeskLamp` and **89.0 / 100** on `LargeShelf` when it stayed in memory, proving its coding quality is strong—but its 9.0 GB weight footprint caused Ollama `HTTP 500` server errors on `ArmChair` and `CoffeeTable` plus a 122 s timeout on `SimpleDesk`, dragging its suite mean down to **29.8 / 100**.
 3. **Grounded geometry (`MeshCoder`) vs. ungrounded imagination (`3DCodeBench`):** Every local model dropped sharply on `3DCodeBench` (best raw score **48.8 / 100**, ~71% yaw-aligned F1@10cm; `qwen2.5-coder:7b` was fastest at `12.0 s/task` with 100% valid GLBs but only `21.5 / 100`). When the agent can measure a point cloud or existing mesh, local models excel; when asked to invent canonical proportions and orientations from text alone, a large gap remains.
 
+### Qualitative Visual Comparison: What the Models Actually Built
+
+Numbers alone hide *how* 3D agents succeed or fail. Rendering the actual binary `.glb` outputs from the exact same locked 3/4 isometric camera reveals concrete geometric failure modes across all five models:
+
+![Rendered MeshCoder GLB reconstructions across local RTX 4070 models](fig_visual_meshcoder.webp "MeshCoder Protocol (8,193-point cloud to executable Python geometry): Ground Truth and Input Point Cloud compared side-by-side against actual rendered GLB outputs from four local RTX 4070 SUPER models.")
+
+- **On MeshCoder (grounded point clouds):** `bonsai-2:27b` faithfully recovers the base, stem, and shade proportions of `DeskLamp` (**98.0 / 100**, `0.025 m` Chamfer), the vertical frame of `LargeShelf` (**91.7 / 100**), and the stepped profile of `Sofa` (**73.9 / 100**). Visually inspecting the other models exposes two subtle failure modes: `qwen2.5-coder:14b` scored `90.0 / 100` on `DeskLamp` by stacking bulbous ellipsoids that overlap the ground-truth volume (highlighting why visual checks complement Chamfer/F1), `bonsai-2:9b` left disconnected floating shelves on `LargeShelf`, and `qwen2.5-coder:7b` collapsed `LargeShelf` into a solid cylinder (`41.1`) yet outperformed `bonsai-2:27b` on `Sofa` (`87.2` vs `73.9`).
+
+![Rendered 3DCodeBench text-to-GLB outputs across five local RTX 4070 models](fig_visual_3dcodebench.webp "3DCodeBench Official (verbatim text prompt to GLB with zero input geometry): Ground Truth compared side-by-side against actual rendered outputs from all five local RTX 4070 SUPER models.")
+
+- **On 3DCodeBench (text-only, zero input geometry):** The renders immediately explain why raw scores sit in the `20–58` range. `qwen2.5-coder:14b` built both `CoffeeTable` (`27.1`) and `SimpleDesk` (`15.4`) **upside-down** with legs pointing straight up into the air; `qwen2.5-coder:7b` flattened `SimpleDesk` into a floor slab with crossed bars (`13.5`); and `bonsai-2:27b` was the only model to consistently produce right-side-up, structurally recognizable furniture across all three rows (a two-tier pedestal `CoffeeTable` at `58.4`, an angled-leg `SimpleDesk` at `40.9`, and an open-front `LargeShelf` at `34.8`), while `mimo-v2.6` produced a clean `SimpleDesk` (`48.3` in `19 s`) on the 50% of tasks where it emitted a valid GLB.
+
 ### Controlled Harness & Serving Ablations (Including Negative Results)
 
 ![Controlled harness and serving ablations showing gains vs negative results](fig_harness_anatomy.svg "Score deltas across six controlled ablations. Prompt compression (+96.3) and domain-agnostic point-cloud slicing (+88.2) delivered massive gains, while tool-surface bloat (−14.2), multimodal --vision PNGs (−0.1, 2.1× slower), and capped reasoning tokens (−31.4, 5.8× slower) all hurt.")
