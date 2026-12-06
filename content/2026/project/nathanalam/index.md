@@ -66,9 +66,9 @@ Wait—if giving the model helpful tools is good, is giving it *even more* tools
 
 | Harness Design | System Prompt | Turn-1 Geometry Context | Serving & Tool Surface | Empirical Outcome |
 | :--- | :---: | :--- | :--- | :--- |
-| **OpenCode CLI** | ~13,000 tok | None (shell exploration) | Generic shell/file tools; no direct `reasoning_effort` | **0.0 / 100** (180 s timeout on local `bonsai-2:9b`) |
-| **Lean Native Harness** | ~850 tok | Pure-NumPy JSON bounds, components, height slices | Minimal `MeshBuilder`, `slice_clusters`, surgical edit ops, direct Ollama controls | **91.5 / 100** on MeshCoder (6/6 pass); **48.8 / 100** on 3DCodeBench; **96.3 / 100** on 20-task editing suite |
-| **Expanded Native Harness** | ~1,450 tok | Same Turn-1 JSON | Added `rounded_box`, `lathe`, `loft`, `sdf_sculpt`, `deform_region` | **−14.2 pts & 2.9× slower** on 3DCodeBench (`48.8 → 34.6`, `31.7 s → 91.7 s`); API signature crashes on Qwen |
+| **OpenCode CLI** | ~13,000 tok | None (shell exploration) | Generic shell/file tools; no direct `reasoning_effort` | **0.0 / 100** on MeshCoder (0/6 valid, 59.3 s/task); **0.0 / 100** on 3DCodeBench (0/6 valid, 42.6 s/task) on `bonsai-2:27b` |
+| **Lean Native Harness** | ~850 tok | Pure-NumPy JSON bounds, components, height slices | Minimal `MeshBuilder`, `slice_clusters`, surgical edit ops, direct Ollama controls | **91.5 / 100** on MeshCoder (6/6 valid, 26.6 s/task); **48.8 / 100** on 3DCodeBench (6/6 valid, 31.7 s/task) |
+| **Expanded Native Harness** | ~1,450 tok | Same Turn-1 JSON | Added `rounded_box`, `lathe`, `loft`, `sdf_sculpt`, `deform_region` | **84.8 / 100** on MeshCoder (3-obj subset, 45.5 s/task); **34.6 / 100** on 3DCodeBench (5/6 valid, 91.7 s/task — 2.9× slower) |
 
 ---
 
