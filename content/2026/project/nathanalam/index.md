@@ -132,6 +132,18 @@ Numbers alone hide *how* 3D agents succeed or fail. Rendering the actual binary 
 
 - **On 3DCodeBench (text-only, zero input geometry):** The renders immediately explain why raw scores sit in the `20–58` range. `qwen2.5-coder:14b` built both `CoffeeTable` (`27.1`) and `SimpleDesk` (`15.4`) **upside-down** with legs pointing straight up into the air; `qwen2.5-coder:7b` flattened `SimpleDesk` into a floor slab with crossed bars (`13.5`); and `bonsai-2:27b` was the only model to consistently produce right-side-up, structurally recognizable furniture across all three rows (a two-tier pedestal `CoffeeTable` at `58.4`, an angled-leg `SimpleDesk` at `40.9`, and an open-front `LargeShelf` at `34.8`), while `mimo-v2.6` produced a clean `SimpleDesk` (`48.3` in `19 s`) on the 50% of tasks where it emitted a valid GLB.
 
+### Fixed-Model Harness Visual Ablation (`bonsai-2:27b`)
+
+Because `bonsai-2:27b` emerged as the clear leader on the RTX 4070 SUPER, we next held **`bonsai-2:27b` (`reasoning_effort=none`, `t=0.0`) completely fixed** and varied only the harness toolset and prompt across both benchmarks:
+
+![Fixed-model bonsai-2:27b harness visual ablation on MeshCoder](fig_harness_visual_meshcoder.webp "Holding bonsai-2:27b fixed on MeshCoder (8,193-point cloud to GLB) across four harnesses: Bare Python (trimesh), MeshBuilder without Turn-1 scene_inspect, Lean Native (+inspect), and Full + Modifiers.")
+
+- **MeshCoder (`bonsai-2:27b` fixed):** Without `brush_agent` (`Bare Python / trimesh`), the model rotated `DeskLamp` **90° sideways** due to `+Y`-up vs. `+Z`-up confusion (`70.6` in `244 s`) and crashed on `LargeShelf` and `Sofa` (`23.5` mean). Removing Turn-1 `scene_inspect` (`MeshBuilder Only`) dropped the model to **0.0 / 100 (0/3 valid)**—proving that structured Turn-1 geometric bounds and height slices are the single most critical harness ingredient. Adding `scene_inspect` restored upright `DeskLamp` (`95.4` in `31 s`) and `Sofa` (`69.7`), and `Full + Modifiers` reached **84.8 / 100 (3/3 valid)** in `136.6 s` total (`2.8×` faster than Bare Python).
+
+![Fixed-model bonsai-2:27b harness visual ablation on 3DCodeBench](fig_harness_visual_3dcodebench.webp "Holding bonsai-2:27b fixed on 3DCodeBench (verbatim text to GLB) across four harnesses: Bare Python (trimesh), Lean Native, Full + Modifiers, and Lean + Vision (multimodal PNG loop).")
+
+- **3DCodeBench (`bonsai-2:27b` fixed):** `Bare Python (trimesh)` failed 2 of 3 objects (`17.8` mean, `841 s` total), though it built a clean `SimpleDesk` (`53.3`). `Lean Native` missed the desk legs on `SimpleDesk` (`46.0`), whereas `Full + Modifiers` connected all four angled trapezoidal legs (`40.9`) and achieved **3/3 valid (`47.8` mean)**. Finally, `Lean + Vision` illustrated the exact trade-off of closed-loop PNG feedback on text-only tasks: it lifted `CoffeeTable` to **73.9 / 100** (`0.051 m` Chamfer, crisp pedestal proportions), yet over-corrected `SimpleDesk` on Turn 2 and collapsed its legs into flat stubs (`10.1`).
+
 ### Controlled Harness & Serving Ablations (Including Negative Results)
 
 ![Controlled harness and serving ablations showing gains vs negative results](fig_harness_anatomy.svg "Score deltas across six controlled ablations. Prompt compression (+96.3) and domain-agnostic point-cloud slicing (+88.2) delivered massive gains, while tool-surface bloat (−14.2), multimodal --vision PNGs (−0.1, 2.1× slower), and capped reasoning tokens (−31.4, 5.8× slower) all hurt.")
