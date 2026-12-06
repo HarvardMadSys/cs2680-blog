@@ -60,3 +60,7 @@ A useful dividing line is between what the harness can enforce and what depends 
 That also gives a simple way to diagnose problems. If rewording an instruction changes the behavior, it's a harness problem. If the model keeps reproducing the same reasoning however the instruction is phrased, it's a model limit, and the answer is structure, a different division of labor, or a more capable model, not more prompting.
 
 With a more capable model, the gap shrinks, and the harness stops compensating for failures and just lays out the workflow I want. That was the shift for me. I stopped asking how much freedom to give the agent and started asking what this particular model needs in order to do this particular task well.
+
+## AI use in implementation
+
+I used Claude Code and OpenAI Codex to help implement and debug the agent harness and serving engine, write experiment scripts, and analyze performance results.
