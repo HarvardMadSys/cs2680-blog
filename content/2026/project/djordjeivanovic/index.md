@@ -202,11 +202,33 @@ write and revise, with no modelling tool.
 ![Left: the shrimp's distance field drawn as teal contour bands around an orange silhouette. Right: the same shrimp
 lit, side-on, on a dark background. Above both, the one-line sphere distance function.](fig16_distance_to_3d.webp "Figure 4. The shrimp as a distance function. Left: each band outside the body is 0.2 units further from its surface. Right: the same function lit.")
 
-Light is added in passes (Figure 5). First, the ray hits give each pixel a depth and a surface direction, and each
-surface gets its flat colour. Next come a key light, sky light and soft shadows, rounded to three shades the way a
-pixel artist shades by hand. Then shine, a rim of light on edges, glow, fog and an outline. Last come light rays,
-bloom (a soft glow that bleeds out of the brightest spots) and a colour grade that pulls the frame toward one hue. A
-fixed 8x8 dither pattern, a checkerboard-like mix of two neighbouring shades, softens the seams between shades.
+The frame is then built up in layers, the way a painter works, one pass at a time (Figure 5). Each pass adds one
+thing the eye uses to read a 3D scene:
+
+1. **Depth and surface direction.** The ray hits tell each pixel how far away its surface is and which way it faces.
+   Nothing is visible yet, but every later pass needs these two numbers.
+2. **Flat colour.** Each surface gets its base colour: the shrimp's shell, the water, the sea floor. On its own this looks
+   like a sticker sheet, flat and without depth.
+3. **Key light and sky light.** The key light is the main light, like the sun. Surfaces facing it are bright and
+   surfaces turned away are dark, and that change across a shape is what makes it look round. The sky light is the
+   soft light from the whole sky above and the ground below, so the dark side is never pitch black.
+4. **Shadows.** From each point a second ray goes toward the light and checks whether anything blocks it, and the
+   points in crevices get darker too. Shadows tie objects to the ground and to each other, so you can tell where
+   things are.
+5. **Three shades.** All of that light is rounded to three levels, light, middle and dark, the way a pixel artist
+   shades by hand. This is the step that turns smooth 3D into pixel art.
+6. **Shine, rim light and glow.** Shine is the small bright highlight that tells you a surface is wet or glossy. Rim
+   light is a thin bright edge along a shape's outline, which lifts the hero off the background. Glow is for things
+   that give off their own light, such as the bubble or a lit window.
+7. **Fog and outline.** Fog fades distant things into a haze, which pushes them back and makes the scene feel deep.
+   An outline one pixel wide, a darker tint of the surface, traces each shape's edges as in hand-drawn pixel art, so
+   shapes stay readable on a small phone screen.
+8. **Light rays, bloom and colour grade.** Light rays are visible beams through the water or air. Bloom lets the
+   brightest spots bleed a soft glow into the pixels around them, the way a camera sees bright light. The colour grade
+   pulls the whole frame toward one hue, so each film has its own mood and its colours belong together.
+
+Throughout, a fixed 8x8 dither pattern, a checkerboard-like mix of two neighbouring shades, softens the seams
+between shades without blurring the pixels.
 
 Finally the canvas is scaled up exactly three times to 1080x1920, each pixel becoming a crisp 3x3 block. The words,
 the live number and the brand mark (a question mark whose dot is a vermilion square) are drawn on top at full
