@@ -36,7 +36,7 @@ three hours, but a render that reuses cached frames took a median of 24.5 minute
 
 Showtime is a Claude Code plugin that does all of this, starting from a single question. You give it a "why" question, such as "why can owls turn their
 heads 270 degrees?". It gives back a vertical film of about a minute with a narrator, music, and one exact number that
-has a written source. In about four weeks I made 107 finished films with it for my channel, Why Arcade. All are
+has a written source. Between 12 and 30 November I made 107 finished films with it for my channel, Why Arcade. All are
 1080x1920 at 60 frames a second, from 46.5 to 75.0 seconds long (median 69.6). Four are on YouTube:
 [cats landing on their feet](https://www.youtube.com/watch?v=Nrpfcp1nNeM),
 [the shrimp](https://www.youtube.com/watch?v=BQVAE3Nx33A),
@@ -56,7 +56,8 @@ I also gave the same question to three online video tools: Fliki, Pictory and He
   tools made the film I asked for, and their pictures are far worse: flat 8-bit sprites or a smooth cartoon instead of
   lit pixel art, in short, low-resolution, watermarked videos (Table 4).
 - **On the pictures, I think the plugin's films are the best by a distance**: brighter, more 3D, better looking and
-  more engaging. Ten friends agreed when I showed them the films side by side at a birthday gathering on 6 December.
+  more engaging. Ten friends all picked the plugin's too, at a birthday gathering on 6 December, but they watched on a page that named
+  each setup and played the plugin's film first, so theirs is not a blind verdict.
   The long prompt comes closest, because it copies the plugin's method, and its frames
   are nearly as good. To me its films are still less entertaining: slower, less snappy, with less texture and colour
   in each frame. I think the gap comes from what a prompt can't carry: the plugin's skills for holding attention, for
@@ -68,7 +69,8 @@ I also gave the same question to three online video tools: Fliki, Pictory and He
   of every frame. The plugin draws that band on purpose: on Instagram, TikTok and YouTube the bottom of a vertical
   video is covered by the account name, the follow button, the caption and the sound's title, and the band keeps that
   text readable. On a sheet of stills it looks like a broken frame. With the band cut off every film, the judge ranked
-  the plugin's films best on average.
+  the plugin's films best on average. I chose that crop after reading the judge's reasons, so this re-ranking is
+  exploratory (12 judgements per setup), not a planned test.
 
 The sections follow the course's eight questions, from the gap to how I used AI.
 
@@ -352,7 +354,8 @@ The same films in motion, side by side (left to right: plugin, long prompt, shor
 [![The traffic films side by side, left to right plugin, long prompt, short prompt; click to play](picture_test_traffic.webp "Why do traffic jams appear from nowhere? Left to right: plugin, long prompt, short prompt. Click to play the video.")](https://github.com/djordjeivanovic11/cs2680-showtime/blob/main/blog/media/picture_test_traffic.mp4)
 
 The second run of each question is in [the second runs](https://github.com/djordjeivanovic11/cs2680-showtime/tree/main/blog/media), and [`eval/video/compare.html`](https://github.com/djordjeivanovic11/cs2680-showtime/blob/main/eval/video/compare.html) shows all six groups with
-every film's scores, ranks and the judge's notes.
+every film's scores, ranks and the judge's notes (it is a local page: clone the repository and open it in a browser,
+since GitHub shows only its source).
 
 Table 3 has every number, grouped by what each run made and cost, what the model judge said, and what people said.
 
@@ -372,7 +375,7 @@ Table 3 has every number, grouped by what each run made and cost, what the model
 | With the bottom band cut off | 1.58 ± 0.67 | 2.17 ± 0.94 | 2.25 ± 0.75 |
 | **People** | | | |
 | My view, watching all 18 (knowing the setups) | best light and colour | close behind | weakest by a wide margin |
-| Ten friends, watching side by side: picked as best | 10 of 10 | 0 of 10 | 0 of 10 |
+| Ten friends, watching side by side (setups named, plugin's film first): picked as best | 10 of 10 | 0 of 10 | 0 of 10 |
 
 *Table 3. The picture test, 18 runs. ± is one standard deviation, over six films for scores and twelve judgements
 for ranks. The plugin and long-prompt runs each took about an hour and <span>$</span>8, about twice the short prompt. One
@@ -506,8 +509,9 @@ almost all of it drawing frames. Films that reused cached frames took a median 2
 - **Numbers in the ledger.** Every film that gives its answer as a number has it in its ledger with a source, 102 of
   102. That shows the number is written down, not that the source backs it. A reviewer session that read 85 films
   against their ledgers found four number faults that had reached finished films, which I fixed and checked.
-- **People watched.** By 17 November five Reels had 10,156 views from 8,867 accounts, about 2,000 each, with no paid
-  promotion, on an account with 8 followers. Two-thirds to three-quarters of viewers stayed past three seconds, and the
+- **People watched.** On 17 November, 6 to 29 hours after each was posted, five Reels had 10,156 views from 8,867 accounts, about
+  2,000 each, with no paid promotion, on an account with 8 followers. These are the only numbers I have: a second read
+  through Instagram's API on 3 December failed on the account's permissions. Two-thirds to three-quarters of viewers stayed past three seconds, and the
   median film was watched for 36% of its length.
 
 ### Where Showtime fell short of the alternatives
@@ -638,12 +642,12 @@ show and say, and scene code that draws the picture for any moment. A renderer t
 Four choices make it work. Each frame depends only on its time, so any frame can be checked on its own and reused
 from the cache. The narrator's recorded voice sets the timing. The picture is drawn small and scaled up, so it stays
 pixel art. The words are drawn on top at full resolution, so they stay sharp. With Claude Code writing the files, I
-made 107 films in four weeks. Each cost a median of <span>$</span>0.28 for the voice and the rendering, on top of a flat <span>$</span>100 a
+made 107 films in under three weeks. Each cost a median of <span>$</span>0.28 for the voice and the rendering, on top of a flat <span>$</span>100 a
 month for Claude Code.
 
 Would I use the plugin? Yes. It's the only setup that makes the whole film: voice, music, the channel's look, a
-source for every number, and room for each platform's captions. On the pictures, I and ten friends liked its films
-best. The closest rival is Claude Code with a long prompt that copies the plugin's method; Claude Code with only the
+source for every number, and room for each platform's captions. On the pictures, I liked its films
+best, and so did ten friends, though they watched knowing which setup made which. The closest rival is Claude Code with a long prompt that copies the plugin's method; Claude Code with only the
 task makes much weaker films. The online tools got the look, the resolution and the length wrong, and Pictory
 wouldn't let me download its film at all. A model judging still frames saw no difference until I cut off the
 plugin's bottom band. So the next test is strangers who don't know which setup made which film, rating them blind.
