@@ -319,6 +319,40 @@ change toward zero, so the real shrinkage is, if anything, larger than −3.6.
 - **E's result is about one placeholder design.** E's placeholder sat inside the agent's own command, and in 13
   of 42 E runs the agent copied it over project files. That tests this placeholder, not eliding old writes in general.
 
+## What I would try next
+
+The post hoc analyses point at three next steps, in the order I would run them.
+
+1. **Fix the summary call, then rerun A against T with more runs per task.** The defect handicapped A,
+   and T − A's spread is almost all run-to-run randomness. Nine runs per task instead of three would narrow
+   its interval from about 9 points wide to about 6 (`docs/power.md`). That is the cheapest way to tell a
+   small benefit of structure from none.
+2. **Unpin the spec.** Explanation 1 says the state adds little because the spec is in every request. The
+   direct test is to drop the spec from the request after the first compaction, in both A and T, so the
+   only reminder of the requirements is what each arm carried forward (the agent could still read
+   `start.md` from disk). If structure matters anywhere in this setup, it should matter there.
+3. **A copy-proof E.** Replace the whole stale write command with a shell comment, so a copied stub does
+   nothing. That would separate E's mechanism, which worked (0.81 fewer summary calls per run), from the
+   placeholder copying that probably cost it its pass rate.
+
+I also checked two graph-based ideas offline, on the logs I already had, and decided not to run them:
+
+- **An interface map built from the code on disk**: each file's classes, function signatures and imports,
+  about 2.4k tokens at the median, rebuilt at every compaction. In E's logs (`docs/reread_e.md`) a stub
+  rarely sent the agent back: 52 reads of stub-hidden files across 42 runs, while most reads of hidden files
+  (155 of 207) came after a summary had already dropped the turns. Reads that only looked up an interface
+  came to about 2k tokens per run in total, less than one copy of the map, so the map could not pay for
+  itself here. The mistake it would prevent is the blind rewrite: rewriting a file the agent could not see
+  dropped at least one public name (a function, class or constant) 27–36% of the time, against 9% when the
+  file was in view.
+- **Dropping by dependency**: when stubbing is not enough, keep only the old steps the recent work depends on
+  (those that share file paths or identifiers with it) and drop the rest before falling back to a summary.
+  Before spending GPU time I replayed it over the 126 logged histories, with a bar fixed in advance: summary
+  calls per run had to fall to half of E's. It reached 1.42 against E's 2.18 (the bar was 1.09), and even
+  dropping every old step reached only 1.29 (`docs/replay_ed.md`). When stubbing cannot get the request
+  under the threshold, the system prompt and spec are 27% of it and the newest turns another 26%, and no
+  rule for choosing among old steps can remove those.
+
 ## Goals and what changed since the proposal
 
 - **Model:** the proposal used Qwen3-Coder-Next. At 4-bit it is ~45–48 GB, which does not fit one 32 GB GPU,
