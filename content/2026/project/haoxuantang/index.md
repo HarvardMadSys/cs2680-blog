@@ -174,8 +174,15 @@ From the proposal's levels:
 
 ## Links
 
-- Repository, with an install guide, the raw measurements and the figure scripts: <!-- TODO: REPO_URL -->
-- Demo: <!-- TODO: link to the demo kit guide or a short recording -->
+- **Repository:** [github.com/gaspolymerase/benchanalyst](https://github.com/gaspolymerase/benchanalyst).
+  - [`REPRODUCE.md`](https://github.com/gaspolymerase/benchanalyst/blob/main/REPRODUCE.md) explains how to install,
+    regenerate every figure and statistic in this post without a GPU, re-run an analysis with the model, and re-run the
+    benchmark. It also lists the hardware and software behind each number.
+  - [`results/MANIFEST.md`](https://github.com/gaspolymerase/benchanalyst/blob/main/results/MANIFEST.md) maps each
+    number to the raw measurement it comes from.
+- **Demo:** the poster's live demo runs from a kit of five published datasets, each with a finished analysis. The
+  [demo kit guide](https://github.com/gaspolymerase/benchanalyst/blob/main/desktop/dev/demo_kit/README.md) sets it up
+  on another Mac.
 
 ## AI use
 
