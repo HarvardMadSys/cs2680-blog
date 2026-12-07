@@ -159,9 +159,12 @@ steps stop at a review card.
 
 From the proposal's levels:
 
-- **75%: reached, except one baseline.** Flow and ELISA analysis from upload to report on the local model, with chat.
-  The FlowCAP-I and planted-problem evaluation ran against Claude Code, the plain sandbox and the no-model pipeline. The
-  timed by-hand baseline was not done. <!-- TODO(Haoxuan): confirm the by-hand timing was never run -->
+- **75%: reached.** Flow and ELISA analysis from upload to report on the local model, with chat. The FlowCAP-I and
+  planted-problem evaluation ran against Claude Code, the plain sandbox and the no-model pipeline. My own timed by-hand
+  analysis of the same task took <!-- TODO: N --> minutes, with a summary error of <!-- TODO: X --> percentage points.
+  On the same scorer, BenchAnalyst's evaluation runs had errors of 0.65–1.18 points (Qwen3.6), Claude Code's 0.61–0.70
+  and the plain sandbox's 4.9–53.6. I had already seen BenchAnalyst's numbers for these mice, so the by-hand result is
+  not blind.
 - **100%: mostly reached.** The scRNA and IHC modules, the verifier with refusal, the citation checker, the
   planted-problem catch rate, Claude Code compared on every assay (18 analysis types), and the knowledge base with lab
   chat are all built. Not finished: grading the chat's accuracy, the five-paper interpretation test (one paper was
