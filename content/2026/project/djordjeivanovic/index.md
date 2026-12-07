@@ -11,8 +11,11 @@ toc: true
 draft: false
 ---
 
-*CS2680 final project, product track. Code, data and every number's source:
-[github.com/djordjeivanovic11/cs2680-showtime](https://github.com/djordjeivanovic11/cs2680-showtime).*
+**Repository, with the plugin, the data and every experiment:**
+[github.com/djordjeivanovic11/cs2680-showtime](https://github.com/djordjeivanovic11/cs2680-showtime). The plugin
+itself is in [`pixel-studio/`](https://github.com/djordjeivanovic11/cs2680-showtime/tree/main/pixel-studio); install
+it in Claude Code with `/plugin marketplace add djordjeivanovic11/cs2680-showtime`, then
+`/plugin install pixel-studio@showtime`. The films are at [whyarcade.com](https://whyarcade.com).
 
 <img src="fig00_shrimp_frame.webp" alt="A finished frame from the pistol-shrimp film: a lit pixel-art shrimp beside a glowing bubble, with the live number 1,170 in the top corner and the label 'bubble'." width="300">
 
