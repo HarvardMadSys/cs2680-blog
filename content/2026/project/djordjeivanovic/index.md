@@ -628,7 +628,6 @@ a semester.
 
 **What it cost.** All of this was done on my <span>$</span>100 a month Claude Code plan, with nothing extra per film. The
 narrator's voice and some of the music came from ElevenLabs, for about <span>$</span>12 to <span>$</span>19 of credits.
-<span>$</span>0.
 
 ## What it adds up to
 
