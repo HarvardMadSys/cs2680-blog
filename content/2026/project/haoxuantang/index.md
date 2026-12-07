@@ -4,6 +4,7 @@ date: 2026-12-07
 authors: ["Haoxuan Tang"]
 summary: "A 35B open model on one lab GPU, given tested assay tools, beat the same model writing plain Python on fresh scRNA and imaging data in a pre-registered round, after failing the first one. A frontier model in a sandbox still names cell types better."
 tags: ["agent-design", "evaluation", "local-models", "biology"]
+kicker: "Final project · Haoxuan Tang"
 draft: true
 ---
 
