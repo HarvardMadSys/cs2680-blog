@@ -1,5 +1,5 @@
 ---
-title: "OmniRAG: a local agent that computes its answers over files in any format"
+title: "OmniRAG: Local Agentic RAG for Verifiable Answers over Team Files in Any Format"
 date: 2026-12-07
 authors: ["Lixuan Wei"]
 summary: "OmniRAG stores each file by its structure, answers with SQL and search on one local GPU, and recomputes every number before it answers. On OOLONG it scores 0.97 against 0.52 for cloud models that read every file, at about one fifth of Claude Haiku's cost per question."
