@@ -606,19 +606,25 @@ a semester.
 
 **Where it misled me, and how I caught it.**
 
-- *Films it called done that I wouldn't post*: a dull first film in programmer-art pixels, and an illustrated look I
-  threw out for lit pixel art. Watching the renders showed me both.
-- *Bodies*: hands bent backwards, a thumb through a coin, an elephant's ear behind its leg. Stepping through frames
-  found them, and the fix became a rule.
-- *Wrong numbers*: four reached finished films. A reviewer session caught them, and I checked each fix.
-- *Generous reviews*: only 11 of 26 "ready" verdicts held up, which I only saw when I counted for this post.
-- *Overclaiming and wrong descriptions*: its first draft of this post was built around a question I never tested, and
-  a brief it wrote called the renderer HTML-based (it's a framebuffer in Node). Checking against the code and the data
-  exposed both.
-- *Experiment bugs*: "safe mode" still loaded one of my plugins in a pilot run. The start-up check caught it, and I
-  re-ran it with plugins switched off.
-- *A judge that misread a design choice*: the side-by-side judge marked the bottom band as a broken frame. Its notes
-  gave this away, and the crop check tested it.
+- **It called films finished that I wouldn't post.** Its first film was dull and drawn in crude "programmer art"
+  pixels. Later it made films in an illustrated, hand-drawn look, which I threw out in favour of lit pixel art. I only
+  caught both by watching the renders myself.
+- **It drew bodies wrong.** Hands bent backwards, a thumb passed through a coin, and an elephant's ear sat behind its
+  leg instead of in front. I found these by stepping through the film frame by frame, and each fix became a rule in
+  the skills so it wouldn't happen again.
+- **It put wrong numbers in finished films.** Four films went out with a number that didn't match its source. A
+  separate reviewer session, checking films against their ledgers, caught them, and I checked each fix.
+- **Its reviews were too generous.** In an overnight review of 85 films, a reviewer session marked 26 as ready to
+  post, but only 11 of those had no serious problem left open. I didn't notice until I counted for this post.
+- **It overclaimed and described things wrongly.** The first draft of this post it wrote was built around a question
+  my experiments never tested, and a summary it wrote said the renderer was built on HTML when it actually draws into
+  a plain array of pixels in Node. Checking its text against the code and the data exposed both.
+- **It made a mistake in the experiment.** The plain-Claude setup was supposed to run with nothing of mine loaded,
+  using Claude Code's "safe mode". In the first trial run, safe mode still loaded one of my plugins. A check at the
+  start of each run caught it, and I threw that run away and re-ran it with every plugin switched off.
+- **A model judge misread a design choice.** The side-by-side judge treated the dark band at the bottom of the plugin's
+  frames as a broken frame, when it is there on purpose for the platforms' captions. Its written notes gave this away,
+  and re-ranking the films with the band cut off tested it.
 
 **What it cost.** Claude Code ran on my <span>$</span>100 a month plan, nothing extra per film. At API prices the logs show about
 <span>$</span>5,400 of usage across all logged days, <span>$</span>2,295 of it for the films. ElevenLabs used about <span>$</span>9 of credits for narration
