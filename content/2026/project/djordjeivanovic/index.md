@@ -20,11 +20,18 @@ draft: false
 corner reads 1,170 °C, how hot lava is when it leaves Kilauea (USGS). Seconds later it climbs to the film's
 answer: the collapsing bubble reaches at least 4,700 °C (Lohse, Schmitz and Versluis, Nature, 2001).*
 
-Every pixel in that frame came out of JavaScript. Claude Code wrote the code, and my renderer ran it: it asked "what
-does the picture look like at 31.0 seconds?", and the film's scene code drew the answer. Ask that 60 times for every
-second, add a narrator and music, and you have a video.
+Every pixel in that frame was made with JavaScript. Claude Code wrote the code, and my renderer drew the frame from
+it. A video is a series of still pictures shown quickly: these films run at 60 frames a second, so a one-minute film is
+3,600 frames. Claude Code doesn't write code for each frame. It writes one scene function for each part of the film,
+and that function answers one question: "what does the picture look like at time t?" The renderer asks it for every
+frame (t = 0, then 1/60 of a second, then 2/60, and so on) and saves each answer. The frame above is the answer for
+t = 31.0 seconds. Add a narrator and music, and you have the film.
 
-Showtime is a Claude Code plugin built on that idea. You give it a "why" question, such as "why can owls turn their
+Because each frame depends only on its time, the renderer can also keep the frames it has already drawn. When I change
+one scene, only that scene's frames are drawn again, and the rest come from this cache. A first render takes one to
+three hours, but a render that reuses cached frames took a median of 24.5 minutes, so fixing a film is quick.
+
+Showtime is a Claude Code plugin that does all of this, starting from a single question. You give it a "why" question, such as "why can owls turn their
 heads 270 degrees?". It gives back a vertical film of about a minute with a narrator, music, and one exact number that
 has a written source. In about four weeks I made 107 finished films with it for my channel, Why Arcade. All are
 1080x1920 at 60 frames a second, from 46.5 to 75.0 seconds long (median 69.6). Four are on YouTube:
@@ -33,19 +40,40 @@ has a written source. In about four weeks I made 107 finished films with it for 
 [America's cheapest car](https://www.youtube.com/watch?v=_9D2WFgEEjw) and
 [GTA's cops](https://www.youtube.com/watch?v=jS1HIhGK70k). The rest are at [whyarcade.com](https://whyarcade.com).
 
-To test the plugin, I asked Claude Code for the same film in three setups: with the plugin; with a long prompt that
-writes out the plugin's method; and with the task alone, which I call the short prompt. I also gave the same question
-to three online video tools, Fliki, Pictory and HeyGen. In short:
+To test whether the plugin helps, I gave Claude Code the same task, a one-minute film answering a "why" question, in
+three setups. Only what Claude Code had to work with changed:
+
+1. **Plugin:** Claude Code with the plugin installed.
+2. **Long prompt:** no plugin, but a 691-word prompt that describes the plugin's method in writing.
+3. **Short prompt:** no plugin and no extra instructions, only the task itself.
+
+I also gave the same question to three online video tools: Fliki, Pictory and HeyGen. In short:
 
 - **Only the plugin makes the whole film**: narration, music, the brand design and sourced numbers. None of the online
-  tools made the film I asked for.
+  tools made the film I asked for, and their pictures are far worse. Two only imitate the pixel look with flat 8-bit
+  sprites (HeyGen, Pictory), the third drops it for a smooth cartoon (Fliki), and HeyGen's film changes style from
+  shot to shot. The two films I could download were 36 and 40 seconds long, at 720x1280, with a watermark.
 - **On the pictures, I think the plugin's films are the best by a distance**: brighter, more 3D, better looking and
-  more engaging. Ten friends agreed. The long prompt comes closest, because it copies the plugin's method.
+  more engaging. Ten friends agreed when I showed them the films side by side at a birthday gathering on 6 December,
+  the same evening I gave a poster made with the plugin as a birthday present. The long prompt comes closest, because it copies the plugin's method, and its frames
+  are nearly as good. To me its films are still less entertaining: slower, less snappy, with less texture and colour
+  in each frame. I think the gap comes from what a prompt can't carry: the plugin's skills for holding attention, for
+  timing the picture against the words and sound, and for on-screen words that sound human. In a full film the plugin
+  also writes the script and adds the narration and music, which no setup in this test had.
 - **A model judging still frames saw a tie.** Scoring one film at a time, it gave the three setups about the same
   marks. Shown the films side by side, it ranked the plugin's last, because of a dark band the plugin puts at the
   bottom of every frame for the platforms' captions. With that band cut off, it ranked the plugin's films first.
 
 The sections follow the course's eight questions, from the gap to how I used AI.
+
+The same kit draws more than films. For two friends' birthday on 6 December I asked Claude Code, with the plugin, for a
+24 x 36 inch poster of them as roommates in the same lit pixel style: one dunking, one clearing a high-jump bar over a
+track painted with statistics formulas, and friends cheering from the porch. It took about two hours of work over
+two evenings, and it is the present the ten friends saw that evening (Figure 1).
+
+![A tall poster in lit 3D pixel art: under the title 'Fiona & Clara, the best roommates, almost surely', one roommate
+dunks a basketball and the other arches backwards over a high-jump bar above a running track covered in statistics
+formulas, with friends cheering from a picnic table and a porch.](fig24_gift_poster.webp "Figure 1. A birthday present drawn by the same renderer, in about two hours of work over two evenings. The names and address on it are changed for this post.")
 
 ## 1. The problem and the gap
 
@@ -73,7 +101,7 @@ same film without my plugin. That comparison is the main experiment in this post
 
 ## 2. The design: how code becomes a video
 
-Claude Code writes three kinds of plain text file into the film's folder. From there on, only code runs (Figure 1).
+Claude Code writes three kinds of plain text file into the film's folder. From there on, only code runs (Figure 2).
 
 1. **A ledger**, `research/ledger.md`: every number in the film with its source. The shrimp's number is row L1, "the
    bubble reaches at least 5,000 K at the point of collapse" (about 4,700 °C), from Lohse, Schmitz and Versluis,
@@ -84,7 +112,7 @@ Claude Code writes three kinds of plain text file into the film's folder. From t
 
 ![The Showtime pipeline in two bands: Claude Code writes the question, ledger, script and scene files; code then
 plans the timing, draws 360x640 frames in worker threads, scales them up with vector text and encodes the
-MP4.](fig01_pipeline.webp "Figure 1. The whole pipeline. The top band is what Claude Code writes. The bottom band is code only, and the same files always give the same frames.")
+MP4.](fig01_pipeline.webp "Figure 2. The whole pipeline. The top band is what Claude Code writes. The bottom band is code only, and the same files always give the same frames.")
 
 ### Where the AI sits
 
@@ -131,20 +159,21 @@ reefShot(g, t, { camera: swellCam(t), objects: [shrimp(slowPose(t)), ...fx.objec
 ```
 
 Everything in it is computed from `t`. `swellCam(t)` puts the camera 9.8 units from the shrimp at the start of b5 and
-eases it in to 9.0 over three seconds. `slowPose(t)` poses the body and claw, and `fx` holds the bubble. Figure 2
+eases it in to 9.0 over three seconds. `slowPose(t)` poses the body and claw, and `fx` holds the bubble. Figure 3
 puts the three files next to the frame they make.
 
 ![Three code excerpts on the left, the ledger row, the b5 beat from short.js and the reefShot call from the scene
-file, beside the finished frame at t = 31.0 s on the right.](fig15_code_to_frame.webp "Figure 2. The three text files behind one frame: the word “bubble”, the number 1,170 and the camera all come from these lines.")
+file, beside the finished frame at t = 31.0 s on the right.](fig15_code_to_frame.webp "Figure 3. The three text files behind one frame: the word “bubble”, the number 1,170 and the camera all come from these lines.")
 
 The renderer draws frame f at t = f / 60, so frame 1,860 is t = 31.0 s. The rule I hold the code to is that the
 picture depends on `t` and nothing else. Film code may not read the clock or call `Math.random`. Anything that should
 look random comes from a seeded hash, which gives the same "random" value every time. A lint script flags any call
 that breaks the rule.
 
-Because of it, I can draw any frame alone and check it without rendering the film. Frames can be drawn in any order,
-on any core. Renders can also be cached. Each run of frames from one scene is stored under a fingerprint of the code
-it depends on, so editing one scene redraws only that scene. Motion comes free too: nothing says "move the camera a
+Because of it, I can draw any frame alone and check it without rendering the film, and frames can be drawn in any
+order, on any core. The rule is also what makes the cache from the opening safe: each run of frames from one scene is
+stored under a fingerprint of the code it depends on, so a stored frame is reused only while none of that code has
+changed. Motion comes free too: nothing says "move the camera a
 little each frame"; each frame works out where things are at its own `t`.
 
 ### Drawing one frame
@@ -162,14 +191,14 @@ const sdSphere = (x, y, z, r) => sqrt(x*x + y*y + z*z) - r;
 The shrimp is dozens of such pieces (capsules, cones, ellipsoids) blended into one body. To draw it, the renderer
 sends a ray from the camera through each pixel. At each point on the ray it asks the function how far the nearest
 surface is, and steps that far. Since nothing is closer than that distance in any direction, the step can never pass
-through a surface. When the distance gets close to zero, the ray has hit the shrimp. Figure 3 shows the shrimp as one
+through a surface. When the distance gets close to zero, the ray has hit the shrimp. Figure 4 shows the shrimp as one
 of these functions. It also means a coding agent can build creatures: a body is a few dozen lines of maths it can
 write and revise, with no modelling tool.
 
 ![Left: the shrimp's distance field drawn as teal contour bands around an orange silhouette. Right: the same shrimp
-lit, side-on, on a dark background. Above both, the one-line sphere distance function.](fig16_distance_to_3d.webp "Figure 3. The shrimp as a distance function. Left: each band outside the body is 0.2 units further from its surface. Right: the same function lit.")
+lit, side-on, on a dark background. Above both, the one-line sphere distance function.](fig16_distance_to_3d.webp "Figure 4. The shrimp as a distance function. Left: each band outside the body is 0.2 units further from its surface. Right: the same function lit.")
 
-Light is added in passes (Figure 4). First, the ray hits give each pixel a depth and a surface direction, and each
+Light is added in passes (Figure 5). First, the ray hits give each pixel a depth and a surface direction, and each
 surface gets its flat colour. Next come a key light, sky light and soft shadows, rounded to three shades the way a
 pixel artist shades by hand. Then shine, a rim of light on edges, glow, fog and an outline. Last come light rays,
 bloom (a soft glow that bleeds out of the brightest spots) and a colour grade that pulls the frame toward one hue. A
@@ -184,7 +213,7 @@ name and sound title over the bottom of a vertical video. The plugin puts a dark
 readable, and keeps the film's own words above it. This band matters in the results.
 
 ![How one frame is made, in seven stages: depth, surface normals, flat colour, light in three shades, shine fog
-and outline, rays bloom and grade, then the 3x upscale with vector text.](fig02_one_frame.webp "Figure 4. The frame from the top of this post, pass by pass. Panels 1 to 6 are the 360x640 canvas; panel 7 is the 1080x1920 output.")
+and outline, rays bloom and grade, then the 3x upscale with vector text.](fig02_one_frame.webp "Figure 5. The frame from the top of this post, pass by pass. Panels 1 to 6 are the 360x640 canvas; panel 7 is the 1080x1920 output.")
 
 ### From frames to a film
 
@@ -193,10 +222,10 @@ them to its own ffmpeg process, and a last ffmpeg pass joins the chunks and adds
 ElevenLabs, a service that generates voices and music from text. The narrator is the same ElevenLabs voice, Annika,
 in every film. The music was generated by ElevenLabs in 45 films and composed in code or taken from a library in the
 rest. A mixer lays voice, music and effects on the beat clock and lowers the music under the voice. The renderer
-refuses to encode without the mix, so no film comes out without sound. Figure 5 shows the shrimp film over a minute.
+refuses to encode without the mix, so no film comes out without sound. Figure 6 shows the shrimp film over a minute.
 
 ![Eight finished frames of the pistol-shrimp film in two rows, each labelled with its time, frame number and beat,
-from t = 0.3 s to t = 62.0 s; the frame at t = 31.0 s is outlined.](fig18_frames_over_time.webp "Figure 5. One film over time. The number in the corner climbs from 1,170 to 4,700 and its label changes from “lava” to “inside the bubble”; the outlined frame is the one taken apart above.")
+from t = 0.3 s to t = 62.0 s; the frame at t = 31.0 s is outlined.](fig18_frames_over_time.webp "Figure 6. One film over time. The number in the corner climbs from 1,170 to 4,700 and its label changes from “lava” to “inside the bubble”; the outlined frame is the one taken apart above.")
 
 ## 3. How I evaluated it
 
@@ -278,16 +307,16 @@ whole film, with narration, music and sources, is shown by the 107 films and by 
 
 ### Which setup made the best films?
 
-All 18 runs made a playable film at the right size, frame rate and length. Figures 6 to 8 show the first run for each
+All 18 runs made a playable film at the right size, frame rate and length. Figures 7 to 9 show the first run for each
 question. Each row is one film, shown by four of the eight stills on its contact sheet (5%, 30%, 55% and 80% of the
 way through). Read across a row to follow one film, and down a column to compare the setups at the same moment.
 
 ![The boomerang question: three rows (plugin, long prompt, short prompt), four stills each at 5, 30, 55 and 80% of
-the film.](fig21_compare_boomerang.webp "Figure 6. Why does a boomerang come back? Rows: plugin, long prompt, short prompt. Look at the light and depth on the boomerang, and at the plugin's dark band at the bottom, which the platforms' captions cover.")
+the film.](fig21_compare_boomerang.webp "Figure 7. Why does a boomerang come back? Rows: plugin, long prompt, short prompt. Look at the light and depth on the boomerang, and at the plugin's dark band at the bottom, which the platforms' captions cover.")
 
-![The spider question: three rows (plugin, long prompt, short prompt), four stills each.](fig21_compare_spider.webp "Figure 7. Why don't spiders stick to their own webs? Same rows.")
+![The spider question: three rows (plugin, long prompt, short prompt), four stills each.](fig21_compare_spider.webp "Figure 8. Why don't spiders stick to their own webs? Same rows.")
 
-![The traffic question: three rows (plugin, long prompt, short prompt), four stills each.](fig21_compare_traffic.webp "Figure 8. Why do traffic jams appear from nowhere? Same rows. All 18 contact sheets: eval/video/ratings/sheets/.")
+![The traffic question: three rows (plugin, long prompt, short prompt), four stills each.](fig21_compare_traffic.webp "Figure 9. Why do traffic jams appear from nowhere? Same rows. All 18 contact sheets: eval/video/ratings/sheets/.")
 
 The same films in motion, side by side (left to right: plugin, long prompt, short prompt), as small silent copies. Click a picture to play it:
 
@@ -328,7 +357,7 @@ which I don't see in motion. Scores on a 1-5 scale tend to bunch in the middle, 
 judgement.
 
 **Side by side, one design choice decided it.** As rendered, the judge ranked the plugin's films last in 10 of 12
-judgements and first in none. Its reason every time was the dark band at the bottom of the frame (Figure 9, third
+judgements and first in none. Its reason every time was the dark band at the bottom of the frame (Figure 10, third
 panel). On a phone that band sits under the platform's text; on a contact sheet it looks like a broken frame. So I
 cut the bottom 360 pixels from every film in all three setups, roughly what a viewer sees once the platform's text
 covers it, and asked again. Now the plugin's films came first in 6 of 12 judgements, with the best mean rank (1.58,
@@ -337,7 +366,7 @@ treat them as exploratory.
 
 ![Four stills: a short-prompt caption cut off mid-word, boxed in red; a long-prompt boomerang passing through a
 rabbit's head, boxed; a plugin still with the dark band at the bottom boxed; the same plugin still with the band
-cut off.](fig22_defects.webp "Figure 9. The faults the side-by-side judge named most, one example each (boxed in red), and the crop check: the same plugin still with its bottom band removed.")
+cut off.](fig22_defects.webp "Figure 10. The faults the side-by-side judge named most, one example each (boxed in red), and the crop check: the same plugin still with its bottom band removed.")
 
 **What I and ten friends see.** The plugin's films have the best light and colour. They have lit, shaded shapes with
 rim light and glow, one main hue per film, crisp type set apart from the picture, and the same brand design in every
@@ -345,11 +374,11 @@ film (the question mark with its square, and a live counter in the corner). The 
 that's expected. The long prompt is the plugin's method written out, 691 words I could only write because I had built
 the plugin. Someone without it would have to work out how to describe that look themselves, so the long prompt is the
 best case for going without the plugin, not the usual one. The short-prompt films, from the task alone, look much
-worse to me: flatter light, blockier shapes and captions that break. Ten friends I showed the films to agreed:
-watching the three setups' films side by side, on a page that named each setup and played the plugin's film first,
-all ten picked the plugin's.
+worse to me: flatter light, blockier shapes and captions that break. Ten friends agreed. At a birthday gathering on
+6 December they watched the three setups' films side by side, on a page that named each setup and played the plugin's film first,
+and all ten picked the plugin's.
 
-The judge's notes, read across all 18 films, show what each setup gets wrong (Figure 9):
+The judge's notes, read across all 18 films, show what each setup gets wrong (Figure 10):
 
 - **Short prompt**: captions in boxes that cut words off mid-word ("comes back t", "into a circ") or stay empty, and
   long captions where the task asked for a few words. Every short-prompt session wrote one Python program and rendered
@@ -370,10 +399,10 @@ Against the predictions I wrote before the runs:
 ### Against the online tools
 
 The plugin made the film the prompt asked for; none of the three online tools did. The prompt listed concrete
-requirements, so Table 4 checks each one and Figure 10 lets you compare by eye.
+requirements, so Table 4 checks each one and Figure 11 lets you compare by eye.
 
 ![Four rows of four stills at 5, 30, 55 and 80% of each film: the plugin's boomerang film, then HeyGen, Pictory and
-Fliki on the same question.](fig23_tools_boomerang.webp "Figure 10. The boomerang question: the plugin's film (first run) above the three online tools' films, at the same four moments. Compare the plugin's lit 3D boomerang with the tools' flat sprites and smooth cartoon. At 80% the plugin's counter is still climbing toward the 238 m record. Pictory's stills are screenshots of its preview, since the free plan wouldn't export the video.")
+Fliki on the same question.](fig23_tools_boomerang.webp "Figure 11. The boomerang question: the plugin's film (first run) above the three online tools' films, at the same four moments. Compare the plugin's lit 3D boomerang with the tools' flat sprites and smooth cartoon. At 80% the plugin's counter is still climbing toward the 238 m record. Pictory's stills are screenshots of its preview, since the free plan wouldn't export the video.")
 
 | What the prompt asked for | Plugin | HeyGen | Pictory | Fliki |
 |---|---|---|---|---|
@@ -429,9 +458,9 @@ without the plugin, and what the plugin changes is the film.
 The median film needed <span>$</span>0.28 of inputs that cost money per film: the narrator's voice (<span>$</span>0.07, logged) and the
 computer time to render it (<span>$</span>0.20, estimated at cloud rates). With music generated by ElevenLabs it came to about
 <span>$</span>0.45. Claude Code ran on my <span>$</span>100 a month plan, a flat fee whatever the number of films. Across the 107 films the
-middle half cost <span>$</span>0.26 to <span>$</span>0.46, and the most expensive <span>$</span>1.25. Figure 11 compares the routes.
+middle half cost <span>$</span>0.26 to <span>$</span>0.46, and the most expensive <span>$</span>1.25. Figure 12 compares the routes.
 
-![Cost of one 60-second video by route, on a log scale.](fig05_cost_per_video.webp "Figure 11. Cost of one minute of video by route, log scale; bar = central value, line = low and high estimate. Showtime's bar is logged voice credits plus estimated music and render; every other route is from published prices.")
+![Cost of one 60-second video by route, on a log scale.](fig05_cost_per_video.webp "Figure 12. Cost of one minute of video by route, log scale; bar = central value, line = low and high estimate. Showtime's bar is logged voice credits plus estimated music and render; every other route is from published prices.")
 
 The flat plan hides the model's share. At API prices, the Claude Code sessions for the films come to <span>$</span>2,295. The
 median film had <span>$</span>5.35 charged directly to it, far more than the voice, music and render together. (A session counts
@@ -493,11 +522,11 @@ almost all of it drawing frames. Films that reused cached frames took a median 2
 Showtime is not the project I proposed. My proposal was a computer-use tool; I dropped it early for this one because
 this was far more fun. So I never wrote goal tiers for Showtime, and Table 6 gives the tiers I would have set at the
 start, written now. I expected a flat 2D tool: an agent writing code for 8-bit explainers, sprites on a flat
-background, like the left of Figure 12. I didn't expect to get the look of 3D, or to learn how a renderer works on the
+background, like the left of Figure 13. I didn't expect to get the look of 3D, or to learn how a renderer works on the
 way.
 
 ![Left: the shrimp moment drawn as flat 8-bit pixel art. Right: the same moment from the real film, lit 3D pixel
-art.](fig19_flat_vs_lit.webp "Figure 12. The same moment twice. Left: a flat 8-bit version drawn for this post (scripts/eightbit_shrimp.mjs), the look I set out to make. Right: frame 1,860 of the real film.")
+art.](fig19_flat_vs_lit.webp "Figure 13. The same moment twice. Left: a flat 8-bit version drawn for this post (scripts/eightbit_shrimp.mjs), the look I set out to make. Right: frame 1,860 of the real film.")
 
 | Tier | What I would have proposed | Reached? |
 |---|---|---|
