@@ -86,14 +86,14 @@ channel. Hand animation can't do that on a student budget. By published price gu
 <span>$</span>1,000 to <span>$</span>8,000, and a studio's median quote is <span>$</span>9,680 and six to nine weeks. The tools that exist make other kinds
 of video (Table 1).
 
-| Tool | What it makes | How the picture is made | Fits this task? |
+| Tool | What it makes | How it makes the picture | Fits this task? |
 |---|---|---|---|
-| **Showtime (this project)** | a narrated 60 s vertical film from a question, in lit 3D pixel art, with a sourced number | its own renderer: 3D shapes described by maths formulas (distance functions), lit and shaded as pixel art, every frame drawn by code | yes |
-| [Fliki](https://fliki.ai/features/explainer-video-maker), [Pictory](https://pictory.ai/pictory-features/script-to-video), InVideo AI | a video from a script or topic | matches the script to stock footage, images or stock animation, adds an AI voice and captions | no: it can't draw how a thing works, and every channel using it shares the same stock |
-| Veo 3.1, Kling, Runway | 8 to 10 s generated clips | an AI video model generates the pixels | no: the hero changes between clips, words come out misspelled, nothing is sourced, <span>$</span>7.20 to <span>$</span>24 a minute per attempt |
-| [HyperFrames](https://www.heygen.com/docs/hyperframes-overview) (HeyGen), with a coding agent | motion graphics: titles, transitions, product intros | an agent writes HTML/CSS/JS, a headless browser records it | no: web-style graphics, not lit 3D worlds with creatures, and no research step |
-| Remotion, Motion Canvas | anything you program | React or TypeScript frameworks; you write every scene | no: a framework, not a film maker |
-| Code2Video, TheoremExplainAgent (research) | horizontal maths lectures | agents write Manim code for diagrams and equations | no: lectures about theorems, not short films |
+| **Showtime (this project)** | a narrated 60 s vertical film from a question, with a sourced number | its own renderer draws every frame from code, as lit 3D pixel art | **Yes** |
+| [Fliki](https://fliki.ai/features/explainer-video-maker), [Pictory](https://pictory.ai/pictory-features/script-to-video), InVideo AI | a video from a script or topic | picks stock footage or images to match the script, then adds an AI voice and captions | No: it can't show how a thing works, and every channel using it shares the same stock |
+| Veo 3.1, Kling, Runway | AI-generated clips of 8 to 10 s | an AI video model generates the pixels | No: the hero changes between clips, text comes out misspelled, nothing is sourced, and each attempt costs <span>$</span>7.20 to <span>$</span>24 a minute |
+| [HyperFrames](https://www.heygen.com/docs/hyperframes-overview) (HeyGen), with a coding agent | motion graphics: titles, transitions, product intros | an agent writes a web page and a browser records it | No: web-style graphics rather than lit 3D worlds, and no research step |
+| Remotion, Motion Canvas | anything you program | code frameworks in which you write every scene yourself | No: a toolkit, not a film maker |
+| Code2Video, TheoremExplainAgent (research) | horizontal maths lectures | agents write Manim code for diagrams and equations | No: lectures about theorems, not short films |
 
 *Table 1. What exists, from the vendors' own pages and the papers.*
 
@@ -261,11 +261,11 @@ same usage would cost at Anthropic's list prices for the API, not what I paid.
 
 | | Picture test | Script test | The 107 films |
 |---|---|---|---|
-| **Question** | Does the plugin make better films? | Does it make the facts more accurate? | What does it cost, how long does it take, does it work at volume? |
-| **Baselines** | Claude Code with a long prompt; Claude Code with the task alone; Fliki, Pictory and HeyGen on the boomerang question | the plugin with layers removed; Claude Code alone | AI video and hand animation, by published price |
-| **Workload** | 3 new questions x 3 setups x 2 runs = 18 films, plus 3 tool films | 6 new questions x 5 setups x 3 runs = 90 scripts | every film I made, 12 to 30 November |
-| **Metrics** | film made at spec; cost and time; 1-5 scores and side-by-side ranks from a model judge; my own viewing | numbers wrong or unsupported per script, judged against an answer key | paid cost per film, render time, same frame twice (determinism), numbers in the ledger, views |
-| **Protocol** | plan and predictions written before the first run; judge sees random ids, never the setup | plan written before the first run; grader sees sheets without the setup | records left by the renderer, ElevenLabs and Claude Code logs; Instagram's API |
+| **Question** | Does the plugin make better-looking films? | Does the plugin make the facts more accurate? | What does a film cost, how long does it take, and does the method hold up at volume? |
+| **Compared against** | Claude Code with the long prompt; Claude Code with only the task; Fliki, Pictory and HeyGen on one question | the plugin with parts removed; plain Claude Code | AI video tools and hand animation, by published prices |
+| **Size** | 3 new questions × 3 setups × 2 runs = 18 films, plus 3 films from the online tools | 6 new questions × 5 setups × 3 runs = 90 scripts | every film I made, 12 to 30 November |
+| **What I measured** | whether each film met the spec; cost and time; a model judge's scores (1 to 5) and side-by-side rankings; my own viewing | per script: numbers that are wrong, and numbers no source supports, checked against an answer key | cost per film; render time; whether the same frame comes out identical twice; whether each number is in the ledger; views |
+| **How I kept it fair** | plan and predictions written before the first run; the judge saw random ids, never the setup | plan written before the first run; the grader never saw the setup | numbers taken from the logs of the renderer, ElevenLabs and Claude Code, and from Instagram's API |
 
 *Table 2. The three evaluations. Each one's plan, prompts, logs and data are in the repository.*
 
@@ -351,21 +351,24 @@ The same films in motion, side by side (left to right: plugin, long prompt, shor
 The second run of each question is in [the second runs](https://github.com/djordjeivanovic11/cs2680-showtime/tree/main/blog/media), and [`eval/video/compare.html`](https://github.com/djordjeivanovic11/cs2680-showtime/blob/main/eval/video/compare.html) shows all six groups with
 every film's scores, ranks and the judge's notes.
 
-Table 3 has every number. Read it in three blocks: what each run made and cost, what the model judge said, and what
-people said.
+Table 3 has every number, grouped by what each run made and cost, what the model judge said, and what people said.
 
-| Per setup | Plugin | Long prompt | Short prompt |
+| | Plugin | Long prompt | Short prompt |
 |---|---|---|---|
-| Films at spec (1080x1920, 60 fps, 45-75 s) | 6 of 6 | 6 of 6 | 6 of 6 |
-| Cost per run (at API prices, mean, range) | <span>$</span>8.41 (<span>$</span>6.49-12.46) | <span>$</span>7.77 (<span>$</span>4.28-11.88; 5 logged) | <span>$</span>3.70 (<span>$</span>2.75-4.49) |
-| Minutes per run (median, range) | 55.0 (41-66) | 61.4 (42-150) | 22.6 (19-28) |
-| Model, 1-5: looks like lit 3D pixel art | 3.50 ± 0.55 | 3.83 ± 0.41 | 3.83 ± 0.41 |
-| Model, 1-5: shapes and anatomy read correctly | 3.17 ± 0.41 | 3.17 ± 0.75 | 3.17 ± 0.41 |
-| Model, 1-5: explains the question | 3.50 ± 0.55 | 3.33 ± 0.52 | 3.67 ± 0.52 |
-| Model, 1-5: would post as it is | 2.67 ± 0.52 | 2.83 ± 0.41 | 2.67 ± 0.52 |
-| Model, side by side as rendered: mean rank (1 = best) | 2.83 ± 0.39 | 1.42 ± 0.51 | 1.75 ± 0.75 |
-| Model, side by side, bottom band cut: mean rank | 1.58 ± 0.67 | 2.17 ± 0.94 | 2.25 ± 0.75 |
-| My view, watching all 18 (setups known) | best light and colour | close behind | weakest by a wide margin |
+| **What each run made and cost** | | | |
+| Films that met the spec (1080x1920, 60 fps, 45 to 75 s) | 6 of 6 | 6 of 6 | 6 of 6 |
+| Cost per run at API prices: mean (range) | <span>$</span>8.41 (<span>$</span>6.49 to 12.46) | <span>$</span>7.77 (<span>$</span>4.28 to 11.88; 5 logged) | <span>$</span>3.70 (<span>$</span>2.75 to 4.49) |
+| Minutes per run: median (range) | 55.0 (41 to 66) | 61.4 (42 to 150) | 22.6 (19 to 28) |
+| **Model judge, one film at a time (1 to 5, higher is better)** | | | |
+| Looks like lit 3D pixel art | 3.50 ± 0.55 | 3.83 ± 0.41 | 3.83 ± 0.41 |
+| Shapes and bodies look right | 3.17 ± 0.41 | 3.17 ± 0.75 | 3.17 ± 0.41 |
+| Explains the question | 3.50 ± 0.55 | 3.33 ± 0.52 | 3.67 ± 0.52 |
+| Would post it as it is | 2.67 ± 0.52 | 2.83 ± 0.41 | 2.67 ± 0.52 |
+| **Model judge, side by side (mean rank, 1 is best)** | | | |
+| As rendered | 2.83 ± 0.39 | 1.42 ± 0.51 | 1.75 ± 0.75 |
+| With the bottom band cut off | 1.58 ± 0.67 | 2.17 ± 0.94 | 2.25 ± 0.75 |
+| **People** | | | |
+| My view, watching all 18 (knowing the setups) | best light and colour | close behind | weakest by a wide margin |
 | Ten friends, watching side by side: picked as best | 10 of 10 | 0 of 10 | 0 of 10 |
 
 *Table 3. The picture test, 18 runs. ± is one standard deviation, over six films for scores and twelve judgements
@@ -430,9 +433,13 @@ Fliki on the same question.](fig23_tools_boomerang.webp "Figure 11. The boomeran
 | Lit, shaded 3D shapes shown as crisp pixels | yes | partly: flat 8-bit sprites, some voxel shots | no: flat 8-bit sprites | no: smooth cartoon 3D, no pixels |
 | The same boomerang and thrower throughout | yes | no: the style changes from shot to shot | yes | no: a glider plane stands in for the wing |
 | Short words, readable, never cut off | yes | yes | caught mid-reveal in the stills | no: "SPINN", "hits faster air than" |
-| One exact number, with its source on screen | yes: the record throw, Manuel Schütz, 1999, and the physics source (Hunt, Cambridge, 2001) | number (238 m), no source in its stills | number (427.2 m), no source in its stills | no number |
-| A clean film to post | yes | watermark | no download on the free plan | watermark |
-| Model judge, 1-5: 3D pixel look / shapes / explains / would post | 3 / 3 / 4 / 2 | 3 / 2 / 3 / 2 | 3 / 3 / 2 / 2 | 1 / 2 / 2 / 1 |
+| One exact number, with its source on screen | yes: the record throw (Manuel Schütz, 1999) and the physics source (Hunt, Cambridge, 2001) | number (238 m), no source in its stills | number (427.2 m), no source in its stills | no number |
+| A clean film to post | yes | no: watermark | no: the free plan wouldn't export it | no: watermark |
+| **Model judge (1 to 5, higher is better)** | | | | |
+| Looks like lit 3D pixel art | 3 | 3 | 3 | 1 |
+| Shapes look right | 3 | 2 | 3 | 2 |
+| Explains the question | 4 | 3 | 2 | 2 |
+| Would post it as it is | 2 | 2 | 2 | 1 |
 
 *Table 4. The boomerang question, requirement by requirement, from the prompt and each film's stills. The plugin's
 film is the picture test's first run, which was made without voice or music; Fliki and HeyGen added both. Details and
@@ -455,15 +462,16 @@ distance counter was still climbing (237 m), as a mismatch with the 238 m record
 
 ### The plugin doesn't change the facts
 
-| Per script (mean over 18) | Full | No hooks | No checks | Bare | Alone |
+| Per script (mean of 18) | Full | No hooks | No checks | Bare | Alone |
 |---|---|---|---|---|---|
-| Cost (at API prices) | <span>$</span>2.20 | <span>$</span>2.38 | <span>$</span>2.15 | <span>$</span>1.87 | <span>$</span>0.19 |
-| Beats | 17.3 | 16.6 | 17.2 | 12.7 | 9.6 |
-| Numbers wrong in value, unit or thing counted | 0.11 | 0.11 | 0.22 | 0.11 | 0.11 |
-| Numbers no source supports | 1.06 | 0.94 | 1.28 | 0.83 | 0.56 |
+| Cost at API prices | <span>$</span>2.20 | <span>$</span>2.38 | <span>$</span>2.15 | <span>$</span>1.87 | <span>$</span>0.19 |
+| Beats (moments in the film) | 17.3 | 16.6 | 17.2 | 12.7 | 9.6 |
+| Wrong numbers: value, unit or thing counted (lower is better) | 0.11 | 0.11 | 0.22 | 0.11 | 0.11 |
+| Numbers no source supports (lower is better) | 1.06 | 0.94 | 1.28 | 0.83 | 0.56 |
 
-*Table 5. The script test: 90 runs, 18 per setup. Graded by Claude Opus 5.5, the same model that wrote the scripts,
-not by people.*
+*Table 5. The script test: 90 runs, 18 per setup. Full is the plugin as built; No hooks and No checks each remove one
+part; Bare keeps only the drawing kit and one example film; Alone is plain Claude Code. Graded by Claude Opus 5.5, the
+same model that wrote the scripts, not by people.*
 
 Wrong numbers were rare in every setup: twelve in all 90 scripts, and Full, Bare and Alone tied at 0.11 per script
 (Table 5). Alone had fewer unsupported numbers (0.56 against 1.06), within the noise, and cost about a twelfth as
@@ -548,9 +556,9 @@ art.](fig19_flat_vs_lit.webp "Figure 13. The same moment twice. Left: a flat 8-b
 
 | Tier | What I would have proposed | Reached? |
 |---|---|---|
-| 75% | An agent that turns a "why" question into a short flat 2D 8-bit video: sprites, on-screen words, one sourced number, music, all drawn by code | Yes. Flat sprites are still in the kit for walking characters and props |
-| 100% | The same with the look of 3D: lit, shaded shapes with depth, anatomy that reads correctly, the same frame every time | Yes, except fine human detail: hands bent the wrong way and a thumb passed through a coin, so hands got their own rules (reference photos, a frame-by-frame check). Creatures come out right from a reference photo |
-| 125% | Run a real channel with it: films at volume, posted on real platforms, a website, real viewers | Yes: 107 films, Reels on Instagram, films on YouTube, [whyarcade.com](https://whyarcade.com) |
+| 75% | An agent that turns a "why" question into a short, flat 2D 8-bit video: sprites, on-screen words, one sourced number and music, all drawn by code | Yes. Flat sprites are still in the kit for walking characters and props |
+| 100% | The same with the look of 3D: lit, shaded shapes with depth, bodies that look right, and the same frame every time | Yes, except fine human detail such as hands, which now have their own rules (Section 8). Creatures come out right when drawn from a reference photo |
+| 125% | Run a real channel with it: films at volume, posted on real platforms, with a website and real viewers | Yes: 107 films, Reels on Instagram, films on YouTube and [whyarcade.com](https://whyarcade.com) |
 
 *Table 6. The goal tiers, written in hindsight. I reached all three.*
 
