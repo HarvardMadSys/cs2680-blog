@@ -535,8 +535,9 @@ almost all of it drawing frames. Films that reused cached frames took a median 2
   better or worse.
 - **Small samples.** Three questions with two runs each in the picture test, six in the script test. Wrong numbers were
   too rare to separate setups.
-- **Model grading.** The script test's answer keys were drafted by a model after the runs began (hashed before any
-  grading), and the grader is from the same family as the writers.
+- **Model grading.** The script test was planned as 54 runs graded by people; it became 90 runs graded by a model. Its
+  answer keys were drafted by a model after the runs began (hashed before any grading), and the grader is from the
+  same family as the writers.
 - **The online tools ran once, on free plans.** One question, one run each, on free plans (watermarks, length limits,
   and 720x1280 exports where there was an export at all). HeyGen made 36 seconds after its free limit stopped a
   60-second run. Paid plans might do better. Hand animation and AI video models are compared by published prices.
@@ -561,11 +562,6 @@ art.](fig19_flat_vs_lit.webp "Figure 13. The same moment twice. Left: a flat 8-b
 | 125% | Run a real channel with it: films at volume, posted on real platforms, a website, real viewers | Yes: 107 films, Reels on Instagram, films on YouTube, [whyarcade.com](https://whyarcade.com) |
 
 *Table 6. The goal tiers, written in hindsight. I reached all three.*
-
-**What changed.** My first draft of this post tested whether the setup makes the number on screen come out right. The
-script test found no difference there. So I added the picture test, planned on 5 December before its first run, and
-after it ran the three closest online tools on one of its questions. The script test also changed from its plan: 90
-runs instead of 54, graded by a model instead of people, with answer keys written after the runs began.
 
 ## 7. Links
 
