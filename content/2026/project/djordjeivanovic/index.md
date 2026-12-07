@@ -232,7 +232,7 @@ between shades without blurring the pixels.
 
 Finally the canvas is scaled up exactly three times to 1080x1920, each pixel becoming a crisp 3x3 block. The words,
 the live number and the brand mark (a question mark whose dot is a vermilion square) are drawn on top at full
-resolution as vector type, so "bubble" is sharp while the shrimp is pixel art.
+resolution as vector type, so the word "bubble" on screen is sharp while the shrimp behind it is pixel art.
 
 The brand layer also darkens the bottom of every frame. Instagram, TikTok and YouTube print the caption, account
 name and sound title over the bottom of a vertical video. The plugin puts a dark band there so their white text stays
