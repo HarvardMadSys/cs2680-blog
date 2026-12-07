@@ -60,9 +60,13 @@ I also gave the same question to three online video tools: Fliki, Pictory and He
   in each frame. I think the gap comes from what a prompt can't carry: the plugin's skills for holding attention, for
   timing the picture against the words and sound, and for on-screen words that sound human. In a full film the plugin
   also writes the script and adds the narration and music, which no setup in this test had.
-- **A model judging still frames saw a tie.** Scoring one film at a time, it gave the three setups about the same
-  marks. Shown the films side by side, it ranked the plugin's last, because of a dark band the plugin puts at the
-  bottom of every frame for the platforms' captions. With that band cut off, it ranked the plugin's films first.
+- **A model judging still frames saw a tie.** To test frame quality on its own, I also had a model grade stills from
+  every film without telling it which setup made which. Scoring one film at a time, it gave the three setups about the
+  same marks. Shown the films side by side, it ranked the plugin's last, and its reason was a dark band at the bottom
+  of every frame. The plugin draws that band on purpose: on Instagram, TikTok and YouTube the bottom of a vertical
+  video is covered by the account name, the follow button, the caption and the sound's title, and the band keeps that
+  text readable. On a sheet of stills it looks like a broken frame. With the band cut off every film, the judge ranked
+  the plugin's films best on average.
 
 The sections follow the course's eight questions, from the gap to how I used AI.
 
