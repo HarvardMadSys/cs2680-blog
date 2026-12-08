@@ -181,10 +181,13 @@ From the proposal's levels:
 
 - **75%: reached.** Flow and ELISA analysis from upload to report on the local model, with chat. The FlowCAP-I and
   planted-problem evaluation ran against Claude Code, the plain sandbox and the no-model pipeline. My own timed by-hand
-  analysis of the same task took <!-- TODO: N --> minutes, with a summary error of <!-- TODO: X --> percentage points.
-  On the same scorer, BenchAnalyst's evaluation runs had errors of 0.65–1.18 points (Qwen3.6), Claude Code's 0.61–0.70
-  and the plain sandbox's 4.9–53.6. I had already seen BenchAnalyst's numbers for these mice, so the by-hand result is
-  not blind.
+  analysis of the same task took 11 minutes, with a summary error of 3.4 percentage points (the worst single value was
+  9.4 points off). My % Mac1+ of donor values were within 0.5 points of the experts'; the error came from where I put
+  the donor and host cuts and the host Mac1+ cut. On the same scorer, BenchAnalyst's evaluation runs had errors of
+  0.65–1.18 points (Qwen3.6) and took about a minute each, Claude Code's 0.61–0.70 in about 3 minutes, and the plain
+  sandbox's 4.9–53.6. Those times are the runs alone, before anyone checks the result. I had already seen BenchAnalyst's
+  numbers for these mice, so the by-hand result is not blind, and I did not write down my gate positions, so it has no
+  gating F1.
 - **100%: mostly reached.** The scRNA and IHC modules, the verifier with refusal, the citation checker, the
   planted-problem catch rate, Claude Code compared on every assay (18 analysis types), and the knowledge base with lab
   chat are all built. Not finished: grading the chat's accuracy, the five-paper interpretation test (one paper was
