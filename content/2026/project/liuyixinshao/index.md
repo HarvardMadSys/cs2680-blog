@@ -196,7 +196,7 @@ However, my project later expanded in another direction. After reasoning effort 
 
 ### Repository
 
-<https://github.com/LShao-projects/CS2680/tree/main/final_project>
+<https://github.com/LShao-projects/CS2680/tree/main/final_project> (currently private, accessible only to CS2680 staff)
 
 ### AI Use
 
