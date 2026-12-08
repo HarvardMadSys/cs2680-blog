@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" font-family="-apple-system, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">
+<title>Minutes to get through the 17-email inbox</title>
+<desc>By hand, reading: 23.3 min, one run. Narration length at 150 words per minute: Agent, no novelty filter 8.3 min (79% of facts), Agent 6.4 min (62% of facts), Opus 5.5, one prompt 2.6 min (33% of facts), Keyword rules, no LLM (n=2) 3.0 min (15% of facts).</desc>
+<rect width="820" height="300" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Minutes to get through the 17-email inbox</text>
+<text x="20.0" y="48.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">By hand: reading time, phone stopwatch. Agent and baselines: narration length at 150 wpm</text>
+<line x1="230.0" y1="60.0" x2="230.0" y2="234.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="230.0" y="250.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
+<line x1="310.0" y1="60.0" x2="310.0" y2="234.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="310.0" y="250.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">5</text>
+<line x1="390.0" y1="60.0" x2="390.0" y2="234.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="390.0" y="250.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">10</text>
+<line x1="470.0" y1="60.0" x2="470.0" y2="234.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="470.0" y="250.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">15</text>
+<line x1="550.0" y1="60.0" x2="550.0" y2="234.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="550.0" y="250.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">20</text>
+<line x1="630.0" y1="60.0" x2="630.0" y2="234.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="630.0" y="250.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">25</text>
+<line x1="230.0" y1="60.0" x2="230.0" y2="234.0" stroke="#bdbdbd" stroke-width="1"/>
+<text x="222.0" y="85.5" font-size="13" fill="#191919" text-anchor="end" font-weight="normal">By hand (reading, 1 run)</text>
+<path d="M230.0,72.0 H599.4 A4.0,4.0 0 0 1 603.4,76.0 V86.0 A4.0,4.0 0 0 1 599.4,90.0 H230.0 Z" fill="#a3a3a3"/>
+<text x="609.4" y="85.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">23.3</text>
+<text x="222.0" y="119.5" font-size="13" fill="#191919" text-anchor="end" font-weight="normal">Agent, no novelty filter</text>
+<path d="M230.0,106.0 H358.0 A4.0,4.0 0 0 1 362.0,110.0 V120.0 A4.0,4.0 0 0 1 358.0,124.0 H230.0 Z" fill="#a3a3a3"/>
+<line x1="359.9" y1="115.0" x2="364.1" y2="115.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="359.9" y1="110.0" x2="359.9" y2="120.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="364.1" y1="110.0" x2="364.1" y2="120.0" stroke="#191919" stroke-width="1.5"/>
+<text x="370.1" y="119.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">8.3</text>
+<text x="222.0" y="153.5" font-size="13" fill="#191919" text-anchor="end" font-weight="bold">Agent</text>
+<path d="M230.0,140.0 H328.3 A4.0,4.0 0 0 1 332.3,144.0 V154.0 A4.0,4.0 0 0 1 328.3,158.0 H230.0 Z" fill="#257de0"/>
+<line x1="326.2" y1="149.0" x2="338.3" y2="149.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="326.2" y1="144.0" x2="326.2" y2="154.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="338.3" y1="144.0" x2="338.3" y2="154.0" stroke="#191919" stroke-width="1.5"/>
+<text x="344.3" y="153.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">6.4</text>
+<text x="222.0" y="187.5" font-size="13" fill="#191919" text-anchor="end" font-weight="normal">Opus 5.5, one prompt</text>
+<path d="M230.0,174.0 H267.0 A4.0,4.0 0 0 1 271.0,178.0 V188.0 A4.0,4.0 0 0 1 267.0,192.0 H230.0 Z" fill="#a3a3a3"/>
+<line x1="266.9" y1="183.0" x2="275.0" y2="183.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="266.9" y1="178.0" x2="266.9" y2="188.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="275.0" y1="178.0" x2="275.0" y2="188.0" stroke="#191919" stroke-width="1.5"/>
+<text x="281.0" y="187.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">2.6</text>
+<text x="222.0" y="221.5" font-size="13" fill="#191919" text-anchor="end" font-weight="normal">Keyword rules, no LLM (n=2)</text>
+<path d="M230.0,208.0 H273.8 A4.0,4.0 0 0 1 277.8,212.0 V222.0 A4.0,4.0 0 0 1 273.8,226.0 H230.0 Z" fill="#a3a3a3"/>
+<text x="283.8" y="221.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">3.0</text>
+<text x="700.0" y="54.0" font-size="12" fill="#666666" text-anchor="start" font-weight="bold">What was said</text>
+<text x="700.0" y="85.5" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">read everything</text>
+<text x="700.0" y="119.5" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">79% of facts</text>
+<text x="700.0" y="153.5" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">62% of facts</text>
+<text x="700.0" y="187.5" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">33% of facts</text>
+<text x="700.0" y="221.5" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">15% of facts</text>
+<text x="335.0" y="264.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">minutes</text>
+<text x="20.0" y="286.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">Agent rows: mean ± std over 3 trials; they count narration only, not the user&#x27;s commands or waits. The by-hand run came after seeing these emails.</text>
+</svg>

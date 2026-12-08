@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 376" width="900" height="376" role="img" font-family="-apple-system, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">
+<title>Voice turn latency by stage</title>
+<desc>Median and 90th percentile seconds over 71 voice turns in 8 live sessions, one user, one turn at a time. Wait for end of speech: median 0.22 s, p90 0.22 s; Smart Turn check: median 0.04 s, p90 0.10 s; Speech to text (Parakeet): median 0.14 s, p90 0.38 s; Agent model call: median 0.46 s, p90 1.64 s; Text to speech, first audio: median 0.42 s, p90 0.97 s; Whole turn: end of speech to first audio: median 1.67 s, p90 4.53 s.</desc>
+<rect width="900" height="376" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Where a voice turn&#x27;s time goes</text>
+<text x="20.0" y="48.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">71 live voice turns, 8 sessions, one user, one turn at a time</text>
+<line x1="290.0" y1="72.0" x2="290.0" y2="290.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="290.0" y="306.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
+<line x1="374.0" y1="72.0" x2="374.0" y2="290.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="374.0" y="306.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">1</text>
+<line x1="458.0" y1="72.0" x2="458.0" y2="290.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="458.0" y="306.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">2</text>
+<line x1="542.0" y1="72.0" x2="542.0" y2="290.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="542.0" y="306.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">3</text>
+<line x1="626.0" y1="72.0" x2="626.0" y2="290.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="626.0" y="306.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">4</text>
+<line x1="710.0" y1="72.0" x2="710.0" y2="290.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="710.0" y="306.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">5</text>
+<text x="500.0" y="322.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">seconds</text>
+<line x1="290.0" y1="72.0" x2="290.0" y2="290.0" stroke="#bdbdbd" stroke-width="1"/>
+<text x="282.0" y="97.5" font-size="13" fill="#191919" text-anchor="end" font-weight="normal">Wait for end of speech</text>
+<path d="M290.0,84.0 H304.8 A4.0,4.0 0 0 1 308.8,88.0 V98.0 A4.0,4.0 0 0 1 304.8,102.0 H290.0 Z" fill="#a3a3a3"/>
+<path d="M308.8,87.0 L314.8,93.0 L308.8,99.0 L302.8,93.0 Z" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="318.8" y="97.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0.22 s  (p90 0.22 s)</text>
+<text x="282.0" y="131.5" font-size="13" fill="#191919" text-anchor="end" font-weight="normal">Smart Turn check</text>
+<path d="M290.0,118.0 H291.7 A1.6800000000000068,1.6800000000000068 0 0 1 293.4,119.7 V134.3 A1.6800000000000068,1.6800000000000068 0 0 1 291.7,136.0 H290.0 Z" fill="#a3a3a3"/>
+<path d="M298.1,121.0 L304.1,127.0 L298.1,133.0 L292.1,127.0 Z" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="308.1" y="131.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0.04 s  (p90 0.10 s)</text>
+<text x="282.0" y="165.5" font-size="13" fill="#191919" text-anchor="end" font-weight="normal">Speech to text (Parakeet)</text>
+<path d="M290.0,152.0 H297.5 A4.0,4.0 0 0 1 301.5,156.0 V166.0 A4.0,4.0 0 0 1 297.5,170.0 H290.0 Z" fill="#a3a3a3"/>
+<path d="M322.1,155.0 L328.1,161.0 L322.1,167.0 L316.1,161.0 Z" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="332.1" y="165.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0.14 s  (p90 0.38 s)</text>
+<text x="282.0" y="199.5" font-size="13" fill="#191919" text-anchor="end" font-weight="normal">Agent model call</text>
+<path d="M290.0,186.0 H325.0 A4.0,4.0 0 0 1 329.0,190.0 V200.0 A4.0,4.0 0 0 1 325.0,204.0 H290.0 Z" fill="#a3a3a3"/>
+<path d="M427.7,189.0 L433.7,195.0 L427.7,201.0 L421.7,195.0 Z" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="437.7" y="199.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0.46 s  (p90 1.64 s)</text>
+<text x="282.0" y="233.5" font-size="13" fill="#191919" text-anchor="end" font-weight="normal">Text to speech, first audio</text>
+<path d="M290.0,220.0 H320.9 A4.0,4.0 0 0 1 324.9,224.0 V234.0 A4.0,4.0 0 0 1 320.9,238.0 H290.0 Z" fill="#a3a3a3"/>
+<path d="M371.2,223.0 L377.2,229.0 L371.2,235.0 L365.2,229.0 Z" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="381.2" y="233.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0.42 s  (p90 0.97 s)</text>
+<line x1="20.0" y1="255.0" x2="710.0" y2="255.0" stroke="#bdbdbd" stroke-width="1"/>
+<text x="282.0" y="277.5" font-size="13" fill="#191919" text-anchor="end" font-weight="bold">Whole turn: end of speech to first audio</text>
+<path d="M290.0,264.0 H426.5 A4.0,4.0 0 0 1 430.5,268.0 V278.0 A4.0,4.0 0 0 1 426.5,282.0 H290.0 Z" fill="#257de0"/>
+<path d="M670.8,267.0 L676.8,273.0 L670.8,279.0 L664.8,273.0 Z" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="680.8" y="277.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">1.67 s  (p90 4.53 s)</text>
+<path d="M20.0,317.0 H34.0 A4.0,4.0 0 0 1 38.0,321.0 V323.0 A4.0,4.0 0 0 1 34.0,327.0 H20.0 Z" fill="#a3a3a3"/>
+<text x="44.0" y="326.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">median</text>
+<path d="M110.0,317.0 L115.0,322.0 L110.0,327.0 L105.0,322.0 Z" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="120.0" y="326.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">90th percentile</text>
+<text x="20.0" y="348.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">Whole turn = end of speech to the browser starting playback. Beyond the stages above, it</text>
+<text x="20.0" y="363.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">includes tool calls, the patience hold on unfinished words, and audio transport.</text>
+</svg>
