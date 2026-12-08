@@ -192,10 +192,13 @@ market adds six small ones and the swarm none.](fig06_who_acted.svg "Figure 6. W
 Three agents carry every structure. The market adds six more that do real work at least once; the
 team adds one; the swarm adds none.
 
+![One swarm run replayed in the 3D office: ENTJ passes the baton to ESTJ while the other fourteen
+agents stay at their desks.](fig09_swarm_flow.gif "Figure 7. One swarm run, played back at 4× (case appr_single_9, 15 steps). ENTJ posts the first artifact, passes the baton to ESTJ, and ESTJ closes. Two agents carry the run; the other fourteen never act. This is what a Gini of 0.81 looks like from inside a single run.")
+
 ### Personas barely survive the controls
 
 ![A horizontal bar chart of mean bid by persona, from ENTJ at 7.96 down to ISFP at
-3.68.](fig07_mean_bid.svg "Figure 7. Mean bid by persona in the 36 market runs. Pale bars are the three agents handed policy documents in every run.")
+3.68.](fig07_mean_bid.svg "Figure 8. Mean bid by persona in the 36 market runs. Pale bars are the three agents handed policy documents in every run.")
 
 Mean bid by persona in the market runs from ENTJ at 7.96 to ISFP at 3.68 — almost none of it survives
 a within-run label permutation. The one effect that does: extraverts bid **+0.59** higher than
@@ -204,19 +207,6 @@ Low-powered on 16 agents; worth reporting, not worth building on.
 
 One behavioural regularity is larger than the whole bidding spread: **INFP placed no bid at all in 19
 of 36 market runs**, where other non-holders abstain in 0–14%.
-
-### A confound the replay made visible
-
-Counting who files the closing artifact looks clean: ENTJ, ESTJ and INTJ close almost every run. It
-is a harness artifact. Materials go to agents in fixed cast-list order, so those three held policy
-documents in all 108 runs — and whoever holds the materials closes the case. It is therefore
-**labelled uninterpretable rather than reported as a persona finding**.
-
-This is where the replay earned its place. The summary metrics looked like a leadership result until
-I watched a single run and saw that the closer was simply whoever had been handed the documents.
-
-![One swarm run replayed in the 3D office: ENTJ passes the baton to ESTJ while the other fourteen
-agents stay at their desks.](fig09_swarm_flow.gif "Figure 8. One swarm run, played back at 4× (case appr_single_9, 15 steps). ENTJ posts the first artifact, passes the baton to ESTJ, and ESTJ closes. Two agents carry the run; the other fourteen never act. This is what a Gini of 0.81 looks like from inside a single run.")
 
 ### Findings that hold up
 
