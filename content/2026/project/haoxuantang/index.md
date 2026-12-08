@@ -31,12 +31,25 @@ model they are much weaker. Per-assay programs keep the data local, but they don
 that does both, and a fair test of whether it works: **can a 35B open model on one lab GPU analyse raw data well enough
 to trust, and is it the tools or the model that makes the difference?**
 
+The poster summed up the gap in one table:
+
+| | Per-assay software (FlowJo, Prism) | Coding agents (Claude Code, Biomni) | BenchAnalyst |
+|---|:-:|:-:|:-:|
+| A model picks the steps | no | yes | yes |
+| No number can be made up | yes | no | yes |
+| Every number traces to its source | partly | no | yes |
+| Data never leaves the lab | yes | partly | yes |
+| 15 assays, raw file to figure | no | partly | yes |
+| Data problems flagged for sign-off | no | no | yes |
+
+Coding agents keep the data in the lab only when they run on a local model.
+
 ## Design
 
-![The app's working board for a flow cytometry analysis: the gating strategy, a CD4 vs CD8 plot and the stored per-sample numbers](app_gating_board.webp)
-*The app's Analysis stage for a flow cytometry experiment (synthetic demo data). The table on the right shows the
-analysis's stored numbers; dragging a gate updates every number and test, and Apply makes a new version without the
-model.*
+<figure class="post-figure">
+  <img src="how_it_works.webp" width="600" loading="lazy" alt="Diagram: raw files and the experiment's sheet go to the local model, which calls the assay tools; the tools return IDs and summaries and store every number in the artifact store; the verifier and the report read from the store. Below, the app's five stages, and a request in words that sends the model back to revise a step.">
+  <figcaption>How it works, from the poster. The model only chooses tool calls. Every number comes from a tool and is stored with an ID, and the report may cite only stored numbers. The diagram names the current model, Qwen4-35B-A3B; the registered rounds used Qwen3.6-35B-A3B.</figcaption>
+</figure>
 
 - **A local model decides what to run.** Qwen3.6-35B-A3B in the registered rounds, Qwen4-35B-A3B later, both 4-bit
   (NVFP4) on one 32 GB GPU, served with vLLM. Public model endpoints are refused.
@@ -54,6 +67,23 @@ model.*
 
 Around this sits a desktop and web app with five stages per experiment: raw data, labels, analysis, results and figures.
 It also has a knowledge base of finished analyses that flags results that disagree across experiments.
+
+<figure class="post-figure">
+  <a href="app_window.webp"><img src="app_window.webp" loading="lazy" alt="The app's main window during a flow cytometry analysis, with each part labelled: the experiments in the sidebar, the five stage tabs, the gating strategy thumbnails, the selected gate's plot, the board or steps switch, the lab tools at the foot of the sidebar, the samples and gate hierarchy, the chat box and the stored numbers."></a>
+  <figcaption>The main window during a flow cytometry analysis, with each part labelled (synthetic demo data; click to enlarge).</figcaption>
+</figure>
+
+The window reads from left to right. You pick an experiment in the sidebar and move through its stages in the tabs
+along the top. The middle of the window is the working board for the current stage. On a flow analysis it shows:
+
+- the gating strategy as a row of thumbnails;
+- the selected gate's plot;
+- that gate's stored numbers for every sample.
+
+Dragging a gate updates every number and test, and Apply saves the change as a new version without the model. The
+chat box at the bottom is the one place to ask a question or change a step in words.
+
+![A four-panel publication figure made in the app: a box plot with a P value, dose-response curves with IC50s, Kaplan-Meier survival with numbers at risk, and tumour growth](pubfig.webp "The Figures stage, from the poster: four panels from three analyses (flow, a viability plate, a survival study) at double-column width, drawn from stored results with the stored tests and IC50s. Synthetic demo data.")
 
 ## How it was evaluated
 
@@ -82,9 +112,6 @@ intervals. Against Claude Code the question was non-inferiority with a margin of
 4500 (32 GB) on the course cluster.
 
 ## Results, including the losses
-
-![Three registered rounds: scRNA ARI and SEA-AD error per dataset for each system](fig_rounds.svg)
-*Each dot is one fresh dataset (the mean of 3 runs); the bar is the system's mean.*
 
 **Round 1 (eval-v1.3.1): not supported.**
 
@@ -120,11 +147,11 @@ the NeuN detection, on development data only.
   that curated panels lack, such as fetal lung tip progenitors, B-cell maturation states and prostate hillock cells. A
   frontier model names these from its own knowledge.
 
+![Round 3: ARI of BenchAnalyst and Claude Code on each of 10 new scRNA datasets, and the mean ARI of both in rounds 1 to 3](fig_round3.svg "From the poster. Left: round 3, ARI against the authors' cell types on each of the 10 new datasets, for BenchAnalyst eval-v1.8 (filled) and Claude Code (open), each the mean of 3 runs. Right: the mean ARI of both systems in every round.")
+
 **Every analysis type (exploratory).**
 
-![BenchAnalyst minus each system, in accuracy points, for 18 analysis types](fig_every_assay.svg)
-*Exploratory, on tasks seen during development: BenchAnalyst eval-v2.0, the sandbox and Biomni on Qwen4-35B-A3B, and
-Claude Code on its frontier model. 3 runs per task and system; a run without the requested table counts 0.*
+![BenchAnalyst minus each system, in accuracy points, for 18 analysis types](fig_every_assay.svg "From the poster. BenchAnalyst eval-v2.0 minus each system, in accuracy points, on tasks seen during development. Accuracy runs from 0 to 1, where 1 matches the published or vendor reference; a point is 0.01. Blue: BenchAnalyst better. Orange: the sandbox better. Green: Biomni better. Open bars: Claude Code better. Circles: a tie within 2 points. The sandbox and Biomni ran on Qwen4-35B-A3B, Claude Code on its frontier model. 3 runs per task and system; a run without the requested table counts 0.")
 
 - **Against the same local model**, BenchAnalyst was better on 9, tied on 5 and worse on 4 of 18 analysis types against
   the sandbox, and 8 / 6 / 4 against Biomni.
