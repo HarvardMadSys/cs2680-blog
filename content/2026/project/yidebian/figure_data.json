@@ -1,0 +1,230 @@
+{
+ "capacity": {
+  "MTP on, 16 state slots (3 concurrent)": [
+   {
+    "visitors": 4,
+    "req_per_min": 71.0,
+    "E_first_p50_s": 2.1,
+    "T_first_p50_s": 1.2,
+    "errors": 0
+   },
+   {
+    "visitors": 8,
+    "req_per_min": 82.0,
+    "E_first_p50_s": 3.4,
+    "T_first_p50_s": 3.1,
+    "errors": 0
+   },
+   {
+    "visitors": 16,
+    "req_per_min": 75.0,
+    "E_first_p50_s": 6.7,
+    "T_first_p50_s": 9.9,
+    "errors": 0
+   },
+   {
+    "visitors": 24,
+    "req_per_min": 73.0,
+    "E_first_p50_s": 9.6,
+    "T_first_p50_s": 18.9,
+    "errors": 0
+   }
+  ],
+  "MTP on, 30 slots, mem 0.95 (6 concurrent)": [
+   {
+    "visitors": 4,
+    "req_per_min": 70.0,
+    "E_first_p50_s": 2.9,
+    "T_first_p50_s": 1.2,
+    "errors": 0
+   },
+   {
+    "visitors": 8,
+    "req_per_min": 101.0,
+    "E_first_p50_s": 3.4,
+    "T_first_p50_s": 2.0,
+    "errors": 0
+   },
+   {
+    "visitors": 16,
+    "req_per_min": 110.0,
+    "E_first_p50_s": 4.3,
+    "T_first_p50_s": 6.5,
+    "errors": 0
+   },
+   {
+    "visitors": 24,
+    "req_per_min": 66.0,
+    "E_first_p50_s": 8.8,
+    "T_first_p50_s": 23.9,
+    "errors": 0
+   }
+  ],
+  "MTP off, 48 slots (9 concurrent)": [
+   {
+    "visitors": 4,
+    "req_per_min": 86.0,
+    "E_first_p50_s": 5.3,
+    "T_first_p50_s": 0.8,
+    "errors": 0
+   },
+   {
+    "visitors": 8,
+    "req_per_min": 113.0,
+    "E_first_p50_s": 2.7,
+    "T_first_p50_s": 0.8,
+    "errors": 0
+   },
+   {
+    "visitors": 16,
+    "req_per_min": 107.0,
+    "E_first_p50_s": 4.8,
+    "T_first_p50_s": 4.4,
+    "errors": 0
+   },
+   {
+    "visitors": 24,
+    "req_per_min": 86.0,
+    "E_first_p50_s": 6.6,
+    "T_first_p50_s": 15.2,
+    "errors": 0
+   }
+  ],
+  "MTP off, 72 slots (14 concurrent)": [
+   {
+    "visitors": 4,
+    "req_per_min": 75.0,
+    "E_first_p50_s": 5.0,
+    "T_first_p50_s": 0.9,
+    "errors": 0
+   },
+   {
+    "visitors": 8,
+    "req_per_min": 118.0,
+    "E_first_p50_s": 3.6,
+    "T_first_p50_s": 1.0,
+    "errors": 0
+   },
+   {
+    "visitors": 16,
+    "req_per_min": 116.0,
+    "E_first_p50_s": 3.9,
+    "T_first_p50_s": 2.4,
+    "errors": 0
+   },
+   {
+    "visitors": 24,
+    "req_per_min": 86.0,
+    "E_first_p50_s": 8.6,
+    "T_first_p50_s": 11.6,
+    "errors": 0
+   }
+  ]
+ },
+ "exam_T_score_runs": {
+  "Base model": {
+   "session": "12-04",
+   "runs": [
+    46.7,
+    50.0,
+    45.8
+   ],
+   "mean": 47.5
+  },
+  "After CPT": {
+   "session": "12-04",
+   "runs": [
+    50.8,
+    60.0,
+    57.5
+   ],
+   "mean": 56.1
+  },
+  "SFT step 54": {
+   "session": "12-04",
+   "runs": [
+    66.7,
+    67.5,
+    66.7
+   ],
+   "mean": 67.0
+  },
+  "SFT step 54 (same file)": {
+   "session": "12-06",
+   "runs": [
+    54.2,
+    57.5,
+    59.2
+   ],
+   "mean": 57.0
+  },
+  "DPO lr 2.5e-6": {
+   "session": "12-06",
+   "runs": [
+    58.3,
+    60.0,
+    54.2
+   ],
+   "mean": 57.5
+  },
+  "DPO lr 5e-6 (other server)": {
+   "session": "12-06*",
+   "runs": [
+    57.5,
+    60.8,
+    59.2
+   ],
+   "mean": 59.2
+  },
+  "DPO lr 5e-6, half (other server)": {
+   "session": "12-06*",
+   "runs": [
+    55.0,
+    60.8,
+    60.0
+   ],
+   "mean": 58.6
+  }
+ },
+ "models": {
+  "Qwen3.6-35B-A3B (live)": {
+   "wrong_mean_of_2_rounds": 27.0,
+   "round1": 25,
+   "round2": 29,
+   "n": 144,
+   "text_done_median_s": 0.981,
+   "presses": 24
+  },
+  "Gemma-4-26B-A4B": {
+   "wrong_mean_of_2_rounds": 16.5,
+   "round1": 16,
+   "round2": 17,
+   "n": 144,
+   "text_done_median_s": 2.017,
+   "presses": 24
+  },
+  "Qwen3.8-27B": {
+   "wrong_mean_of_2_rounds": 20.5,
+   "round1": 18,
+   "round2": 23,
+   "n": 144,
+   "text_done_median_s": 4.081,
+   "presses": 24
+  },
+  "Gemma-4-31B": {
+   "wrong_mean_of_2_rounds": 7.0,
+   "round1": 7,
+   "round2": 7,
+   "n": 144,
+   "text_done_median_s": 7.327,
+   "presses": 24
+  },
+  "Shipped: Gemma-4-31B precomputed\n+ Qwen word block (live)": {
+   "wrong_single_round": 5,
+   "live_qwen_same_round": 23,
+   "n": 144,
+   "text_done_median_s": 0.541,
+   "presses": 28
+  }
+ }
+}
