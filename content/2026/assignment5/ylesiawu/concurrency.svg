@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 480" width="680" height="480" role="img" font-family="'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>Tasks open at once vs solves, run time and reply speed</title>
+<desc>Assignment 4 local runs on the 25 provided tasks with one server setup (LPM scheduling and a 4 GB host cache), changing only how many tasks were open at once. 12 open: 16 solved, 110.6 min, 5.9 s median reply, 91% cache hits. 16 open: 20 solved, 99.4 min, 8.5 s, 80%. 20 open: 17 solved, 104.1 min, 13.3 s, 66%. All 25 open: 11 solved, 85.8 min, 16 s, 60%.</desc>
+<rect width="680" height="480" fill="#FFFFFF"/>
+<circle cx="30" cy="28" r="6" fill="#8C1515"/>
+<text x="42.0" y="33.0" font-size="15" fill="#3B4147" text-anchor="start" font-weight="400">16 open: the most solved</text>
+<circle cx="250" cy="28" r="6" fill="#646A72"/>
+<text x="262.0" y="33.0" font-size="15" fill="#3B4147" text-anchor="start" font-weight="400">Other settings</text>
+<text x="52.0" y="64.0" font-size="15" fill="#1E2126" text-anchor="start" font-weight="600">Tasks solved (of 25)</text>
+<path d="M52 212 H342" stroke="#DEE2E7"/>
+<path d="M66.0 140.3 L146.6 122.4 L227.2 135.8 L328.0 162.7" fill="none" stroke="#B9BEC6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="66.0" cy="140.3" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="66.0" y="129.3" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">16</text>
+<circle cx="146.6" cy="122.4" r="5" fill="#8C1515" stroke="#FFFFFF" stroke-width="2"/>
+<text x="146.6" y="111.4" font-size="14" fill="#1E2126" text-anchor="middle" font-weight="600">20</text>
+<circle cx="227.2" cy="135.8" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="227.2" y="124.8" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">17</text>
+<circle cx="328.0" cy="162.7" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="328.0" y="151.7" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">11</text>
+<text x="66.0" y="232.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">12</text>
+<text x="146.6" y="232.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">16</text>
+<text x="227.2" y="232.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">20</text>
+<text x="328.0" y="232.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">25</text>
+<text x="366.0" y="64.0" font-size="15" fill="#1E2126" text-anchor="start" font-weight="600">Whole-run time (min)</text>
+<path d="M366 212 H656" stroke="#DEE2E7"/>
+<path d="M380.0 108.8 L460.6 119.2 L541.2 114.8 L642.0 131.9" fill="none" stroke="#B9BEC6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="380.0" cy="108.8" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="380.0" y="97.8" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">111</text>
+<circle cx="460.6" cy="119.2" r="5" fill="#8C1515" stroke="#FFFFFF" stroke-width="2"/>
+<text x="460.6" y="108.2" font-size="14" fill="#1E2126" text-anchor="middle" font-weight="600">99</text>
+<circle cx="541.2" cy="114.8" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="541.2" y="103.8" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">104</text>
+<circle cx="642.0" cy="131.9" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="642.0" y="120.9" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">86</text>
+<text x="380.0" y="232.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">12</text>
+<text x="460.6" y="232.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">16</text>
+<text x="541.2" y="232.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">20</text>
+<text x="642.0" y="232.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">25</text>
+<text x="52.0" y="270.0" font-size="15" fill="#1E2126" text-anchor="start" font-weight="600">Median reply time (s)</text>
+<path d="M52 418 H342" stroke="#DEE2E7"/>
+<path d="M66.0 385.0 L146.6 370.4 L227.2 343.5 L328.0 328.4" fill="none" stroke="#B9BEC6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="66.0" cy="385.0" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="66.0" y="374.0" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">5.9</text>
+<circle cx="146.6" cy="370.4" r="5" fill="#8C1515" stroke="#FFFFFF" stroke-width="2"/>
+<text x="146.6" y="359.4" font-size="14" fill="#1E2126" text-anchor="middle" font-weight="600">8.5</text>
+<circle cx="227.2" cy="343.5" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="227.2" y="332.5" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">13.3</text>
+<circle cx="328.0" cy="328.4" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="328.0" y="317.4" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">16.0</text>
+<text x="66.0" y="438.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">12</text>
+<text x="146.6" y="438.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">16</text>
+<text x="227.2" y="438.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">20</text>
+<text x="328.0" y="438.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">25</text>
+<text x="366.0" y="270.0" font-size="15" fill="#1E2126" text-anchor="start" font-weight="600">Prefix-cache hit rate (%)</text>
+<path d="M366 418 H656" stroke="#DEE2E7"/>
+<path d="M380.0 316.1 L460.6 328.4 L541.2 344.1 L642.0 350.8" fill="none" stroke="#B9BEC6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="380.0" cy="316.1" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="380.0" y="305.1" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">91</text>
+<circle cx="460.6" cy="328.4" r="5" fill="#8C1515" stroke="#FFFFFF" stroke-width="2"/>
+<text x="460.6" y="317.4" font-size="14" fill="#1E2126" text-anchor="middle" font-weight="600">80</text>
+<circle cx="541.2" cy="344.1" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="541.2" y="333.1" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">66</text>
+<circle cx="642.0" cy="350.8" r="5" fill="#646A72" stroke="#FFFFFF" stroke-width="2"/>
+<text x="642.0" y="339.8" font-size="14" fill="#3B4147" text-anchor="middle" font-weight="400">60</text>
+<text x="380.0" y="438.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">12</text>
+<text x="460.6" y="438.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">16</text>
+<text x="541.2" y="438.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">20</text>
+<text x="642.0" y="438.0" font-size="14" fill="#646A72" text-anchor="middle" font-weight="400">25</text>
+<text x="340.0" y="464.0" font-size="15" fill="#3B4147" text-anchor="middle" font-weight="400">Tasks open at once</text>
+</svg>
