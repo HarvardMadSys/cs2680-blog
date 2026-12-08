@@ -99,7 +99,7 @@ The main experiment has four conditions:
 
 In addition, I also use Claude Code with Claude Sonnet 5.5 (`reasoning_effort = high`) as a baseline.
 
-For the harness, I first developed it using 22 tasks that could be repeatedly opened and rerun. Then, on 10 tasks I never opened, I used only the scores to choose one of two candidate versions. After making the selection, I froze the harness. I then used 10 new unopened tasks for confirmation. I treat these 20 unopened tasks together as the validation set. (Since 10 of the 20 verification tasks are used to select between two candidate harness versions, the verification results may be overly optimistic about the harness.)
+For the harness, I first developed it using 22 tasks that could be repeatedly opened and rerun. Then, on 10 tasks I never opened, I used only the scores to choose one of two candidate versions. After making the selection, I froze the harness. I then used 10 new unopened tasks for confirmation. I treat these 20 unopened tasks together as the validation set. (Since 10 of the 20 validation tasks are used to select between two candidate harness versions, the validation results may be overly optimistic about the harness.)
 
 ![Diagram of the evaluation workflow in four stages: Develop on 22 tasks I opened, then Select on 10 tasks, Freeze, Confirm on 10 tasks, and Test on 20 tasks, all on tasks I never opened. Select and Confirm together form the validation set of 20 tasks.](evaluation-workflow.svg "Figure 2. How the harness was developed and evaluated. Only the 22 development tasks were ever opened. The harness was frozen after one of two versions was selected on 10 unopened tasks, then confirmed on 10 more and tested on 20 new ones.")
 
