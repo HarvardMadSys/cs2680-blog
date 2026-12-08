@@ -6,7 +6,7 @@ summary: "An LLM agent that searches past stock data for trading rules can peek 
 tags: ["agents", "evaluation", "finance", "data-leakage"]
 draft: false
 toc: true
-cover: "headline_main.svg"
+cover: "headline_main.webp"
 coverAlt: "Bar chart. Claude Opus 5.5 with no guards: backtest Sharpe ratio +2.33, the five years after +0.02, so 1% of the backtest survived. With all three guards: backtest +1.88, the five years after +0.61, so 32% survived."
 coverCaption: "Claude Opus 5.5 searching US stocks for trading rules. Light bars: the Sharpe ratio its backtest promised. Dark bars: what the same rules earned in the five years after, which the agent never saw. Mean of 12 runs (3 seeds × 4 periods, 2006–2025), market-neutral portfolio, after trading costs."
 ---
@@ -68,8 +68,11 @@ much more of it: +0.61 in the five years after, positive in 9 of the 12 periods.
 backtest minus reality, fell from 2.31 to 1.27 Sharpe points. GPT-6.2 Astra and Gemini 4 Neon
 behaved the same way (+0.57 and +0.59 after their backtests). Most of the gain comes from restoring
 the timestamps: with G1 alone switched off, the backtest rose to +2.57 and the rules then earned
-+0.05, almost as badly as with no guards at all. Switching off G2 or G3 alone made no measurable
-difference to the gap in these runs.
++0.05, almost as badly as with no guards at all. For Opus, switching off G2 or G3 alone made no
+measurable difference to the gap. For GPT-6.2 Astra, Gemini 4 Neon and the course's expert model,
+though, hiding names and dates (G2) did keep the backtest more honest: when they saw tickers and
+years, 5 to 13 percentage points more of the backtest's Sharpe ratio disappeared afterwards, and
+their rules earned no more.
 
 **What it does not fix.** Even with every guard on, about two thirds of the backtest's Sharpe
 ratio disappeared (a decay of 68%, against 99% without guards). No guarded run beat the S&P 500 in
@@ -291,10 +294,12 @@ the guarded agent (bootstrap differences):
   +0.85 to +1.80. G1 alone accounts for nearly everything that Baseline 1, with every guard off,
   does (+2.33 → +0.02). The standard model shows the same at a lower level: +0.97 → +0.20 with
   every guard, +1.92 → −0.43 without G1.
-- **G2 off (tickers and dates shown)** changes nothing measurable: +1.72 → +0.57 against
+- **G2 off (tickers and dates shown)** changes nothing measurable for Opus: +1.72 → +0.57 against
   +1.88 → +0.61, a decay difference of −1% [−13%, +17%]. Seeing names and calendar years did not
-  raise Opus's out-of-sample Sharpe, and it did not raise any other model's either (see "Five
-  models, one desk" below).
+  raise Opus's out-of-sample Sharpe, and it did not raise any other model's either. For three of
+  the other four models it did raise the decay, by 5 to 13 points with intervals above zero (see
+  "Five models, one desk" below): for them, anonymisation keeps the backtest more honest, even
+  though it does not make the rules earn more.
 - **G3 off (no trial accounting)** leaves the overstatement about the same: a decay difference of
   +8% [−1%, +25%] and a drop difference of −0.27 to +0.44. What G3 changes is whether anything
   trades, and for Opus it seldom says no. The deflated-Sharpe gate let a strategy through in 11 of
