@@ -86,7 +86,7 @@ Re-check primarily examines the final state after the task has ended. Once the m
 
 ## 3. Evaluation
 
-Because the course provided me with a $200 API budget, I ended up randomly selecting 66 AutomationBench tasks, including 33 Sales and 33 Marketing. Four were used for the human baseline, and the remaining 62 were divided into development, validation, and final test sets.
+Because the course provided me with a $200 API budget, I ended up randomly selecting 66 AutomationBench tasks, including 33 Sales and 33 Marketing. 4 were used for the human baseline, and the remaining 62 were divided into development, validation, and final test sets.
 
 The main experiment has four conditions:
 
