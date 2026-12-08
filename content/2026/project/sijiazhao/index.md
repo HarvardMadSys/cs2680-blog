@@ -1,5 +1,5 @@
 ---
-title: "Training on diverse error messages changed what my agent said, not whether it finished the task"
+title: "Beyond Error Templates: Does Diverse Recovery Training Improve Tool-Using Agents?"
 date: 2026-12-08
 authors: ["Sijia Zhao"]
 summary: "Does training on diverse error messages improve the robustness of tool-using agents? I investigate this question through controlled fine-tuning experiments and evaluation on unseen tasks and error messages. The results reveal how error wording diversity affects error diagnosis, recovery behavior, and end-to-end task completion, highlighting the importance of evaluating agent performance beyond individual recovery steps."
