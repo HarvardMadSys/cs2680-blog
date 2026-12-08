@@ -1,6 +1,6 @@
 ---
 title: "For Go-To-Market Tasks, Does an Agent Harness Still Help When the Model Thinks?"
-date: 2026-12-08
+date: 2026-12-06
 authors: ["Liuyixin Shao"]
 summary: "I designed an agent harness using Claude Sonnet 5.5 for the Sales and Marketing tasks in AutomationBench and compared it with AutomationBench's own runner and Claude Code. With reasoning_effort = none, my harness performed significantly better than the runner; with reasoning_effort = high, the two were almost tied on the final test set."
 tags: ["agent-harness", "agent-design", "evaluation", "benchmarking", "reasoning"]
