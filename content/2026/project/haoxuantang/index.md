@@ -31,18 +31,10 @@ model they are much weaker. Per-assay programs keep the data local, but they don
 that does both, and a fair test of whether it works: **can a 35B open model on one lab GPU analyse raw data well enough
 to trust, and is it the tools or the model that makes the difference?**
 
-The poster summed up the gap in one table:
-
-| | Per-assay software (FlowJo, Prism) | Coding agents (Claude Code, Biomni) | BenchAnalyst |
-|---|:-:|:-:|:-:|
-| A model picks the steps | no | yes | yes |
-| No number can be made up | yes | no | yes |
-| Every number traces to its source | partly | no | yes |
-| Data never leaves the lab | yes | partly | yes |
-| 15 assays, raw file to figure | no | partly | yes |
-| Data problems flagged for sign-off | no | no | yes |
-
-Coding agents keep the data in the lab only when they run on a local model.
+<figure class="post-figure">
+  <img src="what_sets_it_apart.webp" width="720" loading="lazy" alt="Table comparing per-assay software (FlowJo, Prism), coding agents (Claude Code, Biomni) and BenchAnalyst. A model picks the steps: no, yes, yes. No number can be made up: yes, no, yes. Every number traces to its source: partly, no, yes. Data never leaves the lab: yes, partly, yes. 15 assays, raw file to figure: no, partly, yes. Data problems flagged for sign-off: no, no, yes.">
+  <figcaption>How BenchAnalyst compares with the tools labs use now, from the poster.</figcaption>
+</figure>
 
 ## Design
 
