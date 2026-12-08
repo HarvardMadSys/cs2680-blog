@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 402" width="760" height="402" role="img" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<title>Kinds of error among the claims the judge flagged, seven models together</title>
+<desc>How many students said it: 609 claims (605 partly supported, 1 unsupported, 3 contradicted). Meaning of a rating row: 281 claims (240 partly supported, 40 unsupported, 1 contradicted). Not in the source: 583 claims (406 partly supported, 170 unsupported, 7 contradicted). A source misread or overstated: 391 claims (360 partly supported, 22 unsupported, 9 contradicted). Wrong number: 93 claims (78 partly supported, 0 unsupported, 15 contradicted). “Not mentioned” when it is: 39 claims (11 partly supported, 6 unsupported, 22 contradicted).</desc>
+<rect width="760" height="402" fill="#ffffff"/>
+<text x="18" y="24" font-size="12.5" fill="#191919" font-weight="600">The judge’s verdict on the claim:</text>
+<rect x="246" y="13" width="12" height="12" rx="2" fill="#84b9f3"/>
+<text x="264" y="24" font-size="12.5" fill="#191919">Partly supported (1,700)</text>
+<rect x="437.2" y="13" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="455.2" y="24" font-size="12.5" fill="#191919">Unsupported (239)</text>
+<rect x="584.3" y="13" width="12" height="12" rx="2" fill="#0e3d7e"/>
+<text x="602.3" y="24" font-size="12.5" fill="#191919">Contradicted (57)</text>
+<text x="318" y="54" font-size="12.5" fill="#191919" text-anchor="end" font-weight="600">What the claim got wrong, with an example</text>
+<line x1="330" y1="68" x2="330" y2="350" stroke="#c2c2c2" stroke-width="1"/>
+<text x="330" y="368" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="390" y1="68" x2="390" y2="350" stroke="#e7e7e7" stroke-width="1"/>
+<text x="390" y="368" font-size="12" fill="#666666" text-anchor="middle">100</text>
+<line x1="450" y1="68" x2="450" y2="350" stroke="#e7e7e7" stroke-width="1"/>
+<text x="450" y="368" font-size="12" fill="#666666" text-anchor="middle">200</text>
+<line x1="510" y1="68" x2="510" y2="350" stroke="#e7e7e7" stroke-width="1"/>
+<text x="510" y="368" font-size="12" fill="#666666" text-anchor="middle">300</text>
+<line x1="570" y1="68" x2="570" y2="350" stroke="#e7e7e7" stroke-width="1"/>
+<text x="570" y="368" font-size="12" fill="#666666" text-anchor="middle">400</text>
+<line x1="630" y1="68" x2="630" y2="350" stroke="#e7e7e7" stroke-width="1"/>
+<text x="630" y="368" font-size="12" fill="#666666" text-anchor="middle">500</text>
+<line x1="690" y1="68" x2="690" y2="350" stroke="#e7e7e7" stroke-width="1"/>
+<text x="690" y="368" font-size="12" fill="#666666" text-anchor="middle">600</text>
+<text x="510" y="392" font-size="12.5" fill="#666666" text-anchor="middle">Number of flagged claims (1,996 of 13,434 claims were not marked supported)</text>
+<text x="318" y="89" font-size="13" fill="#191919" text-anchor="end">How many students said it</text>
+<text x="318" y="105" font-size="11.5" fill="#666666" text-anchor="end">“Students say” for a point one comment makes</text>
+<rect x="330" y="82" width="361" height="18" fill="#84b9f3"/>
+<rect x="693" y="82" width="0.8" height="18" fill="#257de0"/>
+<path d="M693.6 82 h0.9 a0.9 0.9 0 0 1 0.9 0.9 v16.2 a0.9 0.9 0 0 1 -0.9 0.9 h-0.9 Z" fill="#0e3d7e"/>
+<text x="703.4" y="95.5" font-size="13" fill="#191919" font-weight="600">609</text>
+<text x="318" y="135" font-size="13" fill="#191919" text-anchor="end">Meaning of a rating row</text>
+<text x="318" y="151" font-size="11.5" fill="#666666" text-anchor="end">“Readings” read as “heavy reading”</text>
+<rect x="330" y="128" width="142" height="18" fill="#84b9f3"/>
+<rect x="474" y="128" width="22" height="18" fill="#257de0"/>
+<path d="M498 128 h0.4 a0.4 0.4 0 0 1 0.4 0.4 v17.2 a0.4 0.4 0 0 1 -0.4 0.4 h-0.4 Z" fill="#0e3d7e"/>
+<text x="506.6" y="141.5" font-size="13" fill="#191919" font-weight="600">281</text>
+<text x="318" y="181" font-size="13" fill="#191919" text-anchor="end">Not in the source</text>
+<text x="318" y="197" font-size="11.5" fill="#666666" text-anchor="end">What the grade is based on, when no source says</text>
+<rect x="330" y="174" width="241.6" height="18" fill="#84b9f3"/>
+<rect x="573.6" y="174" width="100" height="18" fill="#257de0"/>
+<path d="M675.6 174 h2.1 a2.1 2.1 0 0 1 2.1 2.1 v13.8 a2.1 2.1 0 0 1 -2.1 2.1 h-2.1 Z" fill="#0e3d7e"/>
+<text x="687.8" y="187.5" font-size="13" fill="#191919" font-weight="600">583</text>
+<text x="318" y="227" font-size="13" fill="#191919" text-anchor="end">A source misread or overstated</text>
+<text x="318" y="243" font-size="11.5" fill="#666666" text-anchor="end">“3 to 5 readings a week” becomes “1 to 5”</text>
+<rect x="330" y="220" width="214" height="18" fill="#84b9f3"/>
+<rect x="546" y="220" width="11.2" height="18" fill="#257de0"/>
+<path d="M559.2 220 h2.7 a2.7 2.7 0 0 1 2.7 2.7 v12.6 a2.7 2.7 0 0 1 -2.7 2.7 h-2.7 Z" fill="#0e3d7e"/>
+<text x="572.6" y="233.5" font-size="13" fill="#191919" font-weight="600">391</text>
+<text x="318" y="273" font-size="13" fill="#191919" text-anchor="end">Wrong number</text>
+<text x="318" y="289" font-size="11.5" fill="#666666" text-anchor="end">60% written as 80%</text>
+<rect x="330" y="266" width="44.8" height="18" fill="#84b9f3"/>
+<path d="M376.8 266 h5 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-5 Z" fill="#0e3d7e"/>
+<text x="393.8" y="279.5" font-size="13" fill="#191919" font-weight="600">93</text>
+<text x="318" y="319" font-size="13" fill="#191919" text-anchor="end">“Not mentioned” when it is</text>
+<text x="318" y="335" font-size="11.5" fill="#666666" text-anchor="end">The report does have ratings on the topic</text>
+<rect x="330" y="312" width="4.6" height="18" fill="#84b9f3"/>
+<rect x="336.6" y="312" width="2.2" height="18" fill="#257de0"/>
+<path d="M340.2 312 h9.2 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-9.2 Z" fill="#0e3d7e"/>
+<text x="361.4" y="325.5" font-size="13" fill="#191919" font-weight="600">39</text>
+</svg>

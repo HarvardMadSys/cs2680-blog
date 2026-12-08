@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<title>Median time to learn what past students said: CourseLens with each model, against reading the comments</title>
+<desc>GPT-6.2 Sol: 39 seconds, 68% saved (95% interval 51 to 82). GPT-5.6 Terra: 55 seconds, 56% saved (95% interval 36 to 79). GPT-5.6 Luna: 56 seconds, 56% saved (95% interval 26 to 79). Claude Opus 5: 63 seconds, 50% saved (95% interval 20 to 74). Gemini 3.8 Flash: 52 seconds, 60% saved (95% interval 39 to 79). Claude Sonnet 5: 58 seconds, 58% saved (95% interval 18 to 75). Claude Haiku 4.5: 63 seconds, 50% saved (95% interval 18 to 75). Without: reading the comments: 132 seconds.</desc>
+<rect width="760" height="350" fill="#ffffff"/>
+<line x1="212" y1="38" x2="212" y2="300" stroke="#c2c2c2" stroke-width="1"/>
+<text x="212" y="318" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="288.5" y1="38" x2="288.5" y2="300" stroke="#e7e7e7" stroke-width="1"/>
+<text x="288.5" y="318" font-size="12" fill="#666666" text-anchor="middle">30</text>
+<line x1="365" y1="38" x2="365" y2="300" stroke="#e7e7e7" stroke-width="1"/>
+<text x="365" y="318" font-size="12" fill="#666666" text-anchor="middle">60</text>
+<line x1="441.5" y1="38" x2="441.5" y2="300" stroke="#e7e7e7" stroke-width="1"/>
+<text x="441.5" y="318" font-size="12" fill="#666666" text-anchor="middle">90</text>
+<line x1="518" y1="38" x2="518" y2="300" stroke="#e7e7e7" stroke-width="1"/>
+<text x="518" y="318" font-size="12" fill="#666666" text-anchor="middle">120</text>
+<text x="365" y="340" font-size="12.5" fill="#666666" text-anchor="middle">Median time over the 72 courses with written comments (seconds)</text>
+<text x="200" y="16" font-size="12" fill="#191919" text-anchor="end" font-weight="600">With CourseLens,</text>
+<text x="200" y="31" font-size="12" fill="#191919" text-anchor="end" font-weight="600">summary written by</text>
+<text x="752" y="16" font-size="12" fill="#191919" text-anchor="end" font-weight="600">Time saved, median</text>
+<text x="752" y="31" font-size="12" fill="#666666" text-anchor="end">[95% interval]</text>
+<text x="200" y="62.5" font-size="13" fill="#191919" text-anchor="end">GPT-6.2 Sol</text>
+<path d="M212 49 h95.4 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-95.4 Z" fill="#257de0"/>
+<text x="319.5" y="62.5" font-size="13" fill="#191919" font-weight="600">39 s</text>
+<text x="752" y="62.5" font-size="12.5" fill="#191919" text-anchor="end">68% [51, 82]</text>
+<text x="200" y="94.5" font-size="13" fill="#191919" text-anchor="end">GPT-5.6 Terra</text>
+<path d="M212 81 h135 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-135 Z" fill="#257de0"/>
+<text x="359" y="94.5" font-size="13" fill="#191919" font-weight="600">55 s</text>
+<text x="752" y="94.5" font-size="12.5" fill="#191919" text-anchor="end">56% [36, 79]</text>
+<text x="200" y="126.5" font-size="13" fill="#191919" text-anchor="end">GPT-5.6 Luna</text>
+<path d="M212 113 h138 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-138 Z" fill="#257de0"/>
+<text x="362" y="126.5" font-size="13" fill="#191919" font-weight="600">56 s</text>
+<text x="752" y="126.5" font-size="12.5" fill="#191919" text-anchor="end">56% [26, 79]</text>
+<text x="200" y="158.5" font-size="13" fill="#191919" text-anchor="end">Claude Opus 5</text>
+<path d="M212 145 h155.9 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-155.9 Z" fill="#257de0"/>
+<text x="379.9" y="158.5" font-size="13" fill="#191919" font-weight="600">63 s</text>
+<text x="752" y="158.5" font-size="12.5" fill="#191919" text-anchor="end">50% [20, 74]</text>
+<text x="200" y="190.5" font-size="13" fill="#191919" text-anchor="end">Gemini 3.8 Flash</text>
+<path d="M212 177 h128.3 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-128.3 Z" fill="#257de0"/>
+<text x="352.3" y="190.5" font-size="13" fill="#191919" font-weight="600">52 s</text>
+<text x="752" y="190.5" font-size="12.5" fill="#191919" text-anchor="end">60% [39, 79]</text>
+<text x="200" y="222.5" font-size="13" fill="#191919" text-anchor="end">Claude Sonnet 5</text>
+<path d="M212 209 h144.2 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-144.2 Z" fill="#257de0"/>
+<text x="368.2" y="222.5" font-size="13" fill="#191919" font-weight="600">58 s</text>
+<text x="752" y="222.5" font-size="12.5" fill="#191919" text-anchor="end">58% [18, 75]</text>
+<text x="200" y="254.5" font-size="13" fill="#191919" text-anchor="end">Claude Haiku 4.5</text>
+<path d="M212 241 h156.4 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-156.4 Z" fill="#257de0"/>
+<text x="380.4" y="254.5" font-size="13" fill="#191919" font-weight="600">63 s</text>
+<text x="752" y="254.5" font-size="12.5" fill="#191919" text-anchor="end">50% [18, 75]</text>
+<line x1="18" y1="268" x2="752" y2="268" stroke="#c2c2c2" stroke-width="1"/>
+<text x="200" y="290.5" font-size="13" fill="#191919" text-anchor="end">Without: reading the comments</text>
+<path d="M212 277 h333.6 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-333.6 Z" fill="#8a8a8a"/>
+<text x="557.6" y="290.5" font-size="13" fill="#191919" font-weight="600">132 s</text>
+</svg>
