@@ -86,7 +86,7 @@ Re-check primarily examines the final state after the task has ended. Once the m
 
 ## 3. Evaluation
 
-Because the course provided me with a $200 API budget, I ended up randomly selecting 66 AutomationBench tasks, including 33 Sales and 33 Marketing.
+Because the course provided me with a $200 API budget, I ended up randomly selecting 66 AutomationBench tasks, including 33 Sales and 33 Marketing. Four were used for the human baseline, and the remaining 62 were divided into development, validation, and final test sets.
 
 The main experiment has four conditions:
 
@@ -99,7 +99,7 @@ The main experiment has four conditions:
 
 In addition, I also use Claude Code with Claude Sonnet 5.5 (`reasoning_effort = high`) as a baseline.
 
-For the harness, I first developed it using 22 tasks that could be repeatedly opened and rerun. Then, on 10 tasks I never opened, I used only the scores to choose one of two candidate versions. After making the selection, I froze the harness. I then used 10 new unopened tasks for confirmation. I treat these 20 unopened tasks together as the validation set.
+For the harness, I first developed it using 22 tasks that could be repeatedly opened and rerun. Then, on 10 tasks I never opened, I used only the scores to choose one of two candidate versions. After making the selection, I froze the harness. I then used 10 new unopened tasks for confirmation. I treat these 20 unopened tasks together as the validation set. (Since 10 of the 20 verification tasks are used to select between two candidate harness versions, the verification results may be overly optimistic about the harness.)
 
 ![Diagram of the evaluation workflow in four stages: Develop on 22 tasks I opened, then Select on 10 tasks, Freeze, Confirm on 10 tasks, and Test on 20 tasks, all on tasks I never opened. Select and Confirm together form the validation set of 20 tasks.](evaluation-workflow.svg "Figure 2. How the harness was developed and evaluated. Only the 22 development tasks were ever opened. The harness was frozen after one of two versions was selected on 10 unopened tasks, then confirmed on 10 more and tested on 20 new ones.")
 
@@ -154,7 +154,9 @@ I also want to know which part of my harness is actually helpful. So I randomly 
 
 <figure class="post-figure"><figcaption>Table 5. Ablation on 10 of the 20 test tasks, 20 runs per cell (10 tasks, 2 runs each). The middle row is the harness with Check and Re-check turned off. Solved: the strict task completion rate. Cost: mean per run at list prices.</figcaption></figure>
 
-According to the table, we can clearly see which parts of the harness contribute most to the improvement. Without thinking, simply adding Read and Record increases the strict task completion rate from 25% to 65%, while the full harness reaches 80%. With thinking on, the same pattern remains, but the improvement is smaller. The runner reaches 50%, Read and Record reaches 60%, and the full harness reaches 65%. Therefore, the ablation shows that most of the harness improvement comes from Read and Record. Check and Re-check provide some additional improvement, but their contribution is much smaller.
+Without thinking, simply adding Read and Record increases the strict task completion rate from 25% to 65%, while the full harness reaches 80%. With thinking on, the same pattern appears, but the differences are smaller. The runner reaches 50%, Read and Record reaches 60%, and the full harness reaches 65%.
+
+Therefore, the ablation suggests that most of the harness improvement comes from Read and Record. Check and Re-check may provide some additional improvement, but their contribution appears to be much smaller.
 
 ## 6. Conclusion
 
@@ -175,7 +177,7 @@ One explanation is self-preference bias. Pombal et al. (2026)<sup><a href="#ref-
 This project has three main limitations:
 
 - The reviewer uses the same model, which makes the checks less reliable.
-- The gap between validation and test may be related to random task selection.
+- The gap between validation and test may come from random task selection and selection bias. The validation results may be optimistic for the harness.
 - Read now puts the entire workspace into the context, which is difficult to scale in a real company.
 
 The last point, and this is what I most want to change next, is that real companies likely have a large number of emails, CRM records, documents, and spreadsheets. A more reasonable approach in the future would be to first find the truly relevant information, rather than reading the entire workspace.
@@ -185,7 +187,7 @@ The last point, and this is what I most want to change next, is that real compan
 In the proposal, I set three goals: 75%, 100%, and 125%.
 
 - The 75% goal was to create a working and reproducible GTM harness and complete baseline and frozen evaluation. I achieved that goal.
-- The 100% goal was to achieve a strict task completion score for the harness that exceeds both the same-model AutomationBench baseline and Claude Code. Based on the proposal's definition, I also believed I achieved this goal. When `reasoning_effort = none`, the harness scored significantly higher than the runner. However, the results for the high-reasoning condition were much weaker than I initially expected. The harness and the runner were almost tied on the final test score, though the validation results differed significantly.
+- The 100% goal was to achieve a strict task completion score for the harness that exceeds both the same-model AutomationBench baseline and Claude Code. By the proposal's original definition, I achieved this goal on the final test set with thinking on. The harness scored 47.5%, compared with 45% for the runner and 37.5% for Claude Code. However, the difference between the harness and the runner was only 2.5 percentage points, so the advantage over the runner was much smaller than I originally expected.
 - The 125% goal was to go beyond the main project. If I reached the 100% goal ahead of schedule and received additional API budget (or had enough budget remaining for more tests), I planned to develop a new harness mechanism and test whether it could outperform the AutomationBench benchmark results of the same model by at least 10 percentage points. However, by the end of the project I had already spent $182.58. (Since I ran each main configuration twice before drawing conclusions, continuing this goal would require more API calls). Thus I didn't achieve this goal.
 
 However, my project later expanded in another direction. After reasoning effort became controllable, I added a comparison between `reasoning_effort = none` and `reasoning_effort = high`, and tested both the runner and the harness under both settings. This change eventually led to the project's key conclusion.
