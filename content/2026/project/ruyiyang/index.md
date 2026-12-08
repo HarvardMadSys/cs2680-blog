@@ -260,7 +260,7 @@ agents stay at their desks.](fig09_swarm_flow.gif "Figure 8. One swarm run, play
 
 The proposal was StreamScout (product track), fast–slow agents with event memory for live soccer
 streams; what was delivered is MBTI Office, a measurement of how allocation structure shapes
-multi-agent task flow — **a change of project, not of track**.
+multi-agent task flow — **a change of project**.
 
 What I set out to measure, I measured: one variable isolated, 108 live runs, judge-free scoring,
 every run committed. What I did not reach is the resolution to separate market from team, and a
