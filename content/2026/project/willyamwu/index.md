@@ -39,15 +39,15 @@ Based on the eight synthetic emails, the novelty filter helped to cut repeated d
 
 Additionally, the Opus prompt had no repeats but it ended up having the shortest narration and covered only 16% of newsletter stories and 33% of annotated facts.
 
-![Four bar charts comparing the agent, the agent without the novelty filter, one Opus 5.5 prompt, and keyword rules. On the 17-email inbox: story recall 56%, 69%, 16%, 2%; facts covered 62%, 79%, 33%, 15%; repeated items 5%, 6%, 0%, 10%. On the 8 made-up emails, repeated items 5%, 13%, 0%, 15%.](fig-quality.svg "TODO: caption")
+![Four bar charts comparing the agent, the agent without the novelty filter, one Opus 5.5 prompt, and keyword rules. On the 17-email inbox: story recall 56%, 69%, 16%, 2%; facts covered 62%, 79%, 33%, 15%; repeated items 5%, 6%, 0%, 10%. On the 8 made-up emails, repeated items 5%, 13%, 0%, 15%.](fig-quality.svg)
 
 When I read the 17 emails on my own, it took me 23.3 minutes. Most of the time spent was on the newsletters at 21.3 minutes. On the other hand, using the agent, it would take 6.4 minutes with the filter at 62% fact coverage, or 8.3 minutes without it at 79% coverage. While it was deemed to be much faster than reading it on my own, I did not develop a good way to measure fact recall. I could have designed some test for before and after reading the batch of emails on my own versus using the agent. This could account for the fact that while I did spend less time using the agent, I may not have had better recall of the email. Overall, we can confidently conclude that using the agent saves time, but future testing must be done to measure whether there are any tradeoffs that come with this.
 
-![Bar chart of minutes to get through the 17-email inbox: 23.3 reading by hand, 8.3 for the agent without the filter, 6.4 for the agent, 2.6 for one Opus prompt, 3.0 for keyword rules, with the share of facts each one said.](fig-time.svg "TODO: caption")
+![Bar chart of minutes to get through the 17-email inbox: 23.3 reading by hand, 8.3 for the agent without the filter, 6.4 for the agent, 2.6 for one Opus prompt, 3.0 for keyword rules, with the share of facts each one said.](fig-time.svg)
 
 In the live voice sessions, the median delay between the end of my speech and the first reply audio was 1.67 seconds. This was below my two-second target. The 90th percentile was 4.53 seconds, so some replies still felt slow. A future feature I could add is for the agent to say let me look into this, to buy a little bit more time and to prevent the user from thinking the program may have stalled.
 
-![Bar chart of voice-turn latency by stage, median and 90th percentile: end-of-speech wait 0.22 s, Smart Turn 0.04 s, speech to text 0.14 s, agent model call 0.46 s, first speech audio 0.42 s; whole turn 1.67 s median, 4.53 s at the 90th percentile.](fig-latency.svg "TODO: caption")
+![Bar chart of voice-turn latency by stage, median and 90th percentile: end-of-speech wait 0.22 s, Smart Turn 0.04 s, speech to text 0.14 s, agent model call 0.46 s, first speech audio 0.42 s; whole turn 1.67 s median, 4.53 s at the 90th percentile.](fig-latency.svg)
 
 
 ## Limitations
