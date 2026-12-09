@@ -4,14 +4,10 @@ date: 2026-12-08
 authors: ["Kojo Acheampong"]
 summary: "Under a 64k-token budget, compacting the history in place of stopping added about 9–10 points of tests passed on NL2Repo-Bench, but a structured project state did no better than a plain free-text summary."
 tags: ["Context-Management", "Agent-Design", "Benchmarks"]
-draft: true
+draft: false
 toc: true
 # cover: "cover.webp"
 ---
-
-DRAFT — written for Kojo to rewrite in his own words. Every number comes from `results/` through
-`analysis/summarize.py`, `analysis/probes.py`, `analysis/boundary.py` and `docs/FACTS.md`. Delete this
-paragraph before publishing.
 
 When a coding agent builds a whole project from a spec, the conversation outgrows any context window long
 before the project is done. Something has to be thrown away. This post tests one answer to *what should
@@ -26,7 +22,7 @@ truncation.
 NL2Repo-Bench gives an agent a natural-language specification (`start.md`) and an empty folder, and grades
 the repository it builds with the original project's hidden test suite. The specs are long (the 17 tasks
 I use run from 4.0k to 16.0k tokens), and the agent works for hundreds of turns. In the paper's runs, Qwen3-235B
-passed 13.8–17.9% of tests on average, and the authors call out two failure patterns: stopping early, and
+passed 13.8–17.9% of tests on average, and the authors point out two areas where it fails: stopping early, and
 not tracking what is left to do. Across nine models, use of the task-tracking tool correlated with score
 (r = 0.71). That is a comparison between models, not evidence that tracking causes the higher scores.
 
@@ -377,8 +373,7 @@ I also checked two graph-based ideas offline, on the logs I already had, and dec
   T and TS runs side by side, step by step, with what each kept after every compaction, and flags each
   summary call that returned a command instead of a summary.
 
-## AI use
+## AI Use
 
-TODO(Kojo): write this in your own words. The facts (what was delegated, what you decided, where Claude
-Code misled or slipped and how each was caught, and the cost) are collected in the project repo's
-`docs/AI_USE_NOTES.md`.
+I steered AI in writing this blog post. It used the facts and evidence that I had it collect. I then reviewed it
+and edited the blog post or asked it to add/subtract from the various sections.
