@@ -19,7 +19,7 @@ I ran 158 recovery runs on 8 SWE-bench Pro tasks to find out. Success was about 
 
 Infrastructure interruptions (worker crashes, preemption, rolling upgrades) do not wait for an agent to reach a good stopping point. A common fallback keeps the sandbox, drops the conversation and starts a fresh agent. That agent inherits edits it did not write, with no record of which ones were ever tested.
 
-How often is that the case? Before the project I went through the logs of 150 solved runs of my Assignment 4 agent and reconstructed the workspace at 25%, 50% and 75% of each run's turns.
+How often is that the case? Before the project I went through the logs of 150 solved runs from my Assignment 4 development in October, made with an earlier version of my agent, and reconstructed the workspace at 25%, 50% and 75% of each run's turns.
 
 | Interruption point | Workspace already edited | Edited, and no test since the last edit | Run time a cold restart throws away (median) |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ How often is that the case? Before the project I went through the logs of 150 so
 | 50% of turns | 79% | 65% | 8.3 min |
 | 75% of turns | 97% | 75% | 13.0 min |
 
-Halfway through a run, two workspaces in three held edits that no test had checked.
+Halfway through a run, two workspaces in three held edits that no test had checked. "No test since the last edit" means that no test command ran after the last edit. This table is what motivated the project. It describes the earlier agent version; the version I ran the experiment with turned out to behave differently, and the results section comes back to that.
 
 The closest published work answers neighbouring questions:
 
@@ -92,6 +92,8 @@ Ignored files (build outputs, caches) and background processes are not carried o
 
 Each has a written decision rule (supported, refuted or inconclusive) on a 95% bootstrap interval that resamples tasks first and then runs, with 5,000 draws. The smallest effect I treat as meaningful is 10 points.
 
+A success rate here pools runs: solved runs divided by runs, over all tasks in the cell. A task with four runs therefore weighs a little more than a task with three. This is the definition fixed in the protocol. The results section also gives the estimates with every task weighted equally.
+
 **Protocol.** Hypotheses, decision rules, analysis script, task list, run matrix and all settings were committed and tagged before the first recovery run. Run order was shuffled with a fixed seed inside each task and then executed replicate by replicate, so that a block cut short would stay balanced. Two kinds of cells were not scheduled, by rule: S1 where the workspace was still untouched at the interruption point (task 5 at 25% and 50%; keeping a clean workspace is a cold restart, so that task's S0 runs stand in for S1 in the H1 estimate), and S2 where there was nothing to offer as a patch. The main block is 22 rounds and 158 runs, with no infrastructure failure.
 
 ## Results
@@ -108,7 +110,7 @@ Each has a written decision rule (supported, refuted or inconclusive) on a 95% b
 | S1v verification note, 50% | 20/21 (95%) | 0.48× | 26 | 5.7 min |
 | S2 optional patch, 50% | 18/18 (100%) | 0.88× | 41 | 6.7 min |
 
-*Runs solved counts real runs only. The last two columns are means over the 6 tasks that have runs in every arm, with tasks weighted equally.*
+*Runs solved counts real runs only. The Δkeep estimates below also count task 5's four cold restarts as its S1 runs at 25% and 50%, where its workspace was still untouched, which makes those two rates 22/25 = 88.0% against 28/32 = 87.5% for S0. The last two columns are means over the 6 tasks that have runs in every arm, with tasks weighted equally.*
 
 ![Differences in success rate with 95 percent bootstrap intervals. H1 is plus 12.0 points with interval 0.0 to plus 30.8, inconclusive. H1m is minus 8.3 points with interval minus 33.3 to 0.0, refuted. The other differences all have intervals that include or touch zero.](success-differences.svg)
 
@@ -117,6 +119,7 @@ Each has a written decision rule (supported, refuted or inconclusive) on a 95% b
 - **H1 is inconclusive.** The estimate is +12.0 points with interval [0.0, +30.8]. The direction matches the prediction, but the interval touches zero, so I cannot call it supported. The "hurts early" half of the prediction did not appear at all: Δkeep at 25% is +0.5 points.
 - **H1m is refuted.** On the four tasks with untested edits at 50%, the verification note solved 11 of 12 runs and the neutral note 12 of 12: −8.3 points, interval [−33.3, 0.0], entirely below the +10 I had predicted. Telling the agent what was untested did not help it.
 - **The optional patch (S2) solved 18 of 18**, not distinguishable from S0 or S1.
+- **Weighting does not change the verdicts.** With every task weighted equally instead of pooling runs, Δkeep at 25% is +2.1 points instead of +0.5, and H1 is +10.4 with interval [0.0, +28.1] instead of +12.0: still inconclusive. H1m is unchanged at −8.3, because its four tasks have the same number of runs. I ran this check after a reviewer asked about the weighting.
 
 The seven failed runs were four cold restarts (tasks 5, 5, 6, 8), one S1 at 25% and one S1v at 50% (both task 6), and one S1 at 50% (task 0). Two of them hit the 20-minute cap.
 
@@ -132,19 +135,19 @@ Everything in this subsection was added after I saw the data. It is descriptive,
 
 - **Late interruptions: under half the work.** Kept at 75%, every one of the 8 tasks needed fewer turns than its cold restart, with a median of 0.43×.
 - **Early interruptions: no saving.** Kept at 25%, the median is 1.01×, and 4 of 7 tasks needed more turns than a cold restart.
-- **The patch on the side is barely used.** S2 needed 0.88× the turns of a cold restart, although the same edits were available.
+- **The patch on the side is read, but rarely applied.** S2 needed 0.88× the turns of a cold restart, although the same edits were available. In the tool-call logs of the 18 S2 runs, the agent opened the patch file in 15 and applied it with `git apply` in 3 (two runs of one task, one of another). It never reverted it, and in 3 runs it never opened it.
 
 ![Stacked horizontal bars of mean turns per run split into locate, edit, test and other. Totals: S0 44, S1 at 25 percent 43, S1 at 50 percent 29, S1 at 75 percent 23, S1n 29, S1v 26, S2 41. Edit turns: 10.2, 8.9, 2.3, 0.6, 3.4, 2.0 and 11.2.](turns-by-phase.svg)
 
-*Where the turns go, using the phase labels the agent logs for each turn.*
+*Where the turns go, using the phase labels the agent logs for each turn. The number on the hatched segment is the edit turns.*
 
-The phase split shows why. A cold restart spends 10.2 turns per run editing. Kept at 75%, the agent spends 0.6: the edits are done, so it reads the code and runs the tests. With the optional patch it spends 11.2, which suggests it writes the edits again rather than applying the file; I did not count how often the patch was applied. At 25% there is little to keep (often one file, usually untested), and the agent searches as much as it would from scratch.
+The phase split shows why. A cold restart spends 10.2 turns per run editing. Kept at 75%, the agent spends 0.6: the edits are done, so it reads the code and runs the tests. With the optional patch it spends 11.2: in most runs it reads the old edits and then writes them again by hand. At 25% there is little to keep (often one file, usually untested), and the agent searches as much as it would from scratch.
 
 **What the lost conversation costs.** Each snapshot comes from a real run, so I know how many turns that run still needed: (1 − f) × N. The restarted agent with the workspace kept needed a median of 4.0, 4.5 and 5.4 turns more than that at 25%, 50% and 75%. Single tasks range from 11 fewer to 32 more, so this is a rough figure from one reference trajectory per task.
 
 Agent time fell less than turns (5.3 against 7.5 minutes at 75%), probably because the turns that remain are the slow ones, the test runs.
 
-**A guess about H1m.** In this agent's reference runs, the share of workspaces with untested edits falls from 67% at 25% to 38% at 50% and 14% at 75%; it tests often. The three kept arms at 50% also spend about the same number of turns on tests with or without the note (7.6, 8.2 and 8.5 per run). An agent that already re-tests what it inherits may have little use for a list of what was untested. I did not measure this directly.
+**A guess about H1m, and a caveat about the motivation.** The motivating table at the top comes from an earlier agent version and all of its solved runs. The eight reference runs that supply this experiment's snapshots come from the frozen version (package 21a, one attempt), and by the same rule they show the opposite trend: 6 of 8 workspaces held untested edits at 25%, 4 of 8 at 50% and 1 of 8 at 75%. In the earlier runs, edits kept arriving with no test after them until late in the run; this version edits early and then tests. So the situation H1m was built for, many untested edits at the moment of the crash, was less common in the experiment than in the data that motivated it, and H1m could only be tested on the 4 tasks where it occurred. The three kept arms at 50% also spend about the same number of turns on tests with or without the note (7.6, 8.2 and 8.5 per run). An agent that already re-tests what it inherits may have little use for a list of what was untested. I did not measure this directly.
 
 ## Limitations and threats to validity
 
@@ -180,7 +183,12 @@ What changed since the proposal:
 
 ## Links
 
-There is no public demo, and the repository is private.
+There is no public demo. The repository is private: it is my course repository, `hangzhao1006/modern-ai-system-hangz`, which the course staff can access. Everything for this project is under `final_project/`:
+
+- the protocol (`PROTOCOL.md`), frozen before the recovery runs at commit `7ac2d8f2`, tag `fp-freeze`;
+- the recovery code (`harness/src/fp.py`), the offline tests (`tests/test_fp.py`) and the scripts that build the snapshots, notes and schedules;
+- the raw measurements: one row per run in `results/runs.csv`, and each round's logs and harness verdicts under `results/main/`;
+- the analysis (`analyze.py`, output in `results/summary.json`) and the scripts that draw every figure and compute every number in this post (`blog/`).
 
 ## AI use
 
@@ -200,3 +208,7 @@ As the [course policy](https://cs2680.com/policy.html#ai-policy) requires.
 - When success came out flat, Claude proposed the turn-based measures. They are useful, but they were chosen after seeing the data, and an early draft of my talk said "save the code, not the conversation", which goes beyond what I tested: I have no arm that keeps only the conversation. I label these results as descriptive.
 
 **What it cost.** No API fees: the model was self-hosted. The mistakes above cost about five GPU-minutes and USD 31 for the second poster print. I did not keep track of what the Claude and Codex usage cost, so I cannot give a figure for it. The larger cost is that I did not write the code myself, so I had to go back through the design, the note generator and each figure until I could explain them without help.
+
+---
+
+*Revised on December 9 after the review of the pull request: the post moved to the project folder; the two sets of untested-edit numbers are now attributed to the agent version each describes; the weighting of the success rates is stated, with an equal-weight check; the use of the optional patch is counted from the logs instead of inferred; the repository contents are listed; one figure label was added. No result changed.*
