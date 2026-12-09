@@ -5,7 +5,7 @@ authors: ["Haoxuan Tang"]
 summary: "A 35B open model on one lab GPU, given tested assay tools, beat the same model writing plain Python on fresh scRNA and imaging data in a pre-registered round, after failing the first one. A frontier model in a sandbox still names cell types better."
 tags: ["agent-design", "evaluation", "local-models", "biology"]
 kicker: "Final project · Haoxuan Tang"
-draft: true
+draft: false
 ---
 
 BenchAnalyst analyses raw wet-lab data (flow cytometry files, plate exports, blot scans, images, single-cell
@@ -213,4 +213,3 @@ As the [course policy](https://cs2680.com/policy.html#ai-policy) requires: I bui
 coding agent, with Cursor and Codex at times. It wrote most of the code under my direction and ran the evaluation
 scripts and statistics. It also drafted this post from the project's records (protocol, result notes and poster). I
 reviewed and edited it, and every number was checked against the result files.
-<!-- TODO(Haoxuan): edit this paragraph so it says exactly what you did and what the AI did. -->
