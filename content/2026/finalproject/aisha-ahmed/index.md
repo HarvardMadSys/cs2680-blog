@@ -185,6 +185,10 @@ Built on a branch, next to bring in:
 - **Manual mode:** I propose an idea and Bisect pre-checks it and pushes back before spending anything.
 - **Measure first:** before tuning toward a new metric (like cache hit rate), Bisect has to measure it, or build the tool to measure it.
 
+Further out:
+
+- **Self-tuning:** the copilot is a harness too, so it can tune its own proposer.
+
 ## Cost
 
 About **USD 99** in total: USD 46.79 for agent runs (course API charges) and USD 52.12 for copilot calls (Claude Code's list-price estimates, which may differ from what the course charged).
