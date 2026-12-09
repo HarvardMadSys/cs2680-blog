@@ -2,7 +2,7 @@
 title: "Forkpoint: Where Did the Failing Run Fork Off?"
 date: 2026-12-08
 authors: ["Matthias Jammot"]
-summary: "I built a tool that compares a failing agent run with a passing one to find the step where it went wrong. It did as well as Claude Opus 5.5 at no model cost, and its condensed view let a small model match Opus for a fraction of a cent."
+summary: "I built a tool that compares a failing agent run with a passing one to find the step where it went wrong. It did as well as Claude Opus 5.5 at no model cost, but a trivial guess, always the last three steps, beat both, 7 of 12 pairs against 4 and 3."
 tags: ["evaluation", "observability", "agent-design", "testing"]
 draft: false
 cover: "cover.webp"
@@ -10,7 +10,7 @@ coverAlt: "Illustration of two agent runs as the strands of a DNA double helix. 
 coverCaption: "An agent run is a sequence of actions, much like DNA is a sequence of bases. Forkpoint aligns two runs the way biologists align two sequences, then looks for where they split. Illustration, not real data."
 ---
 
-The same coding agent can solve a task in one run and fail it in the next. Forkpoint is a command-line tool that lines up the two runs and names the three steps where the failing one most likely went wrong. I expected the right step to be among those three for at least 70% of pairs, 15 points above Claude Opus 5.5. On 12 held-out pairs it was there for 33%, against 25% for Opus, a difference of one pair, and it needs no model calls while Opus costs about <span>$</span>1.30 per pair. On the file that caused the failure, which the tests can check, both got 5 of 7. The 70% didn't happen, and always answering "the last three steps" scored 58%. This post explains why, and part of the answer is in how I placed the labels.
+The same coding agent can solve a task in one run and fail it in the next. Forkpoint is a command-line tool that lines up the two runs and names the three steps where the failing one most likely went wrong. I expected the right step to be among those three for at least 70% of pairs, 15 points above Claude Opus 5.5. On 12 held-out pairs it was there for 33%, against 25% for Opus, a difference of one pair, and it needs no model calls while Opus costs about <span>$</span>1.30 per pair. On the file that caused the failure, which the tests can check, both got 5 of 7. The 70% didn't happen, and always answering "the last three steps" got 7 of 12 (58%), more than any method. This post explains why, and part of the answer is in how I placed the labels.
 
 <!--more-->
 
@@ -44,31 +44,31 @@ The baselines are diagnosis by hand, which I timed before seeing any Forkpoint o
 
 ## Level with Opus, at no model cost
 
-In Figure 3, all methods are within two pairs of each other. Forkpoint finds the step in 4 of 12 pairs and Opus with both traces in 3, or 31% averaged over its three runs. A plain line diff finds it as often as the alignment does, and Forkpoint's first answer alone is right in only 1 of 12.
+In Figure 3, all methods are within two pairs of each other. Forkpoint finds the step in 4 of 12 pairs and Opus with both traces in 3, or 31% averaged over its three runs. A plain line diff finds it as often as the alignment does, and Forkpoint's first answer alone is right in only 1 of 12, the same as Opus's. The guess of always answering the last three steps, which I added after seeing the labels, gets 7 of 12.
 
-![Bar chart of top-3 step accuracy on 12 held-out pairs with 95% intervals and cost per pair. Both Forkpoint variants are at 33% for 0 dollars, and the Claude models are between 17% and 25% for 0.003 to 1.34 dollars. All intervals overlap.](top3_by_method.svg "Figure 3. How often the labelled step is among the three answers, 12 held-out pairs. Condensed means the model saw only Forkpoint's windows. The grey bar is Forkpoint before tuning.")
+![Bar chart of top-3 step accuracy on 12 held-out pairs with 95% intervals and cost per pair. Always answering the last three steps is at 58%, both Forkpoint variants are at 33% for 0 dollars, and the Claude models are between 17% and 25% for 0.003 to 1.34 dollars. All intervals overlap.](top3_by_method.svg "Figure 3. How often the labelled step is among the three answers, 12 held-out pairs. Condensed means the model saw only Forkpoint's windows. The light grey bar is Forkpoint before tuning, and the dark grey bar is the last-three guess, added after the results.")
 
 The passing run didn't help Opus either. It found 3 of 12 steps with the failing run alone and 3 of 12 with both, and on the Assignment 3 pairs it did slightly worse with both (18% vs 24%, one run each). That is the most direct test of my starting idea, and on these pairs it doesn't support it.
 
-Figure 4 asks for the causal file instead, on the 7 pairs that have one. Forkpoint names it in 5 of 7, the same as Opus and Fable, the line diff in 4, and Haiku on the condensed input in 6. Every method does better here than on the step, partly because it is an easier question. In 4 of these 7 pairs the patches differ in only one file.
-
-The gap also says something about my labels. On these 7 pairs, Forkpoint missed my label 4 times but still named the causal file in 3 of them, and Opus with both runs missed it 5 times and named the file in all 5. Figure 2 is one case. I labelled step 43, where the failing run rewrites benchmark.go, but the swap points to linear.go, which it created at step 24, Forkpoint's first candidate. When a run drifts over many steps, picking the single step where it went wrong is a judgment call, and another person could have picked a different one. I checked this after seeing the results. It affects every method, so it doesn't change how they compare, but it makes the step scores a rough measure for all of them.
+Figure 4 asks for the causal file instead, on the 7 pairs that have one. Forkpoint names it in 5 of 7, the same as Opus and Fable, the line diff in 4, and Haiku on the condensed input in 6. Every method does better here than on the step, partly because it is an easier question. In 4 of these 7 pairs the patches differ in only one file, so any answer that names a changed file gets them right. On the other 3, Forkpoint and every Claude model named the causal file in 2 and the line diff in 1. Two of those 3 pairs differ in only two or three files, though, so just listing the differing files would also get at least 2 of 3. The top 3 can't show that any method beats the trivial answer here. The first answer does a little better. Every method except the line diff names the causal file first in 2 of the 3 pairs, where picking a differing file at random would get about 1, but 3 pairs is very few.
 
 ![Bar chart of how often the causal file is in the top 3, on 7 pairs with 95% intervals. Haiku 5.5 on the condensed input is at 86%, the line diff at 57%, and every other method including Forkpoint at 71%.](file_top3.svg "Figure 4. How often the file that caused the failure is among the three answers, 7 held-out pairs. Same methods and colors as Figure 3.")
 
-What did work is using Forkpoint to shrink the input. The windows cut the prompt about nine times, and Haiku on the windows found as many steps as Opus on both full traces, for <span>$</span>0.003 instead of <span>$</span>1.30. Part of that is just Haiku's lower price.
+The gap also says something about my labels. On these 7 pairs, Forkpoint missed my label 4 times but still named the causal file in 3 of them, and Opus with both runs missed it 5 times and named the file in all 5. Figure 2 is one case. I labelled step 43, where the failing run rewrites benchmark.go, but the swap points to linear.go, which it created at step 24, Forkpoint's first candidate. When a run drifts over many steps, picking the single step where it went wrong is a judgment call, and another person could have picked a different one. I checked this after seeing the results. The noise isn't neutral either. My rules put an out-of-budget failure at the last step, which favors methods that guess late, like the last-three guess, over Forkpoint, which ranks edits to a file that only one patch touches above running out of budget. So the labels may favor some methods over others, and the file swap is the fairer comparison.
+
+What did work is using Forkpoint to shrink the input. The windows cut the prompt about nine times, and Haiku on the windows found as many steps as Opus on both full traces, for <span>$</span>0.003 instead of <span>$</span>1.30. The shorter prompt alone takes Opus from <span>$</span>1.30 to <span>$</span>0.14 per pair, about nine times cheaper, and the switch to Haiku does the rest, from <span>$</span>0.14 to <span>$</span>0.003. Opus on the windows found 2 of 12.
 
 ## By hand was already fast
 
 My proposal estimated twenty minutes to diagnose a pair by hand. The median was 4.1 minutes on the 7 Assignment 3 runs and 1.8 minutes on the 12 held-out ones, so there was much less time to save than I thought.
 
-I then timed myself on 12 more pairs, four by hand, four with Opus's answer, and four with Forkpoint's output, in random order. My proposal expected Forkpoint to be three times faster than by hand. Neither aid clearly saved time. The median was 63 seconds by hand, 59 with Opus, and 75 with Forkpoint.
+I then timed myself on 12 other pairs from the same held-out draw, after all the labelling and different from every labelled pair, four by hand, four with Opus's answer, and four with Forkpoint's output, in random order. My proposal expected Forkpoint to be three times faster than by hand. Neither aid clearly saved time. The median was 63 seconds by hand, 59 with Opus, and 75 with Forkpoint.
 
-By then I knew that most labels sit near the end of a run, and 10 of my 12 answers were in the last five steps, so that habit may have mattered more than the aid. This is also one person with four pairs per condition, and it measures time, not whether the answer was right.
+By then I knew that most labels sit near the end of a run, and 10 of my 12 answers were in the last five steps, so that habit may have mattered more than the aid. This is also one person with four pairs per condition, and it measures time, not whether the answer was right. I didn't score the timed answers or use them as labels.
 
 ## Most labels sit at the end of the run
 
-After the main test I labelled 12 more pairs, for a reason I get to below. In 13 of the 24 failing runs, the label is in the last five steps.
+After the main test I labelled 12 new pairs, not the ones I timed, for a reason I get to below. In 13 of the 24 failing runs, the label is in the last five steps.
 
 I labelled 9 of the 24 runs as out of budget. Those agents ran out of turns or time instead of making one bad move, and my rules put that failure at the last step unless a single detour used up the budget. Another 8 ended with an incomplete fix, which is labelled at the last edit and so tends to be late too. That's why "the last three steps" gets 13 of 24, while Forkpoint and Opus with both runs get 7 each. I only added that guess as a baseline after seeing the labels.
 
