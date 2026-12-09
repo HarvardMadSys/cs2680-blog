@@ -17,7 +17,7 @@ Take a routine browser task: move Alex's open, high-priority tickets into the Up
 
 Getting this task done once is not the hard part. In my pilot, Browser Use, Skyvern, Stagehand and a model-written script could each do it on the unchanged dashboard. The hard part is running it again after the page changes. A replay that crashes is not the main problem since it fails loudly. The more concerning case is a replay that runs to the end, changes the wrong tickets or only some of them, and reports success. Browser Use's replay did that in 78 of 126 runs on this task.
 
-The tools' own checks do not close the gap: Browser Use's replay summary passed 160 of 171 wrong replays as successes. ReplayGuard is built to prevent exactly this: with it, a replay never reports success unless the result is actually right. The rest of this post shows how it works and how well that holds.
+The tools' own checks do not close the gap: Browser Use's replay summary passed 160 of 171 wrong replays as successes. ReplayGuard is built to prevent this. In my tests, no guarded replay reported success on a wrong result. The rest of this post shows how it works and how well that holds.
 
 ## How ReplayGuard works
 
@@ -66,7 +66,7 @@ These are the approaches I compared:
 
 After every run, the full ticket data is compared with what it should be and the run is labeled with one of four outcomes: correct, stopped with nothing changed, reported failure after a write, or reported success with a wrong result. The last one is the main thing I measure. I also recorded time and model cost per run.
 
-Each condition was run 3 times per workflow: 126 runs for most approaches on each dashboard task, and 78 on Django, where only 13 of the conditions apply. By hand, I did each case once. Scripts and the guard are deterministic, so their three runs are identical and count as one result, not three. To check that the result does not depend on one script, I also ran 16 independently generated scripts.
+Each condition was run 3 times per workflow: 126 runs for most approaches on each dashboard task, and 78 on Django, where only 13 of the conditions apply. By hand, I did each case once. Scripts and the guard are deterministic, so their three runs always gave the same outcome. I kept all three in the counts so that every approach has the same totals, but for those setups each case is one independent result, not three. To check that the result does not depend on one script, I also ran 16 independently generated scripts.
 
 I wrote the conditions in rounds. Four were used while building the guard; the rest were written before the guard had been run on them, and I changed the guard after each round. I then froze the guard, and every guard number in the results comes from that final version. Everything ran locally on one Mac, with models reached through the course API.
 
@@ -78,7 +78,7 @@ On the dashboard move task, every approach without the guard reported success on
 
 ![Stacked horizontal bars of run outcomes on the dashboard move task. Reported success with a wrong result: by hand 2 of 42 runs, Browser Use replay 78 of 126, Stagehand replay 81 of 120, generated script 42 of 126, fresh agent 26 of 126, script with ReplayGuard 0 of 126, script with ReplayGuard and fallback 0 of 126. Script with ReplayGuard: 66 correct, 54 stopped with nothing changed, 6 reported failure after a write. With fallback: 97 correct, 12 stopped, 17 reported failure after a write.](outcomes-blog.svg "Figure 3. Outcomes on the dashboard move task across 21 conditions. Numbers in the bars are run counts.")
 
-The guard's count was also 0 on the close task and on Django admin. Across the five main guarded setups (the script with and without the fallback, both replay tools, and a live agent), 0 of 1,548 runs reported success on a wrong result.
+The guard's count was also 0 on the close task and on Django admin. Across the five main guarded setups (the script with and without the fallback, both replay tools, and a live agent), 0 of 1,548 runs reported success on a wrong result. Those runs cover 544 distinct cases, where a case is one setup on one workflow under one condition. For the script with the guard, the 330 runs are 110 cases run three times with the same outcome each time.
 
 ![Three panels of stacked bars: dashboard move task, dashboard close task, and Django admin. Reported success with a wrong result, in that order: Browser Use replay 78, 78 and 57 runs; generated script 42, 33 and 18; fresh agent 26, 13 and 16; script with ReplayGuard 0 in all three. Script with ReplayGuard was correct in 66, 75 and 48 runs and stopped with nothing changed in 54, 45 and 24.](outcomes-all.svg "Figure 4. Outcomes on both dashboard tasks (126 runs per row) and on Django admin (78 runs per row).")
 
