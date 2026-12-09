@@ -3,13 +3,13 @@
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg role="img" aria-labelledby="plot-title plot-desc" xmlns:xlink="http://www.w3.org/1999/xlink" width="486pt" height="316.8pt" viewBox="0 0 486 316.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <title id="plot-title">Did the budget reach the 20% waste target?</title>
- <desc id="plot-desc">Each dot represents one of five repetitions at four or eight concurrent runs. For unused calls, every reduction exceeded 20 percent. For output tokens from unused calls, none reached 20 percent.</desc>
+ <desc id="plot-desc">Each dot represents one of five repetitions at four or eight concurrent runs. For unused calls, every reduction exceeded 20 percent. For output tokens attributed to unused calls, none reached 20 percent.</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
     <dc:title>Did the budget reach the 20% waste target?</dc:title>
-    <dc:description>Each point is the percentage reduction from eager speculation to the budget for one matched pass over 16 programs. All ten call-count reductions exceeded the target. None of the ten output-token reductions did. Source: report/tables/session3_runs.csv, programs-c4 and programs-c8, repetitions 1–5.</dc:description>
+    <dc:description>Each point is the percentage reduction from eager speculation to the budget for one matched pass over 16 programs. All ten call-count reductions exceeded the target. None of the ten reductions in output tokens attributed to unused calls did. Source: report/tables/session3_runs.csv, programs-c4 and programs-c8, repetitions 1–5.</dc:description>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -154,7 +154,7 @@ L 456.354 261.36
     <text style="font-weight: 700; font-size: 14.3px; font-family: Arial, Helvetica, sans-serif; text-anchor: start; fill: #20313a" x="22.34385" y="76.850315" transform="rotate(-0 22.34385 76.850315)">Unused calls</text>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 14.3px; font-family: Arial, Helvetica, sans-serif; text-anchor: start; fill: #20313a" x="22.34385" y="178.625361" transform="rotate(-0 22.34385 178.625361)">Output tokens from unused calls</text>
+    <text style="font-weight: 700; font-size: 14.3px; font-family: Arial, Helvetica, sans-serif; text-anchor: start; fill: #20313a" x="22.34385" y="178.625361" transform="rotate(-0 22.34385 178.625361)">Output tokens attributed to unused calls</text>
    </g>
    <g id="PathCollection_1">
     <defs>
