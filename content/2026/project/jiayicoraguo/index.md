@@ -80,7 +80,7 @@ A1-A4 were chosen after the development results (registration evidence: the loca
 
 ## AI use
 
-I used Claude Code with the Claude Opus 5.5 model [9] under the [course AI policy](https://cs2680.com/policy.html#ai-policy). It saw code, public demo data and aggregates, never a credentialed row.
+I used Claude Code with the Claude Opus 5.5 model [9] under the [course AI policy](https://cs2680.com/policy.html#ai-policy).
 
 - **Delegated:** most code and its 1,055 tests (count of 3 December); drafts of the plans, report, poster and this post; review workflows.
 - **Mine:** the question, plan, credentials and key design decisions; approval of every pre-registration, test read and commit.
