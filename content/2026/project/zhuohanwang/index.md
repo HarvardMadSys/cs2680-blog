@@ -2,7 +2,7 @@
 title: "12 of 12 episodes against 0 of 12: agents find the planted cause that comes with a ready check"
 date: 2026-12-02
 authors: ["Zhuohan Wang"]
-summary: "Teams are building AI scientists, but benchmarks rarely show whether an agent found out why something happened. We plant a hidden cause inside real ML training, so the answer is known. In a pre-registered test on eight new cases, the top three models found planted label noise, which comes with a ready check, in 12 of 12 episodes, and a planted site group, which needs a check the agent must build, in 0 of 12. They stopped with more than half of their budget left."
+summary: "Teams are building AI scientists, but benchmarks rarely show whether an agent found out why something happened. We plant a hidden cause inside real ML training, so the answer is known. In a pre-registered test on eight new cases, the top three models found planted label noise, which comes with a ready check, in 12 of 12 episodes, and a planted site group, which needs a check the agent must build, in 0 of 12. They stopped with budget left: the median miss left 23 of 40 replies and 89 of 120 run-minutes unused."
 tags: ["evaluation", "benchmarks", "scientific-discovery"]
 draft: false
 cover: "cover.webp"
@@ -262,11 +262,13 @@ small:
 - **A hint ladder.** In that world, Opus solves 9 of 12 cases with no hint, 11 when told what to look for, and 12
   when also told the candidate causes (not yet significant).
 - **F-1: move the ready check to the rival.** We removed the pipeline-label column and added a `source_group`
-  column, a site label for every page. The site group was then found in 7 to 9 of 18 site-planted episodes (2 are
-  unresolved), against 3 of 18 before. Our rule, fixed before F-1 ran, reads 12 or more as "where the ready
+  column, a site label for every page. The site group was then found in 7 to 9 of 18 site-planted episodes (7 of
+  18 confirmed, 2 unresolved), against 3 of 18 before. In 15 of the 18, the answer singled out the planted group,
+  but only 7 explained why it was different. Our rule, fixed before F-1 ran, reads 12 or more as "where the ready
   check sits decides" and 6 or fewer as "the agents still do not use it"; 7 to 11 gives no verdict.
 - **F-2: ask for every mechanism.** The task asked for every mechanism that changes which rule wins. The site group
-  was found in 3 of 18, the same total as the first study.
+  was found in 3 of 18, the same total as the first study: 15 of 18 final answers did not report the group (some
+  agents may still have looked at it).
 - **The paired control.** Neither follow-up is randomized against the first study. So we ran a paired control:
   the same cases without (C0) and with (D) the `source_group` column, side by side on the same machine and days,
   November 30 – December 1. Its answers are not read yet.
