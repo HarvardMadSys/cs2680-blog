@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 590" width="1040" height="590" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#006B65"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B547E"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F2933"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect x="0" y="0" width="1040" height="590" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+
+  <!-- Header & Legend (generous spacing, zero collisions) -->
+  <text x="24" y="30" font-size="14.5" font-weight="bold" fill="#111827">Evidence-Grounded Diagnosis Pipeline (agent_diagnosis)</text>
+
+  <rect x="575" y="15" width="13" height="13" fill="#F0FAF8" stroke="#006B65" stroke-width="2"/>
+  <text x="594" y="26" font-size="10.2" font-weight="bold" fill="#006B65">[LOCAL] Solid</text>
+
+  <rect x="700" y="15" width="13" height="13" fill="#F3F7FB" stroke="#2B547E" stroke-width="2" stroke-dasharray="3,2"/>
+  <text x="719" y="26" font-size="10.2" font-weight="bold" fill="#2B547E">[HOSTED API] Dashed</text>
+
+  <rect x="876" y="15" width="13" height="13" fill="#FFFFFF" stroke="#1F2933" stroke-width="2.2"/>
+  <text x="895" y="26" font-size="10.2" font-weight="bold" fill="#1F2933">[HUMAN] Double</text>
+
+  <line x1="20" y1="42" x2="1020" y2="42" stroke="#8C1515" stroke-width="2"/>
+
+  <!-- Row 1: Read-only inputs -->
+  <text x="520" y="61" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#4B5563" letter-spacing="0.6">EXPORTED FAILED-RUN EVIDENCE (READ-ONLY INPUTS · O_NOFOLLOW · NO SYMLINKS)</text>
+
+  <!-- Input 1 -->
+  <rect x="35" y="70" width="295" height="52" rx="4" fill="#FAFAFA" stroke="#374151" stroke-width="1.4"/>
+  <rect x="35" y="70" width="295" height="19" rx="3" fill="#1F2933"/>
+  <text x="182" y="83" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#FFFFFF">RECORD 1 · AGENT RUN LOG (.jsonl)</text>
+  <text x="182" y="108" text-anchor="middle" font-size="10.8" fill="#111827">madsLoop trajectory (raw bytes, unparsed)</text>
+
+  <!-- Input 2 -->
+  <rect x="372" y="70" width="295" height="52" rx="4" fill="#FAFAFA" stroke="#374151" stroke-width="1.4"/>
+  <rect x="372" y="70" width="295" height="19" rx="3" fill="#1F2933"/>
+  <text x="520" y="83" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#FFFFFF">RECORD 2 · CODE CHANGE (.diff)</text>
+  <text x="520" y="108" text-anchor="middle" font-size="10.8" fill="#111827">Submitted patch diff (exact bytes)</text>
+
+  <!-- Input 3 -->
+  <rect x="710" y="70" width="295" height="52" rx="4" fill="#FAFAFA" stroke="#374151" stroke-width="1.4"/>
+  <rect x="710" y="70" width="295" height="19" rx="3" fill="#1F2933"/>
+  <text x="857" y="83" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#FFFFFF">RECORD 3 · GRADING OUTPUT (.log / .json)</text>
+  <text x="857" y="108" text-anchor="middle" font-size="10.8" fill="#111827">stdout.log, output.json, or verify.log</text>
+
+  <!-- Uniform merge bracket -->
+  <path d="M 182 122 L 182 136 L 857 136 L 857 122" fill="none" stroke="#006B65" stroke-width="2"/>
+  <line x1="520" y1="122" x2="520" y2="154" stroke="#006B65" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Step 1: Local Index -->
+  <rect x="35" y="158" width="970" height="70" rx="5" fill="#F0FAF8" stroke="#006B65" stroke-width="2"/>
+  <rect x="48" y="167" width="218" height="21" rx="3" fill="#006B65"/>
+  <text x="157" y="181" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#FFFFFF">1 · LOCAL INDEX (index.json)</text>
+  <text x="990" y="181" text-anchor="end" font-size="10.2" font-weight="bold" fill="#006B65">[LOCAL · IMMUTABLE REFERENCE]</text>
+  <text x="48" y="204" font-size="11.8" font-weight="bold" fill="#111827">Preserve exact bytes, SHA-256 content hashes, and 1-based '\n'-only physical line numbers</text>
+  <text x="48" y="220" font-size="10.5" fill="#374151">Never truncates files, edits code, or reruns tasks. Strict UTF-8; --include isolates one case in shared directories.</text>
+
+  <!-- Split arrows from Step 1 -->
+  <line x1="158" y1="228" x2="158" y2="262" stroke="#006B65" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <line x1="510" y1="228" x2="510" y2="262" stroke="#2B547E" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+  <text x="524" y="249" font-size="9.8" font-weight="bold" fill="#2B547E">Full index sent if &lt;= 300k chars (rejected if larger; preflight &amp; ledger checked)</text>
+
+  <!-- Left Lane: Independent Original Evidence Path -->
+  <rect x="35" y="266" width="245" height="132" rx="5" fill="#F0FAF8" stroke="#006B65" stroke-width="2"/>
+  <rect x="35" y="266" width="245" height="24" rx="4" fill="#006B65"/>
+  <text x="157" y="282" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#FFFFFF">ORIGINAL EVIDENCE PATH</text>
+  <text x="157" y="314" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">Bypasses the model</text>
+  <text x="157" y="335" text-anchor="middle" font-size="10.5" fill="#374151">Feeds verified SHA-256 lines</text>
+  <text x="157" y="351" text-anchor="middle" font-size="10.5" fill="#374151">directly to local verifier</text>
+  <text x="157" y="378" text-anchor="middle" font-size="10" font-style="italic" fill="#006B65">(independent ground truth)</text>
+
+  <!-- Right Lane: Step 2 Hosted Diagnosis + Optional Review -->
+  <rect x="310" y="266" width="695" height="64" rx="5" fill="#F3F7FB" stroke="#2B547E" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <rect x="322" y="274" width="286" height="20" rx="3" fill="#2B547E"/>
+  <text x="465" y="288" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF">2 · HOSTED MODEL DIAGNOSIS (prompt v2)</text>
+  <text x="992" y="288" text-anchor="end" font-size="10" font-weight="bold" fill="#2B547E">[HOSTED COURSE API · ALIAS "expert"]</text>
+  <text x="322" y="307" font-size="11.2" font-weight="bold" fill="#111827">Propose outcome, sequence, root cause, alternatives &amp; uncertainty with exact citations</text>
+  <text x="322" y="322" font-size="10" fill="#374151">Single attempt (max_tokens=8192, no retries, no structured-output API). File boundary EV-&lt;sha256[:16]&gt;.</text>
+
+  <!-- Two sub-boxes under Step 2 -->
+  <rect x="310" y="340" width="315" height="58" rx="4" fill="#F3F7FB" stroke="#2B547E" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="322" y="357" font-size="10.2" font-weight="bold" fill="#2B547E">DIAGNOSIS CLAIMS + CITATIONS</text>
+  <text x="322" y="373" font-size="10" fill="#374151">JSON validated locally; no repair on error.</text>
+  <text x="322" y="388" font-size="10" fill="#374151">Citations carry (id, source, line_start..end, quote).</text>
+
+  <rect x="640" y="340" width="365" height="58" rx="4" fill="#F3F7FB" stroke="#2B547E" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="652" y="357" font-size="10.2" font-weight="bold" fill="#2B547E">OPTIONAL REVIEW PASS [HOSTED · review v1]</text>
+  <text x="652" y="373" font-size="10" fill="#374151">Judges each enumerated field vs. index (r1, r2...).</text>
+  <text x="652" y="388" font-size="10" fill="#374151">Missing, mis-cited, or invalid JSON stays UNRESOLVED.</text>
+
+  <!-- Converging arrows into Step 3 -->
+  <line x1="158" y1="398" x2="158" y2="426" stroke="#006B65" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <line x1="467" y1="398" x2="467" y2="426" stroke="#2B547E" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+  <line x1="822" y1="398" x2="822" y2="426" stroke="#2B547E" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 3: Local Verifier -->
+  <rect x="35" y="430" width="970" height="72" rx="5" fill="#F0FAF8" stroke="#006B65" stroke-width="2"/>
+  <rect x="48" y="439" width="240" height="20" rx="3" fill="#006B65"/>
+  <text x="168" y="453" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF">3 · LOCAL VERIFIER (verifier.py)</text>
+  <text x="990" y="453" text-anchor="end" font-size="10" font-weight="bold" fill="#006B65">[LOCAL · EXACT SUBSTRING CHECK]</text>
+  <text x="48" y="472" font-size="11.2" font-weight="bold" fill="#111827">Re-hash index SHA-256 and match every quote verbatim (case- &amp; whitespace-sensitive, zero normalization)</text>
+
+  <!-- Status Pills -->
+  <rect x="48" y="479" width="188" height="17" rx="2" fill="#006B65"/>
+  <text x="142" y="491" text-anchor="middle" font-size="9.0" font-weight="bold" fill="#FFFFFF">✓ match: verbatim at line</text>
+
+  <rect x="246" y="479" width="504" height="17" rx="2" fill="#FBF2F2" stroke="#8C1515" stroke-width="1"/>
+  <text x="498" y="491" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#8C1515">✕ FLAGGED: quote_not_found · quote_not_at_location · invalid_range · source_not_found</text>
+
+  <rect x="760" y="479" width="232" height="17" rx="2" fill="#F3F4F6" stroke="#4B5563" stroke-width="1"/>
+  <text x="876" y="491" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#374151">exit 3: raw invalid output preserved</text>
+
+  <!-- Arrow to Step 4 -->
+  <line x1="520" y1="502" x2="520" y2="524" stroke="#1F2933" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="532" y="518" font-size="9.6" font-weight="bold" fill="#8C1515">READY TO INSPECT — QUOTE MATCH DOES NOT CERTIFY CAUSAL TRUTH</text>
+
+  <!-- Step 4: Human Developer -->
+  <rect x="35" y="528" width="970" height="48" rx="4" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+  <rect x="39" y="532" width="962" height="40" rx="2" fill="none" stroke="#1F2933" stroke-width="0.9"/>
+  <rect x="49" y="540" width="286" height="23" rx="3" fill="#1F2933"/>
+  <text x="192" y="555" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#FFFFFF">4 · report.md / review-report.md → DEVELOPER</text>
+  <text x="348" y="549" font-size="11.2" font-weight="bold" fill="#111827">Inspect flagged vs. matched claims beside source lines and judge root cause</text>
+  <text x="348" y="564" font-size="9.4" fill="#374151">Offline suite: 113/113 tests in 0.870 s (stdlib only) · synthetic demo: python3 -m agent_diagnosis demo (2/3 matched).</text>
+</svg>
