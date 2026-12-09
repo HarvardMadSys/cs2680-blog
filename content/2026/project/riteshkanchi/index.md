@@ -9,11 +9,9 @@ cover: "hero.png"
 coverAlt: "The Glade app icon"
 ---
 
-![The Glade app icon](hero.png)
-
 Glade is an AI-assisted native Mac, iPad, and iPhone app for coding interview transcripts. It unifies the coding process: turning a recording into a clean, speaker-labeled transcript, coding it, keeping the codebook up to date, and working through disagreements with your team.
 
-When a definition changes, Glade lists every excerpt it affects so nothing goes stale. On request, an AI assistant suggests whether each one still fits and explains why; the judgement and analysis stays with the researcher. The AI runs on Apple's on-device model by default, or on a model the researcher chooses. Additionally, users can collaborate over iCloud, and the app never sends un-anonymized text to the cloud.
+When a definition changes, Glade lists every excerpt it affects so nothing goes stale. On request, an AI assistant suggests whether each one still fits and explains why; the judgement and analysis stays with the researcher. The AI runs on Apple's on-device model by default, or on a model the researcher chooses. Additionally, Glade is designed for collaboration over iCloud, and the app's anonymizer never sends un-anonymized text to the cloud.
 
 [Link to project repository](https://github.com/ritesh-kanchi/Glade)
 
@@ -179,7 +177,7 @@ Apple's contextual embeddings rank the right code higher. It's the nearest code 
 
 ![Figure 5: Speaker attribution, words recovered, and import speed across 5 audio-import runs.](fig5-audio-import.png)
 
-All 5 runs credited **95.9%** of speech time to the right speaker and transcribed **166 of 169 words (98.2%)** correctly. Import ran at about 0.04× real time, so an hour of audio takes under 2.5 minutes against a 15-minute target.
+All 5 runs credited **95.9%** of speech time to the right speaker and transcribed **166 of 169 words (98.2%)** correctly. Import ran at about 0.04× real time on a 63 s synthetic clip.
 
 ### Redefinition review: the suggestions aren't stable
 
@@ -194,7 +192,7 @@ All four models reviewed all 16 queued "Workarounds" codings:
 
 \*Run on 2026-11-15, one run each, on an earlier OS build; these runs are not part of the published results.
 
-Every model finished the review without declining an item, but the verdicts aren't stable. Run three times on the same 16 codings, Apple's on-device model said "still fits" for 11, then 7, then 9. Gemma (7) and Qwen (6) fall at the low end of that range. With no labeled answers, I can't say which is right, and for a subjective judgment there may not be a single right answer. What the spread shows is that a suggestion is one sample of a model's opinion, which is why Glade attaches a reason to each one and leaves the decision to the researcher. The on-device model was also the fastest real model by roughly 6–13×.
+Every model finished the review without declining an item, but the verdicts aren't stable. Run three times on the same 16 codings, Apple's on-device model said "still fits" for 11, then 7, then 9. Gemma (7)  falls at the low end of that range. With no labeled answers, I can't say which is right, and for a subjective judgment there may not be a single right answer. What the spread shows is that a suggestion is one sample of a model's opinion, which is why Glade attaches a reason to each one and leaves the decision to the researcher. The on-device model was also the fastest real model by roughly 6–13×.
 
 ### Interviews
 
