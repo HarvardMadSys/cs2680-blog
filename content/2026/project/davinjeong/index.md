@@ -19,7 +19,7 @@ Streaming services pick the next songs with recommendation algorithms, and liste
 
 The buttons fail because they carry too little information. A dislike can mean "not this song," "not this artist" or "nothing slow right now," so the algorithm must guess which one the listener meant. That guessing is costly. In my evaluation, a persona (a simulated user, described below) tapped about 30 times per session with YouTube Music's buttons, yet only 25% of the next 20 songs matched its request. The persona could have said what it wanted in one sentence, such as "more songs by this singer," but the app has nowhere to type it.
 
-## Gap: understanding a request is the easy half
+## Gap: what existing tools miss
 
 Existing products answer typed requests by generating a new playlist. [Spotify's Prompted Playlists](https://support.spotify.com/us/article/prompted-playlists/) and YouTube Music build one from a prompt, and Deezer's [Text2Playlist](https://arxiv.org/abs/2501.05894) (Delcluze et al., 2025) combines tag retrieval, personalized ranking and language-model refinement. In the survey for my project proposal, these generators matched a detailed request's broad category but missed its specific constraint. For "sad songs from 2010s K-dramas about leaving home," only 8 of YouTube Music's 25 songs and 1 of Spotify's 20 were about leaving home, and Claude and ChatGPT, asked directly, managed 3 of 10 and 3 of 9. Research on [conversational recommender systems](https://doi.org/10.1145/3453154) (Jannach et al., 2021), and on [critiquing](https://doi.org/10.1007/s11257-011-9108-6) in particular, where users refine recommendations with feedback such as "like this, but cheaper" (Chen and Pu, 2012), studies the kind of correction Steer makes. Steer applies that idea to music that is already playing, where the attributes a request names, such as a song's language, release year or album, are not given and must be looked up.
 
@@ -27,7 +27,7 @@ A large language model can understand "more songs by this singer," so the obviou
 
 The strongest commercial alternative, YouTube Music's AI radio [Ask Music](https://support.google.com/youtubemusic/answer/17090260), takes typed requests, but it is available only to select users in experimental mode, and I could not run it. My evaluation therefore compares Steer with YouTube Music's buttons, its default radio and the Opus filter. To be useful, Steer must do both halves of the job, understanding the request and adding songs that fit it, quickly and cheaply enough to run at every song change.
 
-## Design: one agent, two triggers and requests that expire
+## Design: how Steer works
 
 Steer injects one chat box into the YouTube Music desktop app. Behind the chat box is Qwen3.6-35B-A3B, a small open model, served with SGLang on one RTX PRO 4500 GPU on the course cluster and reached through an SSH tunnel. Steer never presses like or dislike; it acts only through the queue. It edits the upcoming songs directly, and when a request expires, it restarts YouTube's radio from a song that fit the request, so YouTube's later picks start where Steer left off. As the results show, these small edits change both the next few songs and the recommendations that follow them.
 
