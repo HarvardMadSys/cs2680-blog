@@ -185,7 +185,7 @@ From the proposal's levels:
   9.4 points off). My % Mac1+ of donor values were within 0.5 points of the experts'; the error came from where I put
   the donor and host cuts and the host Mac1+ cut. On the same scorer, BenchAnalyst's evaluation runs had errors of
   0.65–1.18 points (Qwen3.6) and took about a minute each, Claude Code's 0.61–0.70 in about 3 minutes, and the plain
-  sandbox's 4.9–53.6. Those times are the runs alone, before anyone checks the result. I had already seen BenchAnalyst's
+  sandbox's 4.9–9.2 (same model). Those times are the runs alone, before anyone checks the result. I had already seen BenchAnalyst's
   numbers for these mice, so the by-hand result is not blind, and I did not write down my gate positions, so it has no
   gating F1.
 - **100%: mostly reached.** The scRNA and IHC modules, the verifier with refusal, the citation checker, the
