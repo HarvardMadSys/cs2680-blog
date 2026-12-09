@@ -179,7 +179,6 @@ Ultimately, Inbox Agent started as a way to stop manually updating my recruiting
 
 ## Links
 
-- **Repository:** [INSERT REPOSITORY LINK]
 - **Demo:** [Video made using Claude](https://drive.google.com/file/d/1GkYJmn3bwaZDj-ecFFUKRlMYjyRwN6VS/view?usp=drive_link)
 - **Poster:** [Poster](https://drive.google.com/file/d/1zVGG17ADFcIwMee6HfPP-ySIKTkb_FBk/view?usp=drive_link)
 
