@@ -3,12 +3,12 @@ title: "MD Doctor: Efficient Scientific Debugging through Physics-Aware Verifica
 date: 2026-12-08
 authors: ["Gil Harari"]
 summary: MD Doctor extends a molecular simulation agent with fixed, model-free physics checks to identify and repair 
-         scientific errors in simulations that run without errors. It achieves competitive repair rates compared with 
-         LLM-based verification at less than half the cost.
+         scientific errors in simulations that run without errors. MD Doctor raises the repair rate over the baseline
+         with every model tested, at about half the cost of LLM-based verification.
 tags: ["agent-design", "evaluation", "testing"]
 draft: false
 toc: true
-cover: "cover.svg"
+cover: "cover.webp"
 ---
 
 
@@ -264,6 +264,9 @@ tolerance range (right). Values are mean and error bars are standard deviation o
 2. Interestingly, incorrectly flagging a script as faulty doesn't necessarily mean that the agent will break it.
 3. On Sonnet and Opus, every harness has at most 1 of 18 control runs outside tolerance. On Haiku, MD Doctor leaves 4/18
    controls outside tolerance, against 0 for the full LLM check and 3 for the baseline. 
+4. Flags and outcomes don't always line up in either direction. Of those four Haiku runs, in two a check fired but the 
+   value stayed wrong, and in the other two every check passed while the value ended outside tolerance. A wrong result 
+   can pass all of MD Doctor's checks.
 
 ### Efficiency
 
@@ -287,9 +290,10 @@ fall short compared to the full LLM check.
 ![](mdd-vs-llm-by-family-loose.svg "Difference in repair rate between MD Doctor and the full LLM check, per failure 
 mode")
 
-MD Doctor performs particularly well on equilibration faults, outperforming the full LLM check by 37.5 percentage points
-on average. MD Doctor with Qwen also performs better on faults related to units and parameters. However, the full LLM 
-check performs better across the remaining six failure modes, with the largest difference in analysis and extraction.
+MD Doctor performs particularly well on equilibration faults (two tasks), outperforming the full LLM check by 37.5 
+percentage points on average. MD Doctor with Qwen also performs better on faults related to units and parameters. 
+However, the full LLM check performs better across the remaining six failure modes, with the largest difference in
+analysis and extraction.
 
 A possible explanation is that some faults (such as insufficient equilibration) can be more easily captured with a fixed
 set of quantitative checks, while others are harder without the reasoning of an LLM.
@@ -313,8 +317,8 @@ Opus). Agent times are the median wall time per run, per model.
 
 For the by hand workflow, each task took 9-20 minutes and used 2-6 LAMMPS runs. In task B I found and fixed the injected
 fault, but I made another revision (divided the output by the number of atoms when it was already normalized per atom)
-so the final value wrong. MD Doctor repaired 24 of 27 runs, each in under 40 seconds and under $0.04 (the 3 misses were 
-Haiku on task C).
+so the final value was wrong. MD Doctor repaired 24 of 27 runs, in under 40 seconds (the 3 misses 
+were Haiku on task C).
 
 Note that I am far from a LAMMPS expert and have relatively limited experience with the software, so I would expect more
 experienced users to identify and fix these faults much faster.
@@ -341,8 +345,8 @@ error bars are standard deviation over three seeds.")
 
 MD Doctor 2 is faster by approximately 1.1× compared with the original MD Doctor in the Claude models and 1.3-1.4× 
 compared with the full LLM check (was 1.1-1.3× with MD Doctor). Repair rate is slightly increased in Qwen, Haiku, and
-Sonnet, but decreased in Opus, but stays within seed noise. 
-
+Sonnet, but decreased in Opus to the baseline level. The losses are spread over five tasks, and with three seeds it
+remains unclear whether the changes are real or variance between runs.
 
 The speedup from pre-run checks is limited in this benchmark since relatively little of the overall runtime is spent 
 running the simulations (designed this way on purpose to allow for fast evaluations). We expect this optimization to be
@@ -354,12 +358,15 @@ even days of compute time.
 ### Main takeaways
 
 1. With fixed physics checks silent physics failures are examined which provides the model with a concrete diagnosis and
-   quantitative evidence it can act on. While the overall repair rate of MD Doctor was lower than that of the full LLM 
-   check, it achieved competitive repair rates at a significantly lower cost.
+   quantitative evidence it can act on. Compared with the full LLM check, MD Doctor matched or outperformed it on Qwen 
+   and Opus but trailed it by 12–21 points on Sonnet and Haiku, at about half the cost.
 2. The full LLM check achieved similar repair rates across all three Claude models, while MD Doctor benefited 
    considerably from using stronger models. This contrast is notable since in MD Doctor the same physics checks are
-   performed. The reason is that in the initial rewrite of LammpsAgent, the stronger models are able to repair more
-   tasks (as can be seen in the repair rate figure).
+   performed. Both harnesses start from the same LammpsAgent rewrite, and stronger models fix more faults in it. So
+   the full LLM check seems to catch most of the faults that the LammpsAgent rewrite leaves behind, and thus a weak 
+   rewrite costs it less. On the other hand, MD Doctor's fixed checks miss some fault modes, so its results depends more
+   on how much the rewrite already fixed. When a check does fire, the repair is about as effective as the LLM check's 
+   (35 of 38 runs on Haiku).
 3. The fixed checks were effective for some failure modes (e.g., equilibration), but not as much in others (e.g., 
    analysis and extraction). MD Doctor also generally flagged fewer correct scripts as faulty than the full LLM check.
 4. Future directions:
@@ -410,8 +417,8 @@ host).
   reviewers. They built the harness, MD Doctor's checks, the suite, the scorer and the analysis, and ran the batches.
   Additionally, results analysis, summary of work, and figures design was also done assisted with AI.
 - Done myself: Planning, design choices (MD Doctor pipeline, evaluation suite), by-hand workflow, poster, and blog post.
-- Where AI mislead: faulty initial implementation of MD Doctor and full LLM check (implemented both without the 
-  LammpsAgent vanilla rewrite); found by discussion with the agents. Figure bus (e.g., rounding values incorrectly);
+- Where AI misled: faulty initial implementation of MD Doctor and full LLM check (implemented both without the 
+  LammpsAgent vanilla rewrite); found by discussion with the agents. Figure bugs (e.g., rounding values incorrectly);
   found by checking figures against the table.
 - Cost: $166 course-API budget.
 
