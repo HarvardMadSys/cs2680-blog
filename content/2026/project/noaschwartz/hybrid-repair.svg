@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="259.2pt" viewBox="0 0 648 259.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T06:54:58.604365</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 259.2 
+L 648 259.2 
+L 648 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.375078 217.516289 
+L 312.811875 217.516289 
+L 312.811875 35.760938 
+L 51.375078 35.760938 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 63.258569 217.516289 
+L 118.105449 217.516289 
+L 118.105449 202.948441 
+L 63.258569 202.948441 
+z
+" clip-path="url(#pe6cf05807d)" style="fill: #8c1515; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 154.670036 217.516289 
+L 209.516917 217.516289 
+L 209.516917 193.680485 
+L 154.670036 193.680485 
+z
+" clip-path="url(#pe6cf05807d)" style="fill: #2f4a6b; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 246.081504 217.516289 
+L 300.928384 217.516289 
+L 300.928384 78.314409 
+L 246.081504 78.314409 
+z
+" clip-path="url(#pe6cf05807d)" style="fill: #b07a12; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m95e20b0738" d="M 0 0 
+L 0 3.5 
+" style="stroke: #3b4147; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m95e20b0738" x="90.682009" y="217.516289" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(64.890993 232.68499)">Sonnet 5.5</text>
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(57.273923 244.087588)">with feedback</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m95e20b0738" x="182.093477" y="217.516289" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(156.302461 232.68499)">Sonnet 5.5</text>
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(152.845352 244.087588)">no feedback</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m95e20b0738" x="273.504944" y="217.516289" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(266.263421 232.685732)">Sol</text>
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(240.096858 244.08833)">with feedback</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <defs>
+       <path id="mb995ca0dd0" d="M 0 0 
+L -3.5 0 
+" style="stroke: #3b4147; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="51.375078" y="217.516289" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="44.375078" y="221.695" transform="rotate(-0 44.375078 221.695)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="51.375078" y="186.179159" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="44.375078" y="190.35787" transform="rotate(-0 44.375078 190.35787)">0.5</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="51.375078" y="154.84203" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="44.375078" y="159.020741" transform="rotate(-0 44.375078 159.020741)">1.0</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="51.375078" y="123.5049" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="44.375078" y="127.683611" transform="rotate(-0 44.375078 127.683611)">1.5</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="51.375078" y="92.167771" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="44.375078" y="96.346482" transform="rotate(-0 44.375078 96.346482)">2.0</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="51.375078" y="60.830641" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="44.375078" y="65.009352" transform="rotate(-0 44.375078 65.009352)">2.5</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #1e2126" x="20.239063" y="126.638613" transform="rotate(-90 20.239063 126.638613)">Mean cost per repair (USD)</text>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 51.375078 217.516289 
+L 51.375078 35.760938 
+" style="fill: none; stroke: #6b7178; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 51.375078 217.516289 
+L 312.811875 217.516289 
+" style="fill: none; stroke: #6b7178; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(68.446814 188.021332)">USD 0.23</text>
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(69.932673 199.42393)">8/8 fixed</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(159.858281 178.568017)">USD 0.38</text>
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(161.344141 189.970614)">8/8 fixed</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(251.269749 60.89462)">USD 2.22</text>
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(252.755608 72.297217)">8/8 fixed</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_8">
+    <path d="M 374.683203 217.516289 
+L 636.12 217.516289 
+L 636.12 35.760938 
+L 374.683203 35.760938 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 386.566694 217.516289 
+L 441.413574 217.516289 
+L 441.413574 177.941037 
+L 386.566694 177.941037 
+z
+" clip-path="url(#pbeb5af811b)" style="fill: #8c1515; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 477.978161 217.516289 
+L 532.825042 217.516289 
+L 532.825042 146.199045 
+L 477.978161 146.199045 
+z
+" clip-path="url(#pbeb5af811b)" style="fill: #2f4a6b; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 569.389629 217.516289 
+L 624.236509 217.516289 
+L 624.236509 88.606306 
+L 569.389629 88.606306 
+z
+" clip-path="url(#pbeb5af811b)" style="fill: #b07a12; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m95e20b0738" x="413.990134" y="217.516289" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(388.199118 232.68499)">Sonnet 5.5</text>
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(380.582048 244.087588)">with feedback</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m95e20b0738" x="505.401602" y="217.516289" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(479.610586 232.68499)">Sonnet 5.5</text>
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(476.153477 244.087588)">no feedback</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m95e20b0738" x="596.813069" y="217.516289" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(589.571546 232.685732)">Sol</text>
+      <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #3b4147" transform="translate(563.404983 244.08833)">with feedback</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_7">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="374.683203" y="217.516289" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="367.683203" y="221.695" transform="rotate(-0 367.683203 221.695)">0</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="374.683203" y="185.906663" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="367.683203" y="190.085374" transform="rotate(-0 367.683203 190.085374)">200</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="374.683203" y="154.297036" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="367.683203" y="158.475747" transform="rotate(-0 367.683203 158.475747)">400</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="374.683203" y="122.68741" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="367.683203" y="126.866121" transform="rotate(-0 367.683203 126.866121)">600</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="374.683203" y="91.077784" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="367.683203" y="95.256495" transform="rotate(-0 367.683203 95.256495)">800</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#mb995ca0dd0" x="374.683203" y="59.468157" style="fill: #3b4147; stroke: #3b4147; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #3b4147" x="367.683203" y="63.646868" transform="rotate(-0 367.683203 63.646868)">1000</text>
+     </g>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 11px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #1e2126" x="333.045625" y="126.638613" transform="rotate(-90 333.045625 126.638613)">Mean wall time per repair (s)</text>
+    </g>
+   </g>
+   <g id="line2d_19">
+    <path d="M 374.683203 75.27297 
+L 636.12 75.27297 
+" clip-path="url(#pbeb5af811b)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #6b7178"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 374.683203 217.516289 
+L 374.683203 35.760938 
+" style="fill: none; stroke: #6b7178; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 374.683203 217.516289 
+L 636.12 217.516289 
+" style="fill: none; stroke: #6b7178; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(400.939509 162.51378)">250 s</text>
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(393.240798 173.916378)">8/8 fixed</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(492.350977 130.136948)">451 s</text>
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(484.652266 141.539546)">8/8 fixed</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(583.762444 71.392354)">816 s</text>
+    <text style="font-size: 9.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; fill: #1e2126" transform="translate(576.063733 82.794952)">8/8 fixed</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8.5px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #1e2126" x="372.854974" y="72.902248" transform="rotate(-0 372.854974 72.902248)">900 s budget</text>
+   </g>
+  </g>
+  <g id="text_28">
+   <text style="font-weight: 700; font-size: 12px; font-family: Lato, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #1e2126" x="324" y="14.302125" transform="rotate(-0 324 14.302125)">Repairing 8 broken patches written by weaker models</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe6cf05807d">
+   <rect x="51.375078" y="35.760938" width="261.436797" height="181.755352"/>
+  </clipPath>
+  <clipPath id="pbeb5af811b">
+   <rect x="374.683203" y="35.760938" width="261.436797" height="181.755352"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img">
+<title>The hybrid setup: a cheaper model writes, the verifier decides, a stronger model repairs</title>
+<desc>A weaker model writes the patch. The gate runs the OpenSSH handshake check, repeating the handshake 8 times. If it passes, the patch is accepted. If it fails, the patch and the reject message go to a stronger model, Claude Sonnet 5.5, which repairs the patch, and the repaired patch goes back through the check. The repair step was tested offline on 8 patches, then run live in the second experiment.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#6B7178"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2E7D3E"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B3261E"/></marker><marker id="an" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2F4A6B"/></marker></defs>
+<style>text{font-family:Lato,"Helvetica Neue",Arial,sans-serif;fill:#1E2126} .h{font-weight:700}</style>
+<rect width="820" height="300" fill="#fff"/>
+<rect x="20" y="40" width="190" height="80" rx="10" fill="#EAF0F7" stroke="#2F4A6B" stroke-width="1.8"/>
+<text class="h" x="115" y="72" font-size="15" text-anchor="middle" style="fill:#1B2E45">Weaker model</text>
+<text x="115" y="94" font-size="13" text-anchor="middle">writes the patch</text>
+<rect x="290" y="40" width="230" height="80" rx="10" fill="#FBEDED" stroke="#8C1515" stroke-width="1.8"/>
+<text class="h" x="405" y="66" font-size="15" text-anchor="middle" style="fill:#5E0E0E">OpenSSH handshake check</text>
+<text x="405" y="88" font-size="13" text-anchor="middle">in the gate, handshake</text>
+<text x="405" y="105" font-size="13" text-anchor="middle">repeated 8 times</text>
+<rect x="610" y="40" width="190" height="80" rx="10" fill="#E7F3EA" stroke="#2E7D3E" stroke-width="1.8"/>
+<text class="h" x="705" y="86" font-size="15" text-anchor="middle" style="fill:#1C4425">Accepted</text>
+<path d="M212 80 L286 80" stroke="#2F4A6B" stroke-width="2" marker-end="url(#an)"/>
+<path d="M522 80 L606 80" stroke="#2E7D3E" stroke-width="2" marker-end="url(#ag)"/>
+<text class="h" x="564" y="70" font-size="12" text-anchor="middle" style="fill:#2E7D3E">pass</text>
+<rect x="290" y="190" width="230" height="80" rx="10" fill="#8C1515"/>
+<text class="h" x="405" y="218" font-size="15" text-anchor="middle" style="fill:#fff">Stronger model repairs</text>
+<text x="405" y="240" font-size="13" text-anchor="middle" style="fill:#fff">Claude Sonnet 5.5, given the</text>
+<text x="405" y="257" font-size="13" text-anchor="middle" style="fill:#fff">patch and the reject message</text>
+<path d="M380 122 L380 186" stroke="#B3261E" stroke-width="2" marker-end="url(#ar)"/>
+<text class="h" x="370" y="160" font-size="12" text-anchor="end" style="fill:#B3261E">fail</text>
+<path d="M430 188 L430 124" stroke="#6B7178" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text class="h" x="440" y="160" font-size="12">check again</text>
+<rect x="560" y="180" width="240" height="96" rx="10" fill="#F3F4F6" stroke="#6B7178" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text class="h" x="576" y="204" font-size="13">Tested offline first</text>
+<text x="576" y="224" font-size="12">8 broken patches: 8 of 8 repaired,</text>
+<text x="576" y="241" font-size="12">about USD 0.23 each with the message.</text>
+<text x="576" y="258" font-size="12">Then run live: 7 of 7 hand-offs fixed.</text>
+<text class="h" x="20" y="22" font-size="15">The hybrid setup</text>
+</svg>

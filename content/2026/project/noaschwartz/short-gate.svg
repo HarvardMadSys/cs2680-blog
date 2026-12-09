@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img">
+<title>How a deterministic bug got past the gate in the last three minutes</title>
+<desc>Timeline of GPT-6 Luna seed 4 C2 on the Go ML-KEM task. The first submit comes at about 1640 seconds of an 1800 second cap. The full gate rejects at its first stage, the format checks, before the OpenSSH handshake check. The resubmit at about 1671 seconds has 129 seconds left, under the 150 second threshold, so only the short gate runs, without that check, and the broken patch is accepted.</desc>
+<style>text{font-family:Lato,"Helvetica Neue",Arial,sans-serif;fill:#1E2126} .h{font-weight:700}</style>
+<rect width="820" height="330" fill="#fff"/>
+<text class="h" x="20" y="28" font-size="16">GPT-6 Luna, seed 4, C2, Go ML-KEM: the last 3 minutes of a 30-minute task</text>
+<line x1="40" y1="250" x2="790" y2="250" stroke="#6B7178" stroke-width="2"/>
+<g font-size="12">
+<line x1="40" y1="245" x2="40" y2="256" stroke="#6B7178"/><text x="40" y="274" text-anchor="middle">1620 s</text>
+<line x1="227" y1="245" x2="227" y2="256" stroke="#6B7178"/><text x="227" y="274" text-anchor="middle">1665 s</text>
+<line x1="415" y1="245" x2="415" y2="256" stroke="#6B7178"/><text x="415" y="274" text-anchor="middle">1710 s</text>
+<line x1="602" y1="245" x2="602" y2="256" stroke="#6B7178"/><text x="602" y="274" text-anchor="middle">1755 s</text>
+<line x1="790" y1="245" x2="790" y2="256" stroke="#6B7178"/><text x="790" y="274" text-anchor="middle">1800 s cap</text>
+</g>
+<rect x="96" y="150" width="148" height="70" rx="10" fill="#FBF2E1" stroke="#B07A12" stroke-width="1.8"/>
+<text class="h" x="170" y="174" font-size="13" text-anchor="middle" style="fill:#5C3F08">Submit 1 (160 s left)</text>
+<text x="170" y="194" font-size="12" text-anchor="middle">full gate starts</text>
+<text x="170" y="210" font-size="12" text-anchor="middle">format checks: reject</text>
+<rect x="252" y="150" width="210" height="70" rx="10" fill="#B3261E"/>
+<text class="h" x="357" y="174" font-size="13" text-anchor="middle" style="fill:#fff">Submit 2 (129 s left)</text>
+<text x="357" y="194" font-size="12" text-anchor="middle" style="fill:#fff">under 150 s: short gate only</text>
+<text x="357" y="210" font-size="12" text-anchor="middle" style="fill:#fff">checks, build, review: accepted</text>
+<line x1="123" y1="220" x2="123" y2="250" stroke="#B07A12" stroke-width="1.5"/>
+<line x1="252" y1="220" x2="252" y2="250" stroke="#B3261E" stroke-width="1.5"/>
+<rect x="470" y="60" width="320" height="86" rx="10" fill="#FBEDED" stroke="#8C1515" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text class="h" x="486" y="84" font-size="13" style="fill:#5E0E0E">OpenSSH handshake check: never ran</text>
+<text x="486" y="104" font-size="12">Takes about 6 s on Go. On this patch it fails</text>
+<text x="486" y="120" font-size="12">8 of 8 times (unhashed secret, encoded as mpint).</text>
+<text x="486" y="136" font-size="12">The format-checks reject used up the margin.</text>
+<path d="M470 120 L445 150" stroke="#8C1515" stroke-width="1.5" fill="none"/>
+<text x="20" y="310" font-size="12" fill="#3B4147">Submit times are approximate (about 1640 s and 1671 s), from the run notes. The axis starts at 1620 s.</text>
+</svg>
