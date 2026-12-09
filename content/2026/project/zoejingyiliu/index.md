@@ -2,7 +2,7 @@
 title: "InterCell: Shared, Editable Semantic Memory for Long-Horizon Human–AI Collaboration"
 date: 2026-12-08
 authors: ["Jingyi Zoe Liu"]
-summary: "A shared and editable memory system for long-horizon human-AI collaboration."
+summary: "An interactive semantic memory system that enables humans and AI agents to jointly inspect, edit, and manage shared project context, exploring the trade-offs between memory architecture, agent performance, and human control."
 tags: ["agents", "memory", "context-management", "human-ai-interaction", "human-ai-collaboration"]
 draft: false
 toc: true
