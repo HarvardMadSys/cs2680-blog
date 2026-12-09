@@ -203,6 +203,8 @@ As the [course policy](https://cs2680.com/policy.html#ai-policy) requires.
 
 **Where it helped.** Scale and bookkeeping. 128 validated tasks, about 71,000 Claude calls along with 3,185 open-model runs, and a spend ledger with a hard cap is more than I could have put together on my own in five weeks.
 
+**Where it misled me, and how I found out.** The headline chart showed my method at 100% on Haiku, and I asked why it looked so clean. The reason was that the benchmark only ever hides the kind of result my method protects first, that Haiku was already at its ceiling, and that 6,000 tokens was more than enough. That question is why I had the 3,000-token runs redone on Haiku.
+
 ## References
 
 1. Kashmira, S., Dantanarayana, J. L., Tang, L., and Mars, J. (2026). [ContextRender: From Execution Dependencies to Agent Context](https://arxiv.org/abs/2609.37743). arXiv:2609.37743.
