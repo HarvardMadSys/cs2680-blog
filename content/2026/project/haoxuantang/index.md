@@ -209,7 +209,26 @@ From the proposal's levels:
 
 ## AI use
 
-As the [course policy](https://cs2680.com/policy.html#ai-policy) requires: I built BenchAnalyst with Claude Code as a
-coding agent, with Cursor and Codex at times. It wrote most of the code under my direction and ran the evaluation
-scripts and statistics. It also drafted this post from the project's records (protocol, result notes and poster). I
-reviewed and edited it, and every number was checked against the result files.
+As the [course policy](https://cs2680.com/policy.html#ai-policy) requires: I built BenchAnalyst with Claude Code
+(Opus 5.5) as a coding agent.
+
+- **What I delegated.** Most of the code (the assay tools, the app, the evaluation harness and the baselines), running
+  the evaluation and the statistics, the figures, and the first drafts of the poster and this post, written from the
+  project's records (protocol, result notes and poster).
+- **What I did myself.** I chose the problem and the assays, directed the work (227 prompts over 28 days), did the
+  timed by-hand analysis, presented the poster and demo, and reviewed the results and this post.
+- **Where it helped.** Speed: about 500 commits in six weeks, and evaluation rounds that ran overnight and were
+  scored by morning.
+- **Where it misled me, and how I caught it.** Each error was caught by reading a result against its source.
+  - The SEA-AD scorer it wrote took the first density column, which in BenchAnalyst's table was all nuclei, not NeuN+
+    nuclei. I found it while reading the held-out results. The corrected scores are reported beside the frozen ones,
+    as a protocol amendment.
+  - The statistics script recorded every Claude Code run as unfinished (completion 0), until it was fixed to read each
+    run's final result.
+  - The app showed a count of 2977 cells as 2980, rounded to 3 significant digits.
+  - In drafting this post, it copied a sandbox error range (4.9–53.6) that mixed two versions of the flow task.
+    Tracing every number in the post to its result file caught it: the range is 4.9–9.2.
+- **What it cost.** 68 hours of active Claude Code sessions from Oct 28 to Dec 9 (11 sessions and 26 sub-agents;
+  pauses over 30 minutes left out), with 6.4 million output tokens and 2.2 billion cached input tokens read. The 204
+  Claude Code baseline runs cost $146 at API prices, as Claude Code reports it. The local model used about 35 GPU-hours
+  for rounds 2 and 3 and the every-analysis-type matrix alone.
