@@ -2,7 +2,7 @@
 title: "Bisect: a research copilot for tuning agent harnesses without fooling yourself"
 date: 2026-12-08
 authors: ["Aisha Ahmed"]
-summary: "Bisect is an overnight copilot that tunes my coding agent's harness one change at a time on Terminal-Bench 2.0 and only keeps changes that beat run-to-run noise. After it rejected every candidate, I reviewed its board and took its strongest version to the held-out set: 28/69 solved vs 24/69, at 29.1 min of agent time per solve vs 38.9."
+summary: "Bisect is an overnight copilot that tunes my coding agent's harness one change at a time on Terminal-Bench 2.0 and only keeps changes that beat run-to-run noise. It proposed 23 versions and ended up keeping none. Out of curiosity, I then tested the strongest-looking version on the held-out set: it did not lose there, but its +4 solves cannot be credited to its change."
 tags: ["agents", "evaluation", "terminal-bench"]
 toc: true
 mermaid: true
@@ -89,7 +89,7 @@ flowchart TD
 - **Benchmark:** Terminal-Bench 2.0, 89 tasks, run with Harbor on a 16-vCPU AWS machine with local Docker.
 - **Split:** 20 practice tasks drawn with a fixed seed (2680); the other 69 are held out and run once at the end.
 - **Agent model:** the course's `standard` model, plus the `expert` model when a version routes turns to it.
-- **Baseline:** my agent baseline: the unchanged agent (v000), run once on all 89 tasks at the start of the project. It solved 11/20 practice and 24/69 held-out tasks (35/89). Every comparison in this post is against this run.
+- **Baseline:** my agent baseline: the unchanged agent (v000), run once on all 89 tasks at the start of the project. It solved 11/20 practice and 24/69 held-out tasks (35/89). Every comparison in this post is against this run. It was not rerun alongside the held-out test at the end.
 - **Metrics:** tasks solved; agent time per task, with time spent waiting on API retries subtracted; cost from the course API's own per-reply charge.
 - **Protocol:** one trial per task, 7 tasks at a time.
 - **Runs:**
@@ -107,14 +107,14 @@ flowchart TD
 
 **What worked:**
 
-- **It ran unattended.** Over two nights Bisect proposed, tested and judged 23 versions of my agent, and stopped itself on its budget and time limits.
+- **It ran unattended.** Over two nights Bisect proposed 23 versions of my agent and evaluated the 16 that passed its guards (7 were invalid and never run), and stopped itself on its budget and time limits.
 - **Every version held exactly one change**, so every result on the board traces to a single cause.
 - **The guards worked.** The transcript audit caught one proposal that read a file outside its workspace and marked it invalid before it ran.
 - **The focus steered it.** In run 2, every proposal followed my direction and tested a different rule for when to switch to the expert model (after a cut-off reply, after repeated failing commands, after a crash, after long output with no finish, and so on).
 
 **Run 1 (no focus).** 10 proposals:
 
-- 1 kept: v010, a late "these output files are still missing" note. It scored 13/20 against 8/20.
+- 1 kept: v010, a late "these output files are still missing" note. Repeated API errors knocked 5 tasks out of that comparison, so the rule compared the 15 tasks both runs completed: v010 solved 11 of them, the baseline's run-1 evaluation 8.
 - 7 inconclusive.
 - 2 invalid.
 
@@ -129,32 +129,36 @@ flowchart TD
 
 Where versions did worse: v012 (10), v013 (8), v018 (9), v020 (9), v021 (9) and v023 (9) all scored below the baseline's 11/20. The hard tasks the focus aimed at, like write-compressor and chess-best-move, never flipped in any version.
 
-**So the tuner rejected everything.** None of the single changes it tried beat the noise in my agent's own results.
+**So the tuner ended up keeping none of them.** None of the single changes it tried beat the noise in my agent's own results.
 
 ## Results, part 2: my call
 
-The tuner's job is to show me the evidence. The decision is mine. I reviewed the run-2 board and chose **v014**, which had the most solves in run 2 (12/20) and sits at the top of its solves-vs-time curve, even though the rules had marked it inconclusive.
+The rules kept none of the run-2 versions, so out of curiosity I took the strongest-looking one to the held-out set to see how it would do: **v014**, which had the most solves in run 2 (12/20) and sits at the top of its solves-vs-time curve. The rules had marked it inconclusive.
 
 **v014's change:** after the first reply that gets cut off by the length limit, the rest of the task goes to the expert model, within a USD 0.80 budget per task.
 
 ![Bar charts comparing the baseline and v014 on the 69 held-out tasks: solves 24 vs 28, agent time 15.55 h vs 13.60 h, and cost 2.68 vs 6.73 US dollars with the expert share hatched.](fig_heldout.svg)
 
-*Figure 3. My agent baseline vs v014 on the 69 held-out tasks (totals; per-solve numbers in the table).*
+*Figure 3. My agent baseline vs v014 on the 69 held-out tasks (totals).*
 
 | | Baseline | v014 |
 |---|---:|---:|
 | Solves | 24/69 | 28/69 |
-| Agent time per solve (excluding API waits) | 38.9 min | 29.1 min |
-| Cost per solve | USD 0.11 | USD 0.24 |
+| Total agent time, 69 tasks (excluding API waits) | 15.55 h | 13.60 h |
+| Total cost | USD 2.68 | USD 6.73 (USD 4.66 expert) |
+| Agent time per solved task | 38.9 min | 29.1 min |
+| Cost per solved task | USD 0.11 | USD 0.24 |
 
-Per solve = total ÷ solves (agent time 15.55 h vs 13.60 h; cost USD 2.68 vs USD 6.73, of which USD 4.66 expert).
+"Per solved task" is the total over all 69 tasks divided by the number solved, so it includes time and cost spent on failed tasks.
 
 - **9 tasks went fail→pass:** adaptive-rejection-sampler, build-pov-ray, extract-elf, feal-linear-cryptanalysis, large-scale-text-editing, overfull-hbox, sqlite-with-gcov, tune-mjcf, video-processing.
 - **5 tasks went pass→fail:** compile-compcert, custom-memory-heap-crash, mcmc-sampling-stan, portfolio-optimization, pytorch-model-cli.
-- **Net +4 solves, and each solve took about 10 minutes less agent time** (38.9 → 29.1 min), with 38 tasks faster and 30 slower.
-- **Each solve cost about twice as much** (USD 0.11 → USD 0.24), almost all of it from expert calls.
+- **Net +4 solves**, and total agent time fell about 13% (15.55 h → 13.60 h), with 38 tasks faster and 30 slower.
+- **Total cost went up 2.5×** (USD 2.68 → USD 6.73), almost all of it from expert calls.
 
-*Note: v014's change fired on only 2 of the 9 gained tasks (adaptive-rejection-sampler and feal-linear-cryptanalysis); the other 7 gains came on tasks where it ran the same code as the baseline.*
+**What this does and doesn't show.** By Bisect's own rule, a flip on a task where the change never fired is noise. v014's change fired on only 2 of the 9 gained tasks (adaptive-rejection-sampler and feal-linear-cryptanalysis); the other 7 gains came on tasks where v014 ran the same code as the baseline. So only 2 gains can be credited to the change, and a net +4 is within the swing I measured with no change at all. v014 was also a version the rules had marked inconclusive, not one they kept, and the baseline was run at the start of the project rather than alongside it.
+
+The honest reading: **v014 did not lose on the held-out set, but the +4 is not attributable to its change.** Rerunning the baseline on the held-out set in the same window, with several trials, is the next experiment.
 
 ## Limitations
 
@@ -171,7 +175,7 @@ Per solve = total ÷ solves (agent time 15.55 h vs 13.60 h; cost USD 2.68 vs USD
 | Level | Goal | Reached? |
 |---|---|---|
 | 75% | An overnight loop that tunes my own agent on Terminal-Bench 2.0 practice tasks, one change at a time, with records written by code (not by the AI) and a locked held-out set | **Yes.** Two overnight runs, 23 versions, every one with exactly one change |
-| 100% | I can direct it (focus + pushback), it reports to me in the morning, and its best version is tested once on the held-out set | **Yes.** Run 2 followed my focus; v014 scored 28/69 vs 24/69 on held-out, at 29.1 vs 38.9 min of agent time per solve |
+| 100% | I can direct it (focus + pushback), it reports to me in the morning, and its best version is tested once on the held-out set | **Yes, for the tool.** Run 2 followed my focus and the held-out test ran. The result: v014 did not lose on held-out (28/69 vs 24/69), but the gain is not attributable to its change |
 | 125% | A manual mode where I propose ideas and it pushes back before spending anything, "explore, then bisect" for bigger steps, measuring a metric before tuning toward it, and a copilot that works for any agent harness | **Partly.** Manual mode, explore mode and measure-first are built on a branch and tested; manual mode was tried on 4 ideas offline. Not yet merged or used in a full run |
 
 What exists now:
@@ -195,8 +199,19 @@ About **USD 99** in total: USD 46.79 for agent runs (course API charges) and USD
 
 ## Links
 
-- Repository: not public.
+- Repository: private, shared with course staff: [github.com/aisharashidahmed/bisect](https://github.com/aisharashidahmed/bisect). It includes the code, the run ledger and the per-task results.
 
 ## AI use
 
 In accordance with the course policy, I used AI to help build Bisect, to help create the figures in this post, and to help refine the ideas in this post.
+
+**What I delegated:**
+
+- **Bisect's code** was written by Claude Code under my direction. I set the design rules (one change per version, the keep rule, counting only where a change fired, the held-out split, budgets and the model-family rule), the focus directions, and every run decision.
+- **The candidate agent changes** (v001–v023) were written by Bisect's proposer model, Claude Opus 5.5.
+
+**Where the AI misled me:**
+
+- **The proposer's predictions.** Its manifests predicted 37 task fixes; 5 happened. If I had trusted its explanations instead of the measured flips, I would have kept noise.
+- **A false gain that looked real.** v010's run-1 result looked like a clear win until the rerun and the fired-task check showed it was noise.
+- **An operational mistake.** During the baseline, Claude Code cancelled a rerun job and then started the tuner on the incomplete baseline. It was stopped after one proposer call, the bad run was set aside, and the baseline was rerun before tuning started.
