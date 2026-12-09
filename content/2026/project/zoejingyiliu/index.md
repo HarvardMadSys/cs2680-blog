@@ -149,13 +149,13 @@ However, it introduces new challenges involving synchronization, maintenance cos
 
 ## 06 Experimental Results
 
-### 1. V2 Improves Long-Horizon Task Performance
+### 1. V2 Improves Long-Horizon Task Performance over V1
 
-V2 substantially improved reply quality compared with V1, raising the held-out macro reply score from 0.614 (V1-C) to 0.759. It was also more resistant to outdated context (0.403 to 0.615) and better at retaining long-term information (0.477 to 0.655).
+V2 substantially improved reply quality compared with V1-C, raising the held-out macro reply score from 0.614 to 0.759. When relevant evidence was at least 50 turns old, the reply score increased from 0.413 to 0.615. The strict checkpoint pass rate also increased from 23.6% to 45.2%.
 
 ![Held-out long-horizon task performance. The score after 50+ turns rises from 0.413 for V1-C to 0.615 for V2. A line chart shows scores falling as conversations grow, fastest for V1-C and V1-D. Checkpoint pass rates from V1-C to V2: all requirements met 23.6% to 45.2%, remember corrections 3.3% to 33.3%, keep what-ifs separate 37.8% to 62.2%, verify information later 6.7% to 24.4%. Does the graph help? V2 minus B+ is −0.002, with a 95% CI from −0.021 to +0.018.](figures/fig4-long-horizon-performance.webp "Figure 4 — Long-horizon task performance")
 
-However, V2 did not clearly outperform B+, the matched architecture without the semantic graph. The difference in held-out reply scores was −0.002, with a 95% confidence interval of [−0.021, 0.018]. This suggests that V2's improvements primarily came from its stronger conversational memory architecture rather than the additional graph.
+However, V2's observed reply score remained below those of full conversation history (0.802) and rolling summary (0.783). It also showed no clear advantage over B+, the matched architecture without the semantic graph. The difference in held-out reply scores was −0.002, with a 95% confidence interval of [−0.021, 0.018]. This suggests that V2's improvements primarily came from its stronger conversational memory architecture rather than the additional graph.
 
 ### 2. V2 Is Faster, but Memory Maintenance Still Has a Cost
 
@@ -190,9 +190,18 @@ Looking into their implementations, I found that Graphlink and ThoughtDAG primar
 
 One of the most unexpected findings was that V2 improved task performance while introducing more memory governance errors.
 
+I evaluated memory governance using four metrics:
+
+- **Supersession precision:** The proportion of memory supersessions that were correctly performed.
+- **Fully unauthorized commits:** The percentage of memory commits classified as entirely unauthorized by the user.
+- **Focus items present:** The percentage of information relevant to evaluation checkpoints that is present in the memory view.
+- **Authorized updates reflected:** The percentage of authorized updates correctly reflected in memory by the end of the corresponding turn.
+
 ![Held-out memory governance for V1-C, V1-D and V2: supersession precision 89.7%, 85.2% and 51.9%; fully unauthorized commits 0.6%, 0.5% and 5.5%; focus items present 74.0%, 74.4% and 63.9%; authorized updates reflected 66.7%, 69.3% and 65.1%.](figures/fig6-memory-governance.webp "Figure 6 — Memory correctness and authorization")
 
-An agent can generate a correct answer while making an incorrect or unauthorized change to persistent memory. This may not affect the current response, but it could influence future interactions.
+Compared with V1-C, V2's fully unauthorized commit rate increased approximately ninefold, from 0.6% to 5.5%, while supersession precision decreased from 89.7% to 51.9%.
+
+An agent can generate a correct answer while making an incorrect or unauthorized change to persistent memory. This may not affect the current response, but it could influence future interactions. These results highlight the importance of evaluating reply quality and memory governance independently.
 
 ## 07 What I Learned
 
