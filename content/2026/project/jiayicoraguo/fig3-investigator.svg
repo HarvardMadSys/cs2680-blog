@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 3. Investigator agent. MIMIC hold-out, frozen and read once: coefficient +0.372 (+0.124 to +0.608), AUPRC gain +0.0171 (-0.0109 to +0.0326). eICU development, MIMIC design: +0.145 (+0.052 to +0.241), +0.0000 (-0.0055 to +0.0038). eICU validation with the history tool: +0.231 (+0.050 to +0.405), +0.0026 (-0.0092 to +0.0116); next to LightGBM+: +0.220 (+0.048 to +0.392), +0.0021 (-0.0144 to +0.0132). eICU test split (patients of 60 held-out hospitals), frozen and read once: +0.204 (+0.099 to +0.308), +0.0021 (-0.0045 to +0.0107)." width="1048" height="476" viewBox="0 0 1048 476" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+<title>Figure 3. Investigator agent. MIMIC hold-out, frozen and read once: coefficient +0.372 (+0.124 to +0.608), AUPRC gain +0.0171 (-0.0109 to +0.0326). eICU development, MIMIC design: +0.145 (+0.052 to +0.241), +0.0000 (-0.0055 to +0.0038). eICU validation with the history tool: +0.231 (+0.050 to +0.405), +0.0026 (-0.0092 to +0.0116); next to LightGBM+: +0.220 (+0.048 to +0.392), +0.0021 (-0.0144 to +0.0132). eICU test split (patients of 60 held-out hospitals), frozen and read once: +0.204 (+0.099 to +0.308), +0.0021 (-0.0045 to +0.0107).</title>
+<rect x="0" y="0" width="1048" height="476" fill="#FFFFFF"/>
+<text x="482.2" y="22.0" font-size="19" font-weight="700" fill="#1E2126" text-anchor="middle">Coefficient per SD of the agent score</text>
+<text x="482.2" y="44.0" font-size="15" fill="#3B4147" text-anchor="middle">log-odds per SD, next to logit(LightGBM)</text>
+<text x="870.0" y="22.0" font-size="19" font-weight="700" fill="#1E2126" text-anchor="middle">AUPRC gain over LightGBM</text>
+<text x="870.0" y="44.0" font-size="15" fill="#3B4147" text-anchor="middle">stacked AUPRC minus LightGBM</text>
+<line x1="340.0" y1="62.0" x2="340.0" y2="442.0" stroke="#E9ECEF" stroke-width="1.5"/>
+<text x="340.0" y="466.0" font-size="16" fill="#3B4147" text-anchor="middle">−0.2</text>
+<line x1="411.1" y1="62.0" x2="411.1" y2="442.0" stroke="#646A72" stroke-width="2"/>
+<text x="411.1" y="466.0" font-size="16" fill="#3B4147" text-anchor="middle">0</text>
+<line x1="482.2" y1="62.0" x2="482.2" y2="442.0" stroke="#E9ECEF" stroke-width="1.5"/>
+<text x="482.2" y="466.0" font-size="16" fill="#3B4147" text-anchor="middle">0.2</text>
+<line x1="553.3" y1="62.0" x2="553.3" y2="442.0" stroke="#E9ECEF" stroke-width="1.5"/>
+<text x="553.3" y="466.0" font-size="16" fill="#3B4147" text-anchor="middle">0.4</text>
+<line x1="624.4" y1="62.0" x2="624.4" y2="442.0" stroke="#E9ECEF" stroke-width="1.5"/>
+<text x="624.4" y="466.0" font-size="16" fill="#3B4147" text-anchor="middle">0.6</text>
+<line x1="742.5" y1="62.0" x2="742.5" y2="442.0" stroke="#E9ECEF" stroke-width="1.5"/>
+<text x="742.5" y="466.0" font-size="16" fill="#3B4147" text-anchor="middle">−0.02</text>
+<line x1="827.5" y1="62.0" x2="827.5" y2="442.0" stroke="#646A72" stroke-width="2"/>
+<text x="827.5" y="466.0" font-size="16" fill="#3B4147" text-anchor="middle">0</text>
+<line x1="912.5" y1="62.0" x2="912.5" y2="442.0" stroke="#E9ECEF" stroke-width="1.5"/>
+<text x="912.5" y="466.0" font-size="16" fill="#3B4147" text-anchor="middle">0.02</text>
+<line x1="997.5" y1="62.0" x2="997.5" y2="442.0" stroke="#E9ECEF" stroke-width="1.5"/>
+<text x="997.5" y="466.0" font-size="16" fill="#3B4147" text-anchor="middle">0.04</text>
+<line x1="340.0" y1="442.0" x2="660.0" y2="442.0" stroke="#8B9199" stroke-width="1.5"/>
+<line x1="742.5" y1="442.0" x2="997.5" y2="442.0" stroke="#8B9199" stroke-width="1.5"/>
+<line x1="912.5" y1="156.0" x2="912.5" y2="188.0" stroke="#3B4147" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="912.5" y1="232.0" x2="912.5" y2="264.0" stroke="#3B4147" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="912.5" y1="308.0" x2="912.5" y2="340.0" stroke="#3B4147" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="920.5" y="152.0" font-size="14" fill="#3B4147" text-anchor="start">eICU go rule</text>
+<text x="0.0" y="98.0" font-size="20" font-weight="700" fill="#1E2126" text-anchor="start">MIMIC hold-out</text>
+<text x="0.0" y="121.0" font-size="16" fill="#3B4147" text-anchor="start">frozen, read once; 132 pos. pts</text>
+<g><title>MIMIC hold-out: coefficient +0.372 (95% CI +0.124 to +0.608)</title><line x1="455.2" y1="96.0" x2="627.3" y2="96.0" stroke="#0B5ED7" stroke-width="4" stroke-linecap="round"/><path d="M 543.4 84 L 555.4 96 L 543.4 108 L 531.4 96 Z" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="3"/></g>
+<text x="543.4" y="126.0" font-size="15" fill="#1E2126" text-anchor="middle">+0.372 [+0.124, +0.608]</text>
+<g><title>MIMIC hold-out: AUPRC gain +0.0171 (95% CI −0.0109 to +0.0326)</title><line x1="781.2" y1="96.0" x2="966.0" y2="96.0" stroke="#0B5ED7" stroke-width="4" stroke-linecap="round"/><path d="M 900.2 84 L 912.2 96 L 900.2 108 L 888.2 96 Z" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="3"/></g>
+<text x="900.2" y="126.0" font-size="15" fill="#1E2126" text-anchor="middle">+0.0171 [−0.0109, +0.0326]</text>
+<text x="0.0" y="174.0" font-size="20" font-weight="700" fill="#1E2126" text-anchor="start">eICU development</text>
+<text x="0.0" y="197.0" font-size="16" fill="#3B4147" text-anchor="start">MIMIC design; 777 pos. pts</text>
+<g><title>eICU development: coefficient +0.145 (95% CI +0.052 to +0.241)</title><line x1="429.6" y1="172.0" x2="496.8" y2="172.0" stroke="#0B5ED7" stroke-width="4" stroke-linecap="round"/><path d="M 462.7 160 L 474.7 172 L 462.7 184 L 450.7 172 Z" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="3"/></g>
+<text x="462.7" y="202.0" font-size="15" fill="#1E2126" text-anchor="middle">+0.145 [+0.052, +0.241]</text>
+<g><title>eICU development: AUPRC gain 0.0000 (95% CI −0.0055 to +0.0038)</title><line x1="804.1" y1="172.0" x2="843.6" y2="172.0" stroke="#0B5ED7" stroke-width="4" stroke-linecap="round"/><path d="M 827.5 160 L 839.5 172 L 827.5 184 L 815.5 172 Z" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="3"/></g>
+<text x="827.5" y="202.0" font-size="15" fill="#1E2126" text-anchor="middle">0.0000 [−0.0055, +0.0038]</text>
+<text x="0.0" y="250.0" font-size="20" font-weight="700" fill="#1E2126" text-anchor="start">eICU validation</text>
+<text x="0.0" y="273.0" font-size="16" fill="#3B4147" text-anchor="start">+ history tool (h2); 249 pos. pts</text>
+<g><title>eICU validation: coefficient +0.231 (95% CI +0.050 to +0.405)</title><line x1="428.9" y1="248.0" x2="555.1" y2="248.0" stroke="#0B5ED7" stroke-width="4" stroke-linecap="round"/><path d="M 493.2 236 L 505.2 248 L 493.2 260 L 481.2 248 Z" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="3"/></g>
+<text x="493.2" y="278.0" font-size="15" fill="#1E2126" text-anchor="middle">+0.231 [+0.050, +0.405]</text>
+<g><title>eICU validation: AUPRC gain +0.0026 (95% CI −0.0092 to +0.0116)</title><line x1="788.4" y1="248.0" x2="876.8" y2="248.0" stroke="#0B5ED7" stroke-width="4" stroke-linecap="round"/><path d="M 838.5 236 L 850.5 248 L 838.5 260 L 826.5 248 Z" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="3"/></g>
+<text x="838.5" y="278.0" font-size="15" fill="#1E2126" text-anchor="middle">+0.0026 [−0.0092, +0.0116]</text>
+<text x="0.0" y="326.0" font-size="20" font-weight="700" fill="#1E2126" text-anchor="start">same, vs LightGBM+</text>
+<text x="0.0" y="349.0" font-size="16" fill="#3B4147" text-anchor="start">history as plain features</text>
+<g><title>same, vs LightGBM+: coefficient +0.220 (95% CI +0.048 to +0.392)</title><line x1="428.2" y1="324.0" x2="550.5" y2="324.0" stroke="#0B5ED7" stroke-width="4" stroke-linecap="round"/><path d="M 489.3 312 L 501.3 324 L 489.3 336 L 477.3 324 Z" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="3"/></g>
+<text x="489.3" y="354.0" font-size="15" fill="#1E2126" text-anchor="middle">+0.220 [+0.048, +0.392]</text>
+<g><title>same, vs LightGBM+: AUPRC gain +0.0021 (95% CI −0.0144 to +0.0132)</title><line x1="766.3" y1="324.0" x2="883.6" y2="324.0" stroke="#0B5ED7" stroke-width="4" stroke-linecap="round"/><path d="M 836.4 312 L 848.4 324 L 836.4 336 L 824.4 324 Z" fill="#FFFFFF" stroke="#0B5ED7" stroke-width="3"/></g>
+<text x="836.4" y="354.0" font-size="15" fill="#1E2126" text-anchor="middle">+0.0021 [−0.0144, +0.0132]</text>
+<text x="0.0" y="402.0" font-size="20" font-weight="700" fill="#1E2126" text-anchor="start">eICU test split</text>
+<text x="0.0" y="425.0" font-size="16" fill="#3B4147" text-anchor="start">frozen, read once; 525 pos. pts</text>
+<g><title>eICU test split: coefficient +0.204 (95% CI +0.099 to +0.308)</title><line x1="446.3" y1="400.0" x2="520.6" y2="400.0" stroke="#0B5ED7" stroke-width="4" stroke-linecap="round"/><path d="M 483.6 388 L 495.6 400 L 483.6 412 L 471.6 400 Z" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="3"/></g>
+<text x="483.6" y="430.0" font-size="15" fill="#1E2126" text-anchor="middle">+0.204 [+0.099, +0.308]</text>
+<g><title>eICU test split: AUPRC gain +0.0021 (95% CI −0.0045 to +0.0107)</title><line x1="808.4" y1="400.0" x2="873.0" y2="400.0" stroke="#0B5ED7" stroke-width="4" stroke-linecap="round"/><path d="M 836.4 388 L 848.4 400 L 836.4 412 L 824.4 400 Z" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="3"/></g>
+<text x="836.4" y="430.0" font-size="15" fill="#1E2126" text-anchor="middle">+0.0021 [−0.0045, +0.0107]</text>
+</svg>
