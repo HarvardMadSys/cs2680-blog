@@ -135,7 +135,7 @@ Where versions did worse: v012 (10), v013 (8), v018 (9), v020 (9), v021 (9) and 
 
 The tuner's job is to show me the evidence. The decision is mine. I reviewed the run-2 board and chose **v014**, which had the most solves in run 2 (12/20) and sits at the top of its solves-vs-time curve, even though the rules had marked it inconclusive.
 
-**v014's change:** after the first reply that gets cut off by the length limit, the rest of the task goes to the expert model, within a &#36;0.80 budget per task.
+**v014's change:** after the first reply that gets cut off by the length limit, the rest of the task goes to the expert model, within a USD 0.80 budget per task.
 
 ![Bar charts comparing the baseline and v014 on the 69 held-out tasks: solves 24 vs 28, agent time 15.55 h vs 13.60 h, and cost 2.68 vs 6.73 US dollars with the expert share hatched.](fig_heldout.svg)
 
@@ -145,14 +145,14 @@ The tuner's job is to show me the evidence. The decision is mine. I reviewed the
 |---|---:|---:|
 | Solves | 24/69 | 28/69 |
 | Agent time per solve (excluding API waits) | 38.9 min | 29.1 min |
-| Cost per solve | &#36;0.11 | &#36;0.24 |
+| Cost per solve | USD 0.11 | USD 0.24 |
 
-Per solve = total ÷ solves (agent time 15.55 h vs 13.60 h; cost &#36;2.68 vs &#36;6.73, of which &#36;4.66 expert).
+Per solve = total ÷ solves (agent time 15.55 h vs 13.60 h; cost USD 2.68 vs USD 6.73, of which USD 4.66 expert).
 
 - **9 tasks went fail→pass:** adaptive-rejection-sampler, build-pov-ray, extract-elf, feal-linear-cryptanalysis, large-scale-text-editing, overfull-hbox, sqlite-with-gcov, tune-mjcf, video-processing.
 - **5 tasks went pass→fail:** compile-compcert, custom-memory-heap-crash, mcmc-sampling-stan, portfolio-optimization, pytorch-model-cli.
 - **Net +4 solves, and each solve took about 10 minutes less agent time** (38.9 → 29.1 min), with 38 tasks faster and 30 slower.
-- **Each solve cost about twice as much** (&#36;0.11 → &#36;0.24), almost all of it from expert calls.
+- **Each solve cost about twice as much** (USD 0.11 → USD 0.24), almost all of it from expert calls.
 
 *Note: v014's change fired on only 2 of the 9 gained tasks (adaptive-rejection-sampler and feal-linear-cryptanalysis); the other 7 gains came on tasks where it ran the same code as the baseline.*
 
@@ -160,7 +160,7 @@ Per solve = total ÷ solves (agent time 15.55 h vs 13.60 h; cost &#36;2.68 vs &#
 
 - **Small changes can't make a weak harness much better.** One change at a time is great for knowing *why* a result moved, but in my agent no single change was big enough to stand out from a 2-solve noise range on 20 tasks. A weak harness may need bigger, multi-change steps first, which is why "explore, then bisect" is next (see below).
 - **One trial per task.** With the unchanged agent ranging 9–11/20 on practice, single runs can't confirm small gains. More trials per task would let the keep rule accept smaller real improvements.
-- **The stronger model costs more.** Routing turns to the expert model raised cost without a matching gain on practice, and v014's cost per held-out solve was about twice the baseline's (&#36;0.24 vs &#36;0.11). Bisect reports cost but doesn't yet use it in its decisions.
+- **The stronger model costs more.** Routing turns to the expert model raised cost without a matching gain on practice, and v014's cost per held-out solve was about twice the baseline's (USD 0.24 vs USD 0.11). Bisect reports cost but doesn't yet use it in its decisions.
 - **The proposer's guesses are often wrong.** Its manifests predicted which tasks a change would fix; those predictions came true 5 times out of 37. That is exactly why decisions come from measured results, not from the model's own prediction.
 
 ## Proposal goals and what changed
@@ -187,7 +187,7 @@ Built on a branch, next to bring in:
 
 ## Cost
 
-About **&#36;99** in total: &#36;46.79 for agent runs (course API charges) and &#36;52.12 for copilot calls (Claude Code's list-price estimates, which may differ from what the course charged).
+About **USD 99** in total: USD 46.79 for agent runs (course API charges) and USD 52.12 for copilot calls (Claude Code's list-price estimates, which may differ from what the course charged).
 
 ## Links
 
