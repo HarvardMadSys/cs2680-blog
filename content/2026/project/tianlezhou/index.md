@@ -291,4 +291,10 @@ For example, it wrote that Molt beats every system, although TurboQuant's 4-bit 
 It also reported a 14-fold gain over a BF16 baseline whose SLO attainment was close to zero.
 I caught these by re-scoring the raw records, by running simulated reviewer panels and by checking every number against its source.
 
-TODO(Tianle): cost (Claude Code usage and GPU hours).
+Claude Code ran on an Enterprise plan, so I have no dollar figure for this project.
+Between October 28 and December 8, the session logs on my main machine record about 94,000 model calls, 110 million output tokens and 32 billion cached input tokens. Sessions on other machines are not counted.
+The experiments used about 321 GPU-hours on Harvard's FASRC Cannon cluster.
+Of these, 218 were on H200, 44 on A100, 41 on H100 and 17 on RTX PRO 6000 GPUs.
+A collaborator ran about 100 more H100-hours on another cluster.
+The main RTX PRO 6000 results ran on our lab's own servers, and I did not keep a complete record of their GPU hours there.
+The logs that remain show at least 45 GPU-hours.
