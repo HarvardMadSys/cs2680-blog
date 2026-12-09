@@ -21,7 +21,7 @@ A lot of the work we want agents to do is already possible in a browser. The inf
 
 ## What existing agents already do well
 
-Routine browser work is already straightforward for frontier models. On a task involving ten invoices, Claude Code and Codex each completed all three trials. Codex took a median of 28.1 seconds and Claude Code 42.2 seconds. Qwen completed one of three runs.
+Routine browser work is already straightforward for frontier models. I completed the ten-invoice task manually in 22 minutes. On the same task, Claude Code and Codex each completed all three trials. Codex took a median of 28.1 seconds and Claude Code 42.2 seconds. Qwen completed one of three runs.
 
 My goal was reliable browser work from a smaller model with no API fees when run locally. I built a harness that reviews actions before live execution, replaces stale browser views, and supports local inference. I then tested the system on 28 tasks.
 
@@ -122,4 +122,4 @@ Those runs will also give post-training a concrete purpose. Successful runs and 
 
 ## How I used AI
 
-I used Codex and Claude to build and test the system. I set the direction and reviewed the results. AI let me make a lot of progress quickly, but I couldn’t always keep up with every change it made. By the time I looked closely, parts of the system had become more complicated than they needed to be. Reading the code and watching the browser runs made that clear. The biggest lesson was to get the simple version working first. Once that was solid, it was much easier to decide what to add and whether it helped.
+I used Codex and Claude to build and test the system. I set the direction and reviewed the results. AI let me make a lot of progress quickly, but I couldn’t always keep up with every change it made. By the time I looked closely, parts of the system had become more complicated than they needed to be. Reading the code and watching the browser runs made that clear. The cost was rework: time spent understanding and removing complexity that shouldn’t have been there. The biggest lesson was to get the simple version working first. Once that was solid, it was much easier to decide what to add and whether it helped.
