@@ -214,6 +214,10 @@ The preliminary proposal presumed that benchmark evaluation signals reliably ref
 - Incorporated unprompted awareness coding, disclosure classifications, alignment definitions, and contextual framing notes based on poster feedback.
 - Omitted human evaluation panels, full ImpossibleBench replication, end-to-end product harness deployments, and live user logs.
 
+## 7. Links
+
+The code along with documented results and sessions is in the project folder of my assignment repository
+
 ## 8. AI use note
 
 **What was delegated to AI.** Claude coding agents wrote and ran much of the experiment code, analysis scripts and report text, working in the repository.
