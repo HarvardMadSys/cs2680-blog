@@ -30,9 +30,7 @@ In the app, users can import messages, insert text, move or delete messages, and
 
 Ordinary coding chats use the Codex app-server harness to work in a local folder. KV editing currently supports text chats; editing tool-call histories is still unfinished.
 
-![KV-Edit poster showing the select, compose, and continue workflow, the serving-engine design, and diagrams of insertion, deletion, and reordering.](kv-edit-poster.webp)
-
-*Figure 1. Project poster.*
+![KV-Edit poster showing the select, compose, and continue workflow, the serving-engine design, and diagrams of insertion, deletion, and reordering.](kv-edit-poster.webp "Figure 1. Project poster.")
 
 ## 3. Evaluation: baselines, workload, metrics, and protocol
 
