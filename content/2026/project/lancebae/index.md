@@ -2,7 +2,7 @@
 title: "Should the Search Strategy Pick the Model? Cost-aware EvoX"
 date: 2026-12-08
 authors: ["Lance Bae"]
-summary: "summary: We investigate if self-evolving harnesses for LLM-driven evolutionary search perform better when given a variety of model options for mutation operations."
+summary: "We investigate if self-evolving harnesses for LLM-driven evolutionary search perform better when given a variety of model options for mutation operations."
 tags: ["agent-design", "agent-harness", "evaluation", "optimization"]
 draft: false
 ---
@@ -114,7 +114,7 @@ Here are some more graphs:
 
 ![Normalized best-so-far fitness against dollars spent, for bin packing and transaction scheduling, mean of 3 seeds per policy. On bin packing cost-aware EvoX leads until about $1.5 and then falls behind the other three policies.](curves_v1.svg "Normalized best-so-far fitness against dollars spent (mean of 3 seeds). Cost-aware EvoX led early on bin packing, then fell behind.")
 
-![Stacked bars of mutation dollars by tier in each $0.50 of run spend on bin packing, summed over 3 runs, for cost-aware EvoX (left) and random-tier EvoX (right). Cost-aware EvoX spends as much on astra as on sol from about $0.5 to $2.5; random-tier has a thin astra slice in every bin.](tiers_obp_v1.svg "Bin packing: mutation dollars by tier in each 50 cents of run spend, summed over 3 runs per policy. Cost-aware strategies spent heavily on astra mid-run. The difference with <span>$</span>1.50 is due to the money spent on the strategy writer.")
+![Stacked bars of mutation dollars by tier in each $0.50 of run spend on bin packing, summed over 3 runs, for cost-aware EvoX (left) and random-tier EvoX (right). Cost-aware EvoX spends as much on astra as on sol from about $0.5 to $2.5; random-tier has a thin astra slice in every bin.](tiers_obp_v1.svg "Bin packing: mutation dollars by tier in each 50 cents of run spend, summed over 3 runs per policy. Cost-aware strategies spent heavily on astra mid-run. The difference with $1.50 is due to the money spent on the strategy writer.")
 
 ### Why it didn't win
 
@@ -134,7 +134,7 @@ After seeing why this run didn't do as well, I made some fixes to see if we coul
     - A message saying that a larger model is not guaranteed to write better programs.
 - The strategy can also set its own iteration length so that we can cap how often an expensive model is called.
 
-Then, I ran a second grid of 36 runs: the same two tasks plus `second_autocorr_ineq` (another AlphaEvolve problem), 3 seeds, 4 policies, <span>$</span>4 each.
+Then, I ran a second grid of 36 runs: the same two tasks plus `second_autocorr_ineq` (another AlphaEvolve problem), 3 seeds, 4 policies, <span>$</span>4 each. I omit the third task here though for ease of comparison to the v1 results, as it did not produce noticeably different results.
 
 ![Forest plot of the v2 grid, same two tasks, 6 pairs: cost-aware minus fixed-tier −0.011 [−0.074, +0.049], minus random-tier −0.011 [−0.042, +0.023], minus AdaEvolve +0.025 [−0.061, +0.101].](forest_v2.svg "v2 grid, same two tasks, 6 pairs: still no win.")
 
