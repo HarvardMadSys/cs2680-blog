@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="474.535815pt" height="547.5689pt" viewBox="0 0 474.535815 547.5689" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="474.535815pt" height="577.569pt" viewBox="0 0 474.535815 577.569" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -1041,4 +1041,4 @@ L 407.606103 48.9
    <rect x="352.332518" y="48.9" width="110.54717" height="474.5664"/>
   </clipPath>
  </defs>
-</svg>
+<text x="287.11" y="559.569" text-anchor="middle" style="font: 10px 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; fill: #102a4c">Difference in accuracy points (BenchAnalyst minus the system)</text><text x="287.11" y="572.569" text-anchor="middle" style="font: 9px 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; fill: #4a5d78">Right of 0: BenchAnalyst better; left of 0: the system better</text></svg>
