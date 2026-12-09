@@ -11,8 +11,8 @@ draft: false
 BenchAnalyst analyses raw wet-lab data (flow cytometry files, plate exports, blot scans, images, single-cell
 matrices) with an open-weight model running on the lab's own GPU. The model chooses the steps, but every number in the
 report must come from a tested tool that computed and stored it. Over three pre-registered rounds on data no system had
-seen, the first round failed, the second supported all four hypotheses that the tools beat the same model writing plain
-Python, and the third showed that a frontier model still names cell types better.
+seen, the first round failed, the second supported all four hypotheses that the tools beat the same model in a plain
+Python sandbox and in Biomni, and the third showed that a frontier model still names cell types better.
 
 <!--more-->
 
@@ -90,17 +90,18 @@ chat box at the bottom is the one place to ask a question or change a step in wo
 
 The sandbox and Biomni isolate the harness, since the model is the same. Claude Code shows what a stronger model buys.
 
-**Pre-registration.** Before each round, I committed and tagged the hypotheses, scorer, statistics and BenchAnalyst
-version. Only then were fresh datasets drawn by a seeded rule:
+**Pre-registration.** Before each round, I committed the hypotheses, scorer, statistics and the rule that picks the
+BenchAnalyst version. Only then were fresh datasets drawn by a seeded rule:
 
 - **Single-cell RNA-seq (scRNA):** 10 new CELLxGENE datasets, scored by the adjusted Rand index (ARI) against the authors'
   cell types.
-- **Brightfield immunohistochemistry:** 12 new SEA-AD donors, scored by the median relative error of NeuN+ neuron density
+- **Brightfield immunohistochemistry (rounds 1 and 2):** 12 new SEA-AD donors, scored by the median relative error of NeuN+ neuron density
   over five cortical layers against the published HALO quantification. A missing table counts as an error of 2.0.
 
-Each task got 3 runs per arm, with seeds 1001–1003, temperature 0.7 and a 45-minute limit. The tests were one-sided
-exact Wilcoxon tests on per-task means, Holm-corrected over the four hypotheses, with hierarchical bootstrap confidence
-intervals. Against Claude Code the question was non-inferiority with a margin of 0.10. The local arms ran on one RTX PRO
+Each task got 3 runs per arm. The local arms had a 45-minute limit per run and seeds 1001–1003, with temperature 0.7
+where the system lets the caller set it (BenchAnalyst and the sandbox). The tests were one-sided exact Wilcoxon tests on
+per-task means, Holm-corrected over the four hypotheses of rounds 1 and 2 (round 3 tested one), with hierarchical
+bootstrap confidence intervals. Against Claude Code the question was non-inferiority with a margin of 0.10. The local arms ran on one RTX PRO
 4500 (32 GB) on the course cluster.
 
 ## Results, including the losses
@@ -150,8 +151,8 @@ the NeuN detection, on development data only.
 - **The biggest wins are where plain code fails structurally.** DNA gel sizing scored 0.98 against 0 for both baselines.
   On western blots it scored 0.91 against 0.32 for the sandbox.
 - **The losses are real.** On proteomics it scored 0.64 against 0.96–0.97 for every other system.
-- **Against Claude Code** it was better on 3, tied on 8 and worse on 7. Multiplex immunoassays (0.38 against 0.97) and
-  flow gating (0.76 against 0.97) were its worst.
+- **Against Claude Code** it was better on 3, tied on 8 and worse on 7. Its widest gaps were multiplex immunoassays
+  (0.38 against 0.97) and proteomics (0.64 against 0.97), then flow gating (0.76 against 0.97).
 
 **An assay with no tool.** On synthetic Seahorse XF data, which no tool reads, the local model wrote the analysis as
 custom steps in all 9 runs. It flagged the bad well every time, with no false flags. A saved workflow made reruns
@@ -167,7 +168,8 @@ steps stop at a review card.
 - **Fresh-data claims cover only two assays.** Only scRNA and IHC have registered rounds on fresh data.
   - Flow cytometry was never tested on held-out data: the held-out FlowCAP-I sets could not be downloaded from
     FlowRepository before the cutoff.
-  - Rare populations (under 1% of events) failed for every system.
+  - Rare populations (under 1% of events) failed for every system tested on them: BenchAnalyst, the plain sandbox and
+    the no-model pipeline. Claude Code and Biomni were not run on them.
   - The every-analysis-type figure uses tasks seen during development.
 - **Some planned measurements weren't finished.** The lab chat was built and run, but its answers have not been graded.
   The Seahorse test is one synthetic assay with 3 runs per arm.
@@ -226,8 +228,11 @@ As the [course policy](https://cs2680.com/policy.html#ai-policy) requires: I bui
   - The statistics script recorded every Claude Code run as unfinished (completion 0), until it was fixed to read each
     run's final result.
   - The app showed a count of 2977 cells as 2980, rounded to 3 significant digits.
-  - In drafting this post, it copied a sandbox error range (4.9–53.6) that mixed two versions of the flow task.
-    Tracing every number in the post to its result file caught it: the range is 4.9–9.2.
+  - In drafting this post, it copied numbers and claims from older drafts. A sandbox error range (4.9–53.6) mixed two
+    versions of the flow task; the right range is 4.9–9.2. Other claims were broader than the data. Rare populations
+    "failed for every system", though two systems never ran them. All four hypotheses were "against plain Python",
+    though two were against Biomni. The settings and tests of rounds 1 and 2 were written as if they applied to every
+    round. Tracing every number in the post to its result file caught these, and they are corrected above.
 - **What it cost.** 68 hours of active Claude Code sessions from Oct 28 to Dec 9 (11 sessions and 26 sub-agents;
   pauses over 30 minutes left out), with 6.4 million output tokens and 2.2 billion cached input tokens read. The 204
   Claude Code baseline runs cost $146 at API prices, as Claude Code reports it. The local model used about 35 GPU-hours
