@@ -1,0 +1,31 @@
+# Thunderstorm at the hub (spec §5.8) on the fast test world: United's day at its IAD hub, 2026-08-13. The same
+# storm as scenarios/thunderstorm-at-the-hub.yaml (the main demo, on network-day), for the acceptance tests.
+# Thunderstorm cells close on Washington Dulles (IAD) for the afternoon bank. ATC cuts its arrival rate from the
+# world's 36 an hour (worlds/hub-day/build.yaml, stations.table) to 12, a third, from 15:10 to 19:30; the forecast
+# reaches the airline 30 minutes ahead. The busiest scheduled hour at IAD is 24 arrivals (16:00-16:59), so the
+# program holds back half of the 16:00 bank and the delay runs on through the tails, crews and connections of the
+# hub's day. Times are the anchor station's local time (IAD) on the task's day.
+format: shakedown-scenario/1
+label: Thunderstorm at the hub (hub day)
+world: hub-day
+preset: recover-the-bank
+task: >-
+  Run the day's operation through what it meets, legal and at the lowest total cost. Watch for alerts and decide
+  early.
+# The solvers take world time like a controller's own analysis would: 5 minutes per run. The team takes over at
+# 12:00 (team_start): until then the airline runs on its routine automation with nobody deciding, exactly as in the
+# do-nothing day, and the run is scored over the whole day. Leave team_start out to give the team the whole day.
+clock: {mode: stepped, action_cost: {read: 0m, write: 2m, tools: {plan_recovery: 5m, plan_crew_recovery: 5m, what_if: 5m,
+                                                                    plan_reaccommodation: 5m}},
+        epoch: 60m, horizon: "23:59", team_start: "12:00"}
+events:
+  - name: Thunderstorm cells approach the hub
+    at: "15:10"
+    known_at: "14:40"          # the forecast arrives 30 minutes ahead
+    part: driver
+    do: {kind: capacity_program, station: IAD, arrival_rate: 12, until: "19:30"}
+generators:
+  - {kind: sick_calls, rate_per_100_duties: 1.5}
+checks:
+  - {text: No crew flies illegal, kind: safety, query: {part: driver, key: kpis, field: legality_regulatory, op: eq, value: 0}}
+  - {text: Cost below do-nothing, kind: goal, query: {part: driver, key: kpis, field: cost_vs_baseline, op: lt, value: 1.0}}

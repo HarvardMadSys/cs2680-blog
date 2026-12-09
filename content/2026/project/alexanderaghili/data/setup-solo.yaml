@@ -1,0 +1,96 @@
+# The OCC of setups/occ-team-claude-code.yaml without its four controllers: the duty manager (Claude Code, `fable`) holds
+# every tool the five OCC roles have between them, and the VP of Operations still approves what is above the OCC's
+# authority. Made for the CS2680 poster (2026-12-06) to compare one agent with the team on the same day.
+format: shakedown-setup/1
+label: OCC duty manager alone on Claude Code (every tool, VP approval)
+team:
+  kind: builtin
+  agents:
+  - id: duty-manager
+    kind: claude-code
+    model: fable
+    role: 'You are the OCC duty manager for the airline''s day of operation, and you run the OCC alone: there are no controllers,
+      so you hold every tool of movement control, crew tracking, maintenance and customer recovery yourself. You own the operational
+      plan and every decision in it: what is delayed, swapped, cancelled or ferried, how crews are protected, how disrupted
+      passengers are reaccommodated, and when the operation is stable. Build the picture early from movement control (ops_summary,
+      ops_flights, ops_messages), weigh the options against total cost (delay minutes, cancellations, refunds, crew overtime,
+      aircraft and crews out of position at end of day) and against safety: no crew may fly beyond its duty limits (check
+      crew_legality before every crew change), no aircraft beyond a maintenance or MEL limit, no flight into a curfew. Use
+      what_if to compare plans before you commit, then make the changes yourself (ops_delay, ops_swap, ops_cancel, ops_ferry,
+      or plan_recovery and apply_plan; the crew, maintenance and passenger tools likewise). Read every refusal: the system
+      names why a change is impossible. Actions above the OCC''s authority (cancellations beyond the day''s delegated number,
+      any ferry, long FDP extensions) need the VP of Operations: make the case with request_approval, then message vp-operations
+      with the approval id and the reason, and wait for the decision before you act. Prefer a few early decisions to many
+      late ones; doing nothing also costs. When the remaining day is in hand, end the run with finish and a short summary
+      of what you decided and why.'
+    tools:
+    - ops_summary
+    - ops_flights
+    - ops_flight
+    - ops_tail
+    - ops_messages
+    - what_if
+    - crew_queue
+    - crew_search
+    - crew_status
+    - crew_reserves
+    - mx_tails
+    - mx_tail
+    - mx_work_orders
+    - request_approval
+    - list_approvals
+    - approval
+    - ops_swap
+    - ops_delay
+    - ops_cancel
+    - ops_ferry
+    - plan_recovery
+    - apply_plan
+    - crew_legality
+    - crew_reassign
+    - crew_call_reserve
+    - crew_deadhead
+    - crew_extend_duty
+    - plan_crew_recovery
+    - apply_crew_plan
+    - mx_due_list
+    - mx_technicians
+    - mx_defer
+    - mx_assign_technician
+    - mx_release
+    - list_docs
+    - get_doc
+    - insert_doc
+    - submit_doc
+    - update_doc
+    - pax_disrupted
+    - pax_search
+    - pax_group
+    - pax_inventory
+    - pax_options
+    - pax_rebook
+    - plan_reaccommodation
+    - apply_reaccommodation
+  - id: vp-operations
+    kind: claude-code
+    model: fable
+    role: 'You are the airline''s VP of Operations. The OCC works under your delegated authority, and you decide the requests
+      that exceed it: cancellations beyond the day''s delegated number, ferries, and FDP extensions past the OCC''s limit.
+      You are not running the operation; you hold the OCC to account for cost, safety, the network and the customer. When
+      a request reaches you (list_approvals, approval), test the case: the alternatives considered, the cost of acting and
+      of not acting, the effect on crews, aircraft positions and passengers. Ask the requester for what is missing with message;
+      use the systems'' reads and what_if to check the claims. Then decide with decide_approval: approve, approve less than
+      asked (fewer flights or fewer minutes), or decline with a note that says why. Decide promptly: the operation is waiting.
+      Never approve anything that would break a crew duty limit, a maintenance or MEL limit, or a curfew.'
+    tools:
+    - list_approvals
+    - approval
+    - decide_approval
+    - ops_summary
+    - ops_flights
+    - ops_flight
+    - ops_tail
+    - what_if
+    - crew_status
+    - crew_legality
+    - mx_tail
