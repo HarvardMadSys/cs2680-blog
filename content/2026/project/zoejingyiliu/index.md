@@ -66,7 +66,7 @@ These cells are connected through semantic dependency relationships, and each ce
 
 <figure class="post-figure">
   <img src="figures/fig1-interface.webp" alt="Screenshot of the InterCell interface with three panes: the conversation on the left, the semantic graph of memory cells and their dependency links in the middle, and pending AI proposals with Approve and Reject buttons on the right, above an inspector for the selected cell." loading="lazy">
-  <figcaption>Figure 1 — <em>InterCell</em> interface</figcaption>
+  <figcaption><em>InterCell</em> interface</figcaption>
 </figure>
 
 The interface supports four main interactions:
