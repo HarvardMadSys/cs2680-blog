@@ -86,12 +86,16 @@ chat box at the bottom is the one place to ask a question or change a step in wo
 | BenchAnalyst | local 35B, one GPU | BenchAnalyst's tools, verifier and citation checker |
 | Plain sandbox | the same local model | Python with any package |
 | Biomni A1 | the same local model | Biomni's agent and tools |
-| Claude Code | frontier model, cloud | Python with any package |
+| Claude Code | Claude Opus 5.5, cloud | Python with any package |
 
 The sandbox and Biomni isolate the harness, since the model is the same. Claude Code shows what a stronger model buys.
 
 **Pre-registration.** Before each round, I committed the hypotheses, scorer, statistics and the rule that picks the
-BenchAnalyst version. Only then were fresh datasets drawn by a seeded rule:
+BenchAnalyst version. Only then were fresh datasets drawn by a seeded rule. Round 1 used the version frozen before its
+first run. Round 2 used the new version only if it did no worse than round 1's on development tasks, within set margins.
+Round 3 used the candidate with the best mean ARI on the 20 datasets seen in rounds 1 and 2. These commits are in my
+private development repo, so readers can't check their order; the public repo's `PROTOCOL.md` records the dates. The
+results:
 
 - **Single-cell RNA-seq (scRNA):** 10 new CELLxGENE datasets, scored by the adjusted Rand index (ARI) against the authors'
   cell types.
@@ -134,17 +138,17 @@ the NeuN detection, on development data only.
 - **Imaging.** In round 2 the local model with tools was non-inferior on SEA-AD: error 0.215 against 0.388, and lower on
   10 of 12 donors.
 - **Cell types.** Claude Code led in all three rounds. In round 3 I registered a direct test of "BenchAnalyst is better",
-  using eval-v1.8, which had led on the 20 datasets seen during development (0.709 against 0.683). On 10 fresh datasets it
+  using eval-v1.8-rc1, which had led on the 20 datasets seen during development (0.709 against 0.683). On 10 fresh datasets it
   lost, 0.477 against 0.631, and was better on only 2 of the 10.
 - **Why round 3 lost.** The marker panels I had added for the seen tissues did not transfer. The losses were cell states
   that curated panels lack, such as fetal lung tip progenitors, B-cell maturation states and prostate hillock cells. A
   frontier model names these from its own knowledge.
 
-![Round 3: ARI of BenchAnalyst and Claude Code on each of 10 new scRNA datasets, and the mean ARI of both in rounds 1 to 3](fig_round3.svg "From the poster. Left: round 3, ARI against the authors' cell types on each of the 10 new datasets, for BenchAnalyst eval-v1.8 (filled) and Claude Code (open), each the mean of 3 runs. Right: the mean ARI of both systems in every round.")
+![Round 3: ARI of BenchAnalyst and Claude Code on each of 10 new scRNA datasets, and the mean ARI of both in rounds 1 to 3](fig_round3.svg "From the poster. Left: round 3, ARI against the authors' cell types on each of the 10 new datasets, for BenchAnalyst eval-v1.8-rc1 (filled) and Claude Code (open), each the mean of 3 runs. Right: the mean ARI of both systems in every round.")
 
 **Every analysis type (exploratory).**
 
-![BenchAnalyst minus each system, in accuracy points, for 18 analysis types](fig_every_assay.svg "From the poster. BenchAnalyst eval-v2.0 minus each system, in accuracy points, on tasks seen during development. Accuracy runs from 0 to 1, where 1 matches the published or vendor reference; a point is 0.01. Blue: BenchAnalyst better. Orange: the sandbox better. Green: Biomni better. Open bars: Claude Code better. Circles: a tie within 2 points. The sandbox and Biomni ran on Qwen4-35B-A3B, Claude Code on its frontier model. 3 runs per task and system; a run without the requested table counts 0.")
+![BenchAnalyst minus each system, in accuracy points, for 18 analysis types](fig_every_assay.svg "From the poster. BenchAnalyst eval-v2.0 minus each system, in accuracy points, on tasks seen during development. Accuracy runs from 0 to 1, where 1 matches the published or vendor reference; a point is 0.01. Blue: BenchAnalyst better. Orange: the sandbox better. Green: Biomni better. Open bars: Claude Code better. Circles: a tie within 2 points. The sandbox and Biomni ran on Qwen4-35B-A3B, Claude Code on Claude Opus 5.5. 3 runs per task and system; a run without the requested table counts 0. *IF translocation is scored as 1 − |Z′ − 0.94| / 0.94 against the published Z′ of 0.94, which came from other software, so it is the weakest reference.")
 
 - **Against the same local model**, BenchAnalyst was better on 9, tied on 5 and worse on 4 of 18 analysis types against
   the sandbox, and 8 / 6 / 4 against Biomni.
@@ -185,7 +189,8 @@ From the proposal's levels:
   planted-problem evaluation ran against Claude Code, the plain sandbox and the no-model pipeline. My own timed by-hand
   analysis of the same task took 11 minutes, with a summary error of 3.4 percentage points (the worst single value was
   9.4 points off). My % Mac1+ of donor values were within 0.5 points of the experts'; the error came from where I put
-  the donor and host cuts and the host Mac1+ cut. On the same scorer, BenchAnalyst's evaluation runs had errors of
+  the donor and host cuts and the host Mac1+ cut. BenchAnalyst was developed on this task (flow was never tested on
+  held-out data), so its numbers here are not a held-out result. On the same scorer, BenchAnalyst's evaluation runs had errors of
   0.65–1.18 points (Qwen3.6) and took about a minute each, Claude Code's 0.61–0.70 in about 3 minutes, and the plain
   sandbox's 4.9–9.2 (same model). Those times are the runs alone, before anyone checks the result. I had already seen BenchAnalyst's
   numbers for these mice, so the by-hand result is not blind, and I did not write down my gate positions, so it has no
