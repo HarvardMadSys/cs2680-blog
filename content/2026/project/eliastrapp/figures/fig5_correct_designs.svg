@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 4 886 714" width="886" height="714" font-family="Helvetica, Arial, sans-serif">
+<rect x="2" y="4" width="886" height="714" fill="white"/>
+<defs><pattern id="one_rule_only" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="white"/><path d="M-2,10 L10,-2 M-2,18 L18,-2 M6,18 L18,6" stroke="#111111" stroke-width="1.6"/></pattern></defs>
+<text x="516.0" y="24.0" font-size="16" text-anchor="middle" font-weight="normal" fill="#111111">how the parts are placed</text>
+<text x="330.0" y="54.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#111111">by my solver</text>
+<text x="702.0" y="54.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#111111">by the model, part by part</text>
+<text x="8.0" y="24.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">who writes</text>
+<text x="8.0" y="42.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">the answer</text>
+<text x="8.0" y="169.0" font-size="20" text-anchor="start" font-weight="bold" fill="#111111">my</text>
+<text x="8.0" y="193.0" font-size="20" text-anchor="start" font-weight="bold" fill="#111111">agent</text>
+<rect x="150.0" y="70.0" width="360.0" height="206.0" fill="#eef3f9" stroke="#111111" stroke-width="1.5"/>
+<text x="164.0" y="96.0" font-size="16" text-anchor="start" font-weight="bold" fill="#111111">My agent</text>
+<text x="164.0" y="132.0" font-size="30" text-anchor="start" font-weight="bold" fill="#111111">29 of 30</text>
+<text x="312.4" y="132.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">correct (97 %)</text>
+<rect x="164.0" y="146.0" width="332.0" height="22.0" fill="white" stroke="#111111" stroke-width="1"/>
+<rect x="164.0" y="146.0" width="298.8" height="22.0" fill="#2b62a3" stroke="#111111" stroke-width="1"/>
+<rect x="462.8" y="146.0" width="22.1" height="22.0" fill="url(#one_rule_only)" stroke="#111111" stroke-width="1"/>
+<line x1="459.8" y1="157.0" x2="499.0" y2="157.0" stroke="white" stroke-width="7"/>
+<line x1="462.8" y1="157.0" x2="496.0" y2="157.0" stroke="#111111" stroke-width="2.5"/>
+<line x1="462.8" y1="149.0" x2="462.8" y2="165.0" stroke="white" stroke-width="7"/>
+<line x1="462.8" y1="149.0" x2="462.8" y2="165.0" stroke="#111111" stroke-width="2.5"/>
+<line x1="496.0" y1="149.0" x2="496.0" y2="165.0" stroke="white" stroke-width="7"/>
+<line x1="496.0" y1="149.0" x2="496.0" y2="165.0" stroke="#111111" stroke-width="2.5"/>
+<text x="164.0" y="190.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">interval 90 to 100 %</text>
+<text x="164.0" y="210.0" font-size="14" text-anchor="start" font-weight="bold" fill="#111111">by the rule fixed before the runs: 27 of 30</text>
+<text x="164.0" y="234.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">0.67 USD run by itself, 0.59 as measured</text>
+<text x="164.0" y="254.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">19.2 min, 8 at a time</text>
+<rect x="522.0" y="70.0" width="360.0" height="206.0" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="536.0" y="96.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">My agent, no solver</text>
+<text x="536.0" y="132.0" font-size="30" text-anchor="start" font-weight="bold" fill="#111111">27 of 30</text>
+<text x="684.4" y="132.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">correct (90 %)</text>
+<rect x="536.0" y="146.0" width="332.0" height="22.0" fill="white" stroke="#111111" stroke-width="1"/>
+<rect x="536.0" y="146.0" width="298.8" height="22.0" fill="#97b6da" stroke="#111111" stroke-width="1"/>
+<line x1="765.4" y1="157.0" x2="871.0" y2="157.0" stroke="white" stroke-width="7"/>
+<line x1="768.4" y1="157.0" x2="868.0" y2="157.0" stroke="#111111" stroke-width="2.5"/>
+<line x1="768.4" y1="149.0" x2="768.4" y2="165.0" stroke="white" stroke-width="7"/>
+<line x1="768.4" y1="149.0" x2="768.4" y2="165.0" stroke="#111111" stroke-width="2.5"/>
+<line x1="868.0" y1="149.0" x2="868.0" y2="165.0" stroke="white" stroke-width="7"/>
+<line x1="868.0" y1="149.0" x2="868.0" y2="165.0" stroke="#111111" stroke-width="2.5"/>
+<text x="536.0" y="190.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">interval 70 to 100 %</text>
+<text x="536.0" y="210.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">by the rule fixed before the runs: the same</text>
+<text x="536.0" y="234.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">3.45 USD run by itself, 3.17 as measured</text>
+<text x="536.0" y="254.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">12.3 min, 8 at a time</text>
+<text x="8.0" y="387.0" font-size="20" text-anchor="start" font-weight="bold" fill="#111111">Claude</text>
+<text x="8.0" y="411.0" font-size="20" text-anchor="start" font-weight="bold" fill="#111111">Code</text>
+<rect x="150.0" y="288.0" width="360.0" height="206.0" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="164.0" y="314.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">Claude Code + my solver</text>
+<text x="164.0" y="350.0" font-size="30" text-anchor="start" font-weight="bold" fill="#111111">29 of 30</text>
+<text x="312.4" y="350.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">correct (97 %)</text>
+<rect x="164.0" y="364.0" width="332.0" height="22.0" fill="white" stroke="#111111" stroke-width="1"/>
+<rect x="164.0" y="364.0" width="320.9" height="22.0" fill="#97b6da" stroke="#111111" stroke-width="1"/>
+<line x1="459.8" y1="375.0" x2="499.0" y2="375.0" stroke="white" stroke-width="7"/>
+<line x1="462.8" y1="375.0" x2="496.0" y2="375.0" stroke="#111111" stroke-width="2.5"/>
+<line x1="462.8" y1="367.0" x2="462.8" y2="383.0" stroke="white" stroke-width="7"/>
+<line x1="462.8" y1="367.0" x2="462.8" y2="383.0" stroke="#111111" stroke-width="2.5"/>
+<line x1="496.0" y1="367.0" x2="496.0" y2="383.0" stroke="white" stroke-width="7"/>
+<line x1="496.0" y1="367.0" x2="496.0" y2="383.0" stroke="#111111" stroke-width="2.5"/>
+<text x="164.0" y="408.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">interval 90 to 100 %</text>
+<text x="164.0" y="428.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">by the rule fixed before the runs: the same</text>
+<text x="164.0" y="452.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">1.78 USD run by itself, 1.64 as measured</text>
+<text x="164.0" y="472.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">20.7 min, 8 at a time</text>
+<rect x="522.0" y="288.0" width="360.0" height="206.0" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="536.0" y="314.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">Claude Code</text>
+<text x="536.0" y="350.0" font-size="30" text-anchor="start" font-weight="bold" fill="#111111">26 of 30</text>
+<text x="684.4" y="350.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">correct (87 %)</text>
+<rect x="536.0" y="364.0" width="332.0" height="22.0" fill="white" stroke="#111111" stroke-width="1"/>
+<rect x="536.0" y="364.0" width="287.7" height="22.0" fill="#97b6da" stroke="#111111" stroke-width="1"/>
+<line x1="765.4" y1="375.0" x2="871.0" y2="375.0" stroke="white" stroke-width="7"/>
+<line x1="768.4" y1="375.0" x2="868.0" y2="375.0" stroke="#111111" stroke-width="2.5"/>
+<line x1="768.4" y1="367.0" x2="768.4" y2="383.0" stroke="white" stroke-width="7"/>
+<line x1="768.4" y1="367.0" x2="768.4" y2="383.0" stroke="#111111" stroke-width="2.5"/>
+<line x1="868.0" y1="367.0" x2="868.0" y2="383.0" stroke="white" stroke-width="7"/>
+<line x1="868.0" y1="367.0" x2="868.0" y2="383.0" stroke="#111111" stroke-width="2.5"/>
+<text x="536.0" y="408.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">interval 70 to 100 %</text>
+<text x="536.0" y="428.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">by the rule fixed before the runs: the same</text>
+<text x="536.0" y="452.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">3.94 USD run by itself, 3.79 as measured</text>
+<text x="536.0" y="472.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">16.5 min, 8 at a time</text>
+<text x="8.0" y="605.0" font-size="20" text-anchor="start" font-weight="bold" fill="#111111">the model</text>
+<text x="8.0" y="629.0" font-size="20" text-anchor="start" font-weight="bold" fill="#111111">alone</text>
+<rect x="150.0" y="506.0" width="360.0" height="206.0" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="164.0" y="532.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">Model alone, one try</text>
+<text x="164.0" y="568.0" font-size="30" text-anchor="start" font-weight="bold" fill="#111111">21 of 30</text>
+<text x="312.4" y="568.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">correct (70 %)</text>
+<rect x="164.0" y="582.0" width="332.0" height="22.0" fill="white" stroke="#111111" stroke-width="1"/>
+<rect x="164.0" y="582.0" width="232.4" height="22.0" fill="#97b6da" stroke="#111111" stroke-width="1"/>
+<line x1="304.9" y1="593.0" x2="476.9" y2="593.0" stroke="white" stroke-width="7"/>
+<line x1="307.9" y1="593.0" x2="473.9" y2="593.0" stroke="#111111" stroke-width="2.5"/>
+<line x1="307.9" y1="585.0" x2="307.9" y2="601.0" stroke="white" stroke-width="7"/>
+<line x1="307.9" y1="585.0" x2="307.9" y2="601.0" stroke="#111111" stroke-width="2.5"/>
+<line x1="473.9" y1="585.0" x2="473.9" y2="601.0" stroke="white" stroke-width="7"/>
+<line x1="473.9" y1="585.0" x2="473.9" y2="601.0" stroke="#111111" stroke-width="2.5"/>
+<text x="164.0" y="626.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">interval 43 to 93 %</text>
+<text x="164.0" y="646.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">by the rule fixed before the runs: the same</text>
+<text x="164.0" y="670.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">0.45 USD run by itself, 0.45 as measured</text>
+<text x="164.0" y="690.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">9.7 min, 8 at a time</text>
+</svg>
