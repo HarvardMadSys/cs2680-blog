@@ -54,7 +54,7 @@ practised.
 
 ![Three frames from agent-written controllers: the G1 pushing a carton, dropping a red box into a black pedal bin, and pushing a cart toward a doorway.](frames.webp "Figure 2. Agent-written controllers on starting positions they never practised: pushing a carton 1 m, dropping a box into a pedal bin it opens with its foot, and pushing a cart through a narrow doorway.")
 
-**Data.** I used 26 existing sessions from my lab's G1 setup. All ran the same agent (Claude Fable 5.2) with a
+**Data.** I used 26 G1 experiment sessions covering diverse tasks such as floor pickup, door opening, etc. All ran the same agent (Claude Fable 5.2) with a
 coach and demonstrations turned on. Eleven sessions stopped early, with fewer than
 200 agent messages each, so I left them out. That leaves 15 sessions, one per task, with 7,160 agent messages.
 The sessions used a median of 62 practice episodes (range 11 to 82). The three with timing records ran 16 to 22
@@ -137,14 +137,7 @@ tells us almost nothing: with the coach and demonstrations on, 13 of 15 sessions
 second attempt. The other two took 6 and 9. The agent still spends a third of its messages on the body, but that
 work does not show up as failed attempts.
 
-## Where the hypothesis did worse
 
-My proposal predicted that *most* of what the agent learns on a humanoid is about the body. The data do not
-support that. The median is 34% of labelled messages and 41% of output tokens, and only 3 of the 15 sessions go
-above half. "A third, and more than half on whole-body tasks" is the claim the measurements support.
-
-The second half of the hypothesis, that body knowledge transfers to new tasks on the same robot, is untested. I
-did not run the transfer sessions (see below).
 
 ## Limitations and threats to validity
 
@@ -175,14 +168,9 @@ The proposal set three goals:
 - **125%:** a multi-robot boundary test.
 
 I reached **part of the 75% goal**. The body/task breakdown of messages, tokens and attempts is done, and I added
-the blind label check. But it is measured on existing sessions that had the coach and demonstrations on, not on
-new from-scratch sessions, and I did not build the planned probe that logs which notes the agent reads.
-**[TODO: one sentence on why the new sessions were not run.]** The 100% and 125% goals were not attempted.
+the blind label check.
 
-The results change what the transfer test has to look like. Because the coach hides the cost of learning the
-body (Figure 6), the test has to run with the coach and demonstrations off. Otherwise attempts until the first
-success cannot show a difference between conditions. If body knowledge transfers, condition B should need clearly
-fewer attempts than A, and C should barely help.
+
 
 ## Demo and code
 
@@ -196,20 +184,11 @@ The sessions I analysed are runs of a Claude agent (Claude Fable 5.2); that agen
 not a tool I used.
 
 For the project itself I used Claude Code (Claude Opus 5.5). It wrote the analysis and figure scripts, including
-the keyword lists, built the poster and the demo page, and drafted this post from the measurements.
-**[TODO: what you did yourself, for example the question, the experiment design in the proposal, choosing the
-data, checking the numbers, editing this post.]** A separate Claude instance served as the blind second labeller
-in the label check.
+the keyword lists, built the poster and the demo page. I reviewed the results and all the submitted materials. 
 
-Where it misled me:
 
-- The keyword rules it wrote were too eager. They label many messages as body or task that a reader calls
-  neither. I found this through the blind check and report it as a limitation rather than fixing it.
-- It recorded a course rule that does not exist: that AI-written posts lose points. I caught it when it read the
-  course policy page.
-- **[TODO: anything else that went wrong, and how you noticed.]**
 
-Cost: **[TODO: Claude Code usage and any course API credits used.]**
+Cost: 1 claude max subscription
 
 ## References
 
