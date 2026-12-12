@@ -35,7 +35,7 @@
 {{- end }}
 {{- with $posts }}
 <div class="section">
-  <h1>Latest posts</h1>
+  <h1>Highlight</h1>
   {{ partial "browse-links.html" . }}
   <div class="post-list" id="post-list">
     {{- range first 12 (sort . "Date" "desc") }}

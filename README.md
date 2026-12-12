@@ -1,7 +1,7 @@
 # blog.cs2680.com
 
 The CS2680 student blog. Built with [Hugo](https://gohugo.io/). Students publish posts for
-Assignment 1 (optional), Assignment 3 and Assignment 5.
+Assignment 1 (optional) and Assignment 5.
 
 Writing a post? See the [publishing guide](content/publish.md), also published at
 `/publish/`. This file documents the site itself.
@@ -39,7 +39,7 @@ Open <http://localhost:1313>.
 | Template | Role |
 | --- | --- |
 | `baseof.html` | Wraps every page in the header and footer |
-| `home.html` | Front page: assignment tiles, latest posts, earlier offerings |
+| `home.html` | Front page: assignment tiles, highlighted posts, earlier offerings |
 | `list.html` | Offering pages and assignment pages |
 | `single.html` | One post, and standalone pages such as the publishing guide |
 | `taxonomy.html`, `term.html` | Author and tag indexes |
@@ -213,7 +213,7 @@ Run `./build.sh` with no Cloudflare variables set and it builds for production.
 ### Redirects
 
 `static/_redirects` is copied to the root of the build output, where Pages consumes it
-without serving it. It keeps the pre-2026 paths (`/assignment3/…`) working.
+without serving it. It keeps the pre-2026 paths (`/assignment5/…`) working.
 
 ### Limitations
 

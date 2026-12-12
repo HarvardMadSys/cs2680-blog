@@ -33,7 +33,7 @@ ignoreErrors = ["error-remote-getjson"]
   description = "Student writing on profiling and optimizing LLM agent systems, from CS2680 Modern AI Systems at Harvard SEAS."
   keywords = ["AI Systems", "MLSys", "LLM", "agents", "inference optimization", "CS2680"]
   # The offering the site currently leads with. Posts live under the year they
-  # were written for -- /2026/assignment3/jdoe/ -- so nothing published in one
+  # were written for -- /2026/assignment5/jdoe/ -- so nothing published in one
   # year moves when the next year's posts arrive. To roll the site over, add
   # content/2027/ and change this, `term`, and the "Fall 2026" menu URL below.
   currentYear = "2026"
