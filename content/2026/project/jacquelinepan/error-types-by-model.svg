@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 468" width="760" height="468" role="img" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<title>Kinds of error per 100 claims, for seven models on the same prompts</title>
+<desc>GPT-6.2 Sol: 2.6 flagged per 100 claims (How many students said it 1.3, Meaning of a rating row 0.0, Not in the source 0.2, A source misread or overstated 1.0, Wrong number 0.1, “Not mentioned” when it is 0.0). GPT-5.6 Terra: 9.8 flagged per 100 claims (How many students said it 3.6, Meaning of a rating row 1.3, Not in the source 2.5, A source misread or overstated 1.8, Wrong number 0.5, “Not mentioned” when it is 0.1). GPT-5.6 Luna: 12.0 flagged per 100 claims (How many students said it 4.7, Meaning of a rating row 1.3, Not in the source 3.6, A source misread or overstated 1.8, Wrong number 0.6, “Not mentioned” when it is 0.2). Claude Opus 5: 13.2 flagged per 100 claims (How many students said it 5.1, Meaning of a rating row 1.0, Not in the source 3.8, A source misread or overstated 2.6, Wrong number 0.4, “Not mentioned” when it is 0.3). Gemini 3.8 Flash: 13.4 flagged per 100 claims (How many students said it 4.1, Meaning of a rating row 1.2, Not in the source 4.5, A source misread or overstated 2.9, Wrong number 0.4, “Not mentioned” when it is 0.2). Claude Sonnet 5: 19.7 flagged per 100 claims (How many students said it 6.5, Meaning of a rating row 3.4, Not in the source 5.7, A source misread or overstated 3.0, Wrong number 0.8, “Not mentioned” when it is 0.3). Claude Haiku 4.5: 28.1 flagged per 100 claims (How many students said it 5.2, Meaning of a rating row 5.5, Not in the source 8.5, A source misread or overstated 6.3, Wrong number 1.8, “Not mentioned” when it is 0.8).</desc>
+<rect width="760" height="468" fill="#ffffff"/>
+<text x="18" y="24" font-size="12.5" fill="#191919" font-weight="600">What the claim got wrong, with an example (the six kinds of Figure 6):</text>
+<rect x="18" y="38" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="36" y="49" font-size="12.5" fill="#191919">How many students said it</text>
+<text x="36" y="65" font-size="11.5" fill="#666666">“Students say” for a point one comment makes</text>
+<rect x="18" y="75" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="36" y="86" font-size="12.5" fill="#191919">Meaning of a rating row</text>
+<text x="36" y="102" font-size="11.5" fill="#666666">“Readings” read as “heavy reading”</text>
+<rect x="18" y="112" width="12" height="12" rx="2" fill="#00b894"/>
+<text x="36" y="123" font-size="12.5" fill="#191919">Not in the source</text>
+<text x="36" y="139" font-size="11.5" fill="#666666">What the grade is based on, when no source says</text>
+<rect x="388" y="38" width="12" height="12" rx="2" fill="#f2a600"/>
+<text x="406" y="49" font-size="12.5" fill="#191919">A source misread or overstated</text>
+<text x="406" y="65" font-size="11.5" fill="#666666">“3 to 5 readings a week” becomes “1 to 5”</text>
+<rect x="388" y="75" width="12" height="12" rx="2" fill="#ee7fac"/>
+<text x="406" y="86" font-size="12.5" fill="#191919">Wrong number</text>
+<text x="406" y="102" font-size="11.5" fill="#666666">60% written as 80%</text>
+<rect x="388" y="112" width="12" height="12" rx="2" fill="#008a17"/>
+<text x="406" y="123" font-size="12.5" fill="#191919">“Not mentioned” when it is</text>
+<text x="406" y="139" font-size="11.5" fill="#666666">The report does have ratings on the topic</text>
+<line x1="150" y1="158" x2="150" y2="416" stroke="#c2c2c2" stroke-width="1"/>
+<text x="150" y="434" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="242.5" y1="158" x2="242.5" y2="416" stroke="#e7e7e7" stroke-width="1"/>
+<text x="242.5" y="434" font-size="12" fill="#666666" text-anchor="middle">5</text>
+<line x1="335" y1="158" x2="335" y2="416" stroke="#e7e7e7" stroke-width="1"/>
+<text x="335" y="434" font-size="12" fill="#666666" text-anchor="middle">10</text>
+<line x1="427.5" y1="158" x2="427.5" y2="416" stroke="#e7e7e7" stroke-width="1"/>
+<text x="427.5" y="434" font-size="12" fill="#666666" text-anchor="middle">15</text>
+<line x1="520" y1="158" x2="520" y2="416" stroke="#e7e7e7" stroke-width="1"/>
+<text x="520" y="434" font-size="12" fill="#666666" text-anchor="middle">20</text>
+<line x1="612.5" y1="158" x2="612.5" y2="416" stroke="#e7e7e7" stroke-width="1"/>
+<text x="612.5" y="434" font-size="12" fill="#666666" text-anchor="middle">25</text>
+<line x1="705" y1="158" x2="705" y2="416" stroke="#e7e7e7" stroke-width="1"/>
+<text x="705" y="434" font-size="12" fill="#666666" text-anchor="middle">30</text>
+<text x="427.5" y="458" font-size="12.5" fill="#666666" text-anchor="middle">Flagged claims (not marked supported) per 100 claims the model made</text>
+<text x="138" y="182.5" font-size="13" fill="#191919" text-anchor="end">GPT-6.2 Sol</text>
+<rect x="150" y="169" width="22.5" height="18" fill="#257de0"/>
+<rect x="174.5" y="169" width="2.4" height="18" fill="#00b894"/>
+<rect x="178.6" y="169" width="15.7" height="18" fill="#f2a600"/>
+<path d="M196.3 169 h1.4 a1.4 1.4 0 0 1 1.4 1.4 v15.3 a1.4 1.4 0 0 1 -1.4 1.4 h-1.4 Z" fill="#ee7fac"/>
+<text x="207" y="182.5" font-size="13" fill="#191919" font-weight="600">2.6</text>
+<text x="138" y="218.5" font-size="13" fill="#191919" text-anchor="end">GPT-5.6 Terra</text>
+<rect x="150" y="205" width="65.5" height="18" fill="#257de0"/>
+<rect x="217.5" y="205" width="22.4" height="18" fill="#f47230"/>
+<rect x="241.8" y="205" width="43.9" height="18" fill="#00b894"/>
+<rect x="287.8" y="205" width="31.7" height="18" fill="#f2a600"/>
+<rect x="321.5" y="205" width="6.4" height="18" fill="#ee7fac"/>
+<path d="M329.9 205 h0.9 a0.9 0.9 0 0 1 0.9 0.9 v16.1 a0.9 0.9 0 0 1 -0.9 0.9 h-0.9 Z" fill="#008a17"/>
+<text x="339.8" y="218.5" font-size="13" fill="#191919" font-weight="600">9.8</text>
+<text x="138" y="254.5" font-size="13" fill="#191919" text-anchor="end">GPT-5.6 Luna</text>
+<rect x="150" y="241" width="84.2" height="18" fill="#257de0"/>
+<rect x="236.2" y="241" width="21.2" height="18" fill="#f47230"/>
+<rect x="259.4" y="241" width="63.8" height="18" fill="#00b894"/>
+<rect x="325.2" y="241" width="30.4" height="18" fill="#f2a600"/>
+<rect x="357.6" y="241" width="8.2" height="18" fill="#ee7fac"/>
+<path d="M367.8 241 h1.9 a1.9 1.9 0 0 1 1.9 1.9 v14.3 a1.9 1.9 0 0 1 -1.9 1.9 h-1.9 Z" fill="#008a17"/>
+<text x="379.5" y="254.5" font-size="13" fill="#191919" font-weight="600">12.0</text>
+<text x="138" y="290.5" font-size="13" fill="#191919" text-anchor="end">Claude Opus 5</text>
+<rect x="150" y="277" width="93.2" height="18" fill="#257de0"/>
+<rect x="245.2" y="277" width="16.9" height="18" fill="#f47230"/>
+<rect x="264" y="277" width="67.7" height="18" fill="#00b894"/>
+<rect x="333.8" y="277" width="46.4" height="18" fill="#f2a600"/>
+<rect x="382.2" y="277" width="4.6" height="18" fill="#ee7fac"/>
+<path d="M388.7 277 h2.5 a2.5 2.5 0 0 1 2.5 2.5 v13.1 a2.5 2.5 0 0 1 -2.5 2.5 h-2.5 Z" fill="#008a17"/>
+<text x="401.7" y="290.5" font-size="13" fill="#191919" font-weight="600">13.2</text>
+<text x="138" y="326.5" font-size="13" fill="#191919" text-anchor="end">Gemini 3.8 Flash</text>
+<rect x="150" y="313" width="73.2" height="18" fill="#257de0"/>
+<rect x="225.2" y="313" width="19.8" height="18" fill="#f47230"/>
+<rect x="247" y="313" width="81.9" height="18" fill="#00b894"/>
+<rect x="330.9" y="313" width="52.5" height="18" fill="#f2a600"/>
+<rect x="385.3" y="313" width="5.6" height="18" fill="#ee7fac"/>
+<path d="M393 313 h2.2 a2.2 2.2 0 0 1 2.2 2.2 v13.6 a2.2 2.2 0 0 1 -2.2 2.2 h-2.2 Z" fill="#008a17"/>
+<text x="405.3" y="326.5" font-size="13" fill="#191919" font-weight="600">13.4</text>
+<text x="138" y="362.5" font-size="13" fill="#191919" text-anchor="end">Claude Sonnet 5</text>
+<rect x="150" y="349" width="118.9" height="18" fill="#257de0"/>
+<rect x="270.9" y="349" width="60.4" height="18" fill="#f47230"/>
+<rect x="333.3" y="349" width="103.5" height="18" fill="#00b894"/>
+<rect x="438.8" y="349" width="52.7" height="18" fill="#f2a600"/>
+<rect x="493.5" y="349" width="13.4" height="18" fill="#ee7fac"/>
+<path d="M508.9 349 h2.4 a2.4 2.4 0 0 1 2.4 2.4 v13.2 a2.4 2.4 0 0 1 -2.4 2.4 h-2.4 Z" fill="#008a17"/>
+<text x="521.7" y="362.5" font-size="13" fill="#191919" font-weight="600">19.7</text>
+<text x="138" y="398.5" font-size="13" fill="#191919" text-anchor="end">Claude Haiku 4.5</text>
+<rect x="150" y="385" width="93.7" height="18" fill="#257de0"/>
+<rect x="245.7" y="385" width="99.5" height="18" fill="#f47230"/>
+<rect x="347.2" y="385" width="154.5" height="18" fill="#00b894"/>
+<rect x="503.7" y="385" width="115.3" height="18" fill="#f2a600"/>
+<rect x="621" y="385" width="31.3" height="18" fill="#ee7fac"/>
+<path d="M654.3 385 h11 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-11 Z" fill="#008a17"/>
+<text x="677.3" y="398.5" font-size="13" fill="#191919" font-weight="600">28.1</text>
+</svg>
