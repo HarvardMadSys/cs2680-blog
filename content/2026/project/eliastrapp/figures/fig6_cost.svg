@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7 4 860 279" width="860" height="279" font-family="Helvetica, Arial, sans-serif">
+<rect x="7" y="4" width="860" height="279" fill="white"/>
+<text x="200.0" y="24.0" font-size="16" text-anchor="start" font-weight="bold" fill="#111111">cost per design, USD</text>
+<text x="200.0" y="44.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">one design run by itself</text>
+<text x="590.0" y="24.0" font-size="16" text-anchor="start" font-weight="bold" fill="#111111">x my agent</text>
+<text x="700.0" y="24.0" font-size="16" text-anchor="start" font-weight="bold" fill="#111111">correct designs of 30</text>
+<text x="700.0" y="44.0" font-size="14" text-anchor="start" font-weight="normal" fill="#111111">(by the rule as fixed)</text>
+<rect x="7" width="860" y="58.0" height="42.0" fill="#eef3f9"/>
+<text x="12.0" y="85.0" font-size="16" text-anchor="start" font-weight="bold" fill="#111111">My agent</text>
+<rect x="200.0" y="65.0" width="54.2" height="28.0" fill="#2b62a3" stroke="#111111" stroke-width="1"/>
+<text x="262.2" y="85.0" font-size="16" text-anchor="start" font-weight="bold" fill="#111111">0.67</text>
+<text x="590.0" y="85.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">1x</text>
+<text x="700.0" y="85.0" font-size="18" text-anchor="start" font-weight="bold" fill="#111111">29</text>
+<text x="732.0" y="85.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">(27)</text>
+<text x="12.0" y="131.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">My agent, no solver</text>
+<rect x="200.0" y="111.0" width="279.9" height="28.0" fill="#97b6da" stroke="#111111" stroke-width="1"/>
+<text x="487.9" y="131.0" font-size="16" text-anchor="start" font-weight="bold" fill="#111111">3.45</text>
+<text x="590.0" y="131.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">5.1x</text>
+<text x="700.0" y="131.0" font-size="18" text-anchor="start" font-weight="bold" fill="#111111">27</text>
+<text x="732.0" y="131.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">(27)</text>
+<text x="12.0" y="177.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">Claude Code + my solver</text>
+<rect x="200.0" y="157.0" width="144.9" height="28.0" fill="#97b6da" stroke="#111111" stroke-width="1"/>
+<text x="352.9" y="177.0" font-size="16" text-anchor="start" font-weight="bold" fill="#111111">1.78</text>
+<text x="590.0" y="177.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">2.7x</text>
+<text x="700.0" y="177.0" font-size="18" text-anchor="start" font-weight="bold" fill="#111111">29</text>
+<text x="732.0" y="177.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">(29)</text>
+<text x="12.0" y="223.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">Claude Code</text>
+<rect x="200.0" y="203.0" width="320.0" height="28.0" fill="#97b6da" stroke="#111111" stroke-width="1"/>
+<text x="528.0" y="223.0" font-size="16" text-anchor="start" font-weight="bold" fill="#111111">3.94</text>
+<text x="590.0" y="223.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">5.9x</text>
+<text x="700.0" y="223.0" font-size="18" text-anchor="start" font-weight="bold" fill="#111111">26</text>
+<text x="732.0" y="223.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">(26)</text>
+<text x="12.0" y="269.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">Model alone, one try</text>
+<rect x="200.0" y="249.0" width="36.4" height="28.0" fill="#97b6da" stroke="#111111" stroke-width="1"/>
+<text x="244.4" y="269.0" font-size="16" text-anchor="start" font-weight="bold" fill="#111111">0.45</text>
+<text x="590.0" y="269.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">0.7x</text>
+<text x="700.0" y="269.0" font-size="18" text-anchor="start" font-weight="bold" fill="#111111">21</text>
+<text x="732.0" y="269.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111111">(21)</text>
+</svg>
