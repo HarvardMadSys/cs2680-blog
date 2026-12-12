@@ -29,8 +29,8 @@ hugo version               # should print "extended"
 
 ## 2. Start writing your post
 
-Start from an up-to-date `main`, then branch. (For an Assignment 1 or Assignment 3 post, put
-`assignment1` or `assignment3` in place of `assignment5` everywhere.)
+Start from an up-to-date `main`, then branch. (For an Assignment 1 post, put
+`assignment1` in place of `assignment5` everywhere.)
 
 ```bash
 git fetch upstream
