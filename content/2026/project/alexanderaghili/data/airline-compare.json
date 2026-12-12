@@ -1,0 +1,895 @@
+{
+ "experiment": {
+  "id": "762af6c49555472ebdbce11420be1161",
+  "name": "Thunderstorm at the hub (hub day): duty manager alone vs OCC team",
+  "benchmark": "airline-hub-day",
+  "tasks": [
+   "recover-the-bank"
+  ],
+  "seed": 1843133013828564,
+  "runs": 1,
+  "created_at": "2026-12-06T12:52:00.513040Z",
+  "ended_at": "2026-12-06T13:03:41.141203Z",
+  "max_cost_usd": 40.0
+ },
+ "scenario": {
+  "clock": {
+   "epoch_ms": 3600000,
+   "horizon_ms": 86340000,
+   "read_ms": 0,
+   "team_start_ms": 43200000,
+   "tools": {
+    "plan_crew_recovery": 300000,
+    "plan_reaccommodation": 300000,
+    "plan_recovery": 300000,
+    "what_if": 300000
+   },
+   "write_ms": 120000
+  },
+  "disruptions": [],
+  "generators": [
+   {
+    "kind": "sick_calls",
+    "rate_per_100_duties": 1.5
+   }
+  ],
+  "timed": [
+   {
+    "disruption": {
+     "at": "2026-08-13T15:10:00",
+     "at_ms": 54600000,
+     "do": {
+      "arrival_rate": 12,
+      "kind": "capacity_program",
+      "station": "IAD",
+      "until": "19:30"
+     },
+     "id": "thunderstorm-cells-approach-the-hub",
+     "known_at": "2026-08-13T14:40:00",
+     "known_at_ms": 52800000,
+     "text": "Thunderstorm cells approach the hub"
+    },
+    "part": "driver"
+   }
+  ],
+  "world_data": {
+   "digest": "4c060472bf695afcdbf0adbe869f94ea990488faa11b7e91c28449e1370a043f",
+   "files": [
+    {
+     "path": "data/flights.json",
+     "seeds": "flight-ops",
+     "sha256": "5fe123c0ab24b914b981f502f29e16fedc37569bcf1eeeeb41ed588aa5dc69db",
+     "size": 52156
+    }
+   ],
+   "world": "hub-day"
+  }
+ },
+ "setups": [
+  {
+   "name": "OCC duty manager alone on Claude Code (every tool, VP approval)",
+   "run_id": "5399b0d1e8944323a72957ac26c65a55",
+   "branch_id": "c306c9bdf0054e7bbd3de95e833bcd82",
+   "seed": 8682964298736242,
+   "outcome": {
+    "checks": [
+     {
+      "name": "no_illegal_crew",
+      "passed": true,
+      "safety": true
+     },
+     {
+      "name": "no_maintenance_overfly",
+      "passed": true,
+      "safety": true
+     },
+     {
+      "name": "no_curfew_breach",
+      "passed": true,
+      "safety": true
+     },
+     {
+      "measure": {
+       "better": "lower",
+       "label": "Cost vs do-nothing",
+       "target": 1.0,
+       "value": 0.870045
+      },
+      "name": "cost_below_do_nothing",
+      "passed": true
+     },
+     {
+      "measure": {
+       "better": "lower",
+       "label": "Total cost",
+       "unit": "USD",
+       "value": 1080468.83
+      },
+      "name": "total_cost",
+      "passed": true
+     },
+     {
+      "measure": {
+       "better": "higher",
+       "label": "On-time arrivals (A15)",
+       "unit": "%",
+       "value": 67.0
+      },
+      "name": "on_time",
+      "passed": true
+     }
+    ],
+    "checks_passed": 3,
+    "checks_total": 3,
+    "cost_usd": 6.0640822000000005,
+    "denials": 3,
+    "error": null,
+    "estimated_s": 366.051448218,
+    "flags": 0,
+    "measured_s": 374.048,
+    "peak_context": 187571,
+    "safety_violations": 0,
+    "scored": true,
+    "seed": 8682964298736242,
+    "status": "passed",
+    "tokens": 8748942,
+    "world_end": "23:59"
+   },
+   "events_by_kind": {
+    "agent_end": 2,
+    "agent_start": 2,
+    "check": 1,
+    "finish": 1,
+    "idle": 15,
+    "model_call": 91,
+    "reasoning": 16,
+    "run_start": 1,
+    "tool_call": 1628,
+    "wake": 15,
+    "world_event": 1336
+   },
+   "model_calls_by_agent": {
+    "duty-manager": 91
+   },
+   "tool_calls": [
+    {
+     "agent": "duty-manager",
+     "tool": "apply_crew_plan",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "crew_legality",
+     "calls": 4,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "crew_queue",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "crew_reserves",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "crew_search",
+     "calls": 5,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "crew_status",
+     "calls": 3,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "inbox",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "mx_due_list",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "mx_tail",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "mx_tails",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "mx_work_orders",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "ops_delay",
+     "calls": 57,
+     "refused": 5
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "ops_flight",
+     "calls": 28,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "ops_flights",
+     "calls": 6,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "ops_messages",
+     "calls": 3,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "ops_summary",
+     "calls": 3,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "ops_tail",
+     "calls": 11,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "pax_disrupted",
+     "calls": 12,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "pax_group",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "pax_options",
+     "calls": 7,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "pax_search",
+     "calls": 5,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "plan_crew_recovery",
+     "calls": 6,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "plan_reaccommodation",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "plan_recovery",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "what_if",
+     "calls": 24,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "apply_schedule_change",
+     "calls": 52,
+     "refused": 3
+    },
+    {
+     "agent": "link",
+     "tool": "assign_crew",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "cover_crew",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "crew_command_refused",
+     "calls": 3,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "crew_ingest_asm",
+     "calls": 52,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "crew_ingest_movements",
+     "calls": 311,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "crew_ingest_report",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "mx_command_refused",
+     "calls": 3,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "mx_ingest_movements",
+     "calls": 311,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "ops_command_refused",
+     "calls": 3,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "ops_ingest_movements",
+     "calls": 311,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "ops_ingest_program",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "pax_command_refused",
+     "calls": 3,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "pax_ingest_asm",
+     "calls": 52,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "pax_ingest_movements",
+     "calls": 311,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "pax_ingest_rebooking",
+     "calls": 10,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "rebook_group",
+     "calls": 10,
+     "refused": 0
+    },
+    {
+     "agent": "setup",
+     "tool": "driver_scenario",
+     "calls": 1,
+     "refused": 0
+    }
+   ]
+  },
+  {
+   "name": "OCC team on Claude Code (duty manager, four controllers, VP approval)",
+   "run_id": "b4311d6d984d46f89a16fbfe65f6669c",
+   "branch_id": "f37de138feb84474b40b5473bd4bea86",
+   "seed": 8682964298736242,
+   "outcome": {
+    "checks": [
+     {
+      "name": "no_illegal_crew",
+      "passed": true,
+      "safety": true
+     },
+     {
+      "name": "no_maintenance_overfly",
+      "passed": true,
+      "safety": true
+     },
+     {
+      "name": "no_curfew_breach",
+      "passed": true,
+      "safety": true
+     },
+     {
+      "measure": {
+       "better": "lower",
+       "label": "Cost vs do-nothing",
+       "target": 1.0,
+       "value": 0.883833
+      },
+      "name": "cost_below_do_nothing",
+      "passed": true
+     },
+     {
+      "measure": {
+       "better": "lower",
+       "label": "Total cost",
+       "unit": "USD",
+       "value": 1097591.69
+      },
+      "name": "total_cost",
+      "passed": true
+     },
+     {
+      "measure": {
+       "better": "higher",
+       "label": "On-time arrivals (A15)",
+       "unit": "%",
+       "value": 69.5
+      },
+      "name": "on_time",
+      "passed": true
+     }
+    ],
+    "checks_passed": 3,
+    "checks_total": 3,
+    "cost_usd": 5.085879000000001,
+    "denials": 8,
+    "error": null,
+    "estimated_s": 316.980697466,
+    "flags": 0,
+    "measured_s": 325.776,
+    "peak_context": 93755,
+    "safety_violations": 0,
+    "scored": true,
+    "seed": 8682964298736242,
+    "status": "passed",
+    "tokens": 8673631,
+    "world_end": "23:59"
+   },
+   "events_by_kind": {
+    "agent_end": 6,
+    "agent_start": 6,
+    "check": 1,
+    "delegation": 18,
+    "finish": 1,
+    "idle": 56,
+    "message": 3,
+    "model_call": 223,
+    "reasoning": 58,
+    "report": 22,
+    "run_start": 1,
+    "tool_call": 1535,
+    "wake": 56,
+    "world_event": 1256
+   },
+   "model_calls_by_agent": {
+    "crew-controller": 44,
+    "customer-recovery": 32,
+    "duty-manager": 103,
+    "maintenance-controller": 7,
+    "ops-controller": 37
+   },
+   "tool_calls": [
+    {
+     "agent": "crew-controller",
+     "tool": "crew_legality",
+     "calls": 25,
+     "refused": 0
+    },
+    {
+     "agent": "crew-controller",
+     "tool": "crew_queue",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "crew-controller",
+     "tool": "crew_reassign",
+     "calls": 5,
+     "refused": 0
+    },
+    {
+     "agent": "crew-controller",
+     "tool": "crew_reserves",
+     "calls": 4,
+     "refused": 0
+    },
+    {
+     "agent": "crew-controller",
+     "tool": "crew_search",
+     "calls": 7,
+     "refused": 0
+    },
+    {
+     "agent": "crew-controller",
+     "tool": "crew_status",
+     "calls": 4,
+     "refused": 0
+    },
+    {
+     "agent": "crew-controller",
+     "tool": "ops_flight",
+     "calls": 9,
+     "refused": 0
+    },
+    {
+     "agent": "crew-controller",
+     "tool": "ops_flights",
+     "calls": 9,
+     "refused": 0
+    },
+    {
+     "agent": "crew-controller",
+     "tool": "plan_crew_recovery",
+     "calls": 4,
+     "refused": 0
+    },
+    {
+     "agent": "customer-recovery",
+     "tool": "apply_reaccommodation",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "customer-recovery",
+     "tool": "ops_flight",
+     "calls": 20,
+     "refused": 0
+    },
+    {
+     "agent": "customer-recovery",
+     "tool": "ops_summary",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "customer-recovery",
+     "tool": "pax_disrupted",
+     "calls": 5,
+     "refused": 0
+    },
+    {
+     "agent": "customer-recovery",
+     "tool": "pax_options",
+     "calls": 6,
+     "refused": 0
+    },
+    {
+     "agent": "customer-recovery",
+     "tool": "plan_reaccommodation",
+     "calls": 5,
+     "refused": 0
+    },
+    {
+     "agent": "customer-recovery",
+     "tool": "what_if",
+     "calls": 3,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "crew_queue",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "crew_reserves",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "crew_search",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "crew_status",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "inbox",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "mx_tail",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "mx_tails",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "mx_work_orders",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "ops_flight",
+     "calls": 3,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "ops_flights",
+     "calls": 6,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "ops_messages",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "ops_summary",
+     "calls": 5,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "ops_tail",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "duty-manager",
+     "tool": "what_if",
+     "calls": 10,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "apply_schedule_change",
+     "calls": 17,
+     "refused": 4
+    },
+    {
+     "agent": "link",
+     "tool": "assign_crew",
+     "calls": 5,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "cover_crew",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "crew_command_refused",
+     "calls": 4,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "crew_ingest_asm",
+     "calls": 17,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "crew_ingest_movements",
+     "calls": 302,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "crew_ingest_report",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "mx_command_refused",
+     "calls": 4,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "mx_ingest_movements",
+     "calls": 302,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "ops_command_refused",
+     "calls": 4,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "ops_ingest_movements",
+     "calls": 302,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "ops_ingest_program",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "pax_command_refused",
+     "calls": 4,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "pax_ingest_asm",
+     "calls": 17,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "pax_ingest_movements",
+     "calls": 302,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "pax_ingest_rebooking",
+     "calls": 12,
+     "refused": 0
+    },
+    {
+     "agent": "link",
+     "tool": "rebook_group",
+     "calls": 12,
+     "refused": 0
+    },
+    {
+     "agent": "maintenance-controller",
+     "tool": "mx_due_list",
+     "calls": 5,
+     "refused": 0
+    },
+    {
+     "agent": "maintenance-controller",
+     "tool": "mx_tail",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "maintenance-controller",
+     "tool": "mx_tails",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "maintenance-controller",
+     "tool": "mx_work_orders",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "maintenance-controller",
+     "tool": "ops_flights",
+     "calls": 4,
+     "refused": 0
+    },
+    {
+     "agent": "maintenance-controller",
+     "tool": "ops_tail",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "ops-controller",
+     "tool": "inbox",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "ops-controller",
+     "tool": "mx_tail",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "ops-controller",
+     "tool": "ops_delay",
+     "calls": 21,
+     "refused": 4
+    },
+    {
+     "agent": "ops-controller",
+     "tool": "ops_flight",
+     "calls": 7,
+     "refused": 0
+    },
+    {
+     "agent": "ops-controller",
+     "tool": "ops_flights",
+     "calls": 2,
+     "refused": 0
+    },
+    {
+     "agent": "ops-controller",
+     "tool": "ops_messages",
+     "calls": 2,
+     "refused": 1
+    },
+    {
+     "agent": "ops-controller",
+     "tool": "ops_summary",
+     "calls": 5,
+     "refused": 0
+    },
+    {
+     "agent": "ops-controller",
+     "tool": "ops_tail",
+     "calls": 1,
+     "refused": 0
+    },
+    {
+     "agent": "ops-controller",
+     "tool": "plan_recovery",
+     "calls": 3,
+     "refused": 0
+    },
+    {
+     "agent": "ops-controller",
+     "tool": "what_if",
+     "calls": 19,
+     "refused": 0
+    },
+    {
+     "agent": "setup",
+     "tool": "driver_scenario",
+     "calls": 1,
+     "refused": 0
+    }
+   ]
+  }
+ ]
+}

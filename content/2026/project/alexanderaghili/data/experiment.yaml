@@ -1,0 +1,9 @@
+# The thunderstorm at IAD on hub-day: the duty manager alone (setups/occ-solo-claude-code.yaml) against the OCC team
+# (setups/occ-team-claude-code.yaml), same seed. The simple controlled comparison for the CS2680 poster (2026-12-06).
+format: shakedown-experiment/1
+label: "Thunderstorm at the hub (hub day): duty manager alone vs OCC team"
+world: hub-day
+scenario: thunderstorm-at-the-hub-day
+setups: [occ-solo-claude-code, occ-team-claude-code]
+repeats: {per_setup: 1, paired_seeds: true}
+budget: {per_run_usd: 40}
