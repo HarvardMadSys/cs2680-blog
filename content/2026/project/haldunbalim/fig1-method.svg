@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="Helvetica, Arial, sans-serif">
+  <title>SkillSmith method overview</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#595959"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="500" fill="#ffffff"/>
+
+  <!-- row 1: learning one skill -->
+  <text x="10" y="32" font-size="22" font-weight="bold" fill="#8d2233">1. Learn each skill</text>
+  <g font-size="17" text-anchor="middle">
+    <rect x="10" y="50" width="244" height="120" rx="14" fill="#e3effa" stroke="#2a6fb0" stroke-width="2"/>
+    <text x="132" y="95" font-size="20" font-weight="bold" fill="#2a6fb0">Scripted policy</text>
+    <text x="132" y="122" fill="#1c1c1c">written by a coding agent</text>
+    <text x="132" y="146" fill="#595959" font-style="italic">uses privileged state</text>
+
+    <rect x="322" y="50" width="244" height="120" rx="14" fill="#f6e1e4" stroke="#8d2233" stroke-width="2"/>
+    <text x="444" y="95" font-size="20" font-weight="bold" fill="#8d2233">Imitation learner</text>
+    <text x="444" y="122" fill="#1c1c1c">fitted to the demos</text>
+    <text x="444" y="146" fill="#595959" font-style="italic">behavior cloning</text>
+
+    <rect x="634" y="50" width="244" height="120" rx="14" fill="#fdeedb" stroke="#d27a1e" stroke-width="2"/>
+    <text x="756" y="95" font-size="20" font-weight="bold" fill="#b3600f">Offline-to-online RL</text>
+    <text x="756" y="122" fill="#1c1c1c">practices, keeps the demos</text>
+    <text x="756" y="146" fill="#595959" font-style="italic">RLPD, reward only on success</text>
+
+    <rect x="946" y="50" width="244" height="120" rx="14" fill="#f2f2f2" stroke="#595959" stroke-width="2"/>
+    <text x="1068" y="95" font-size="20" font-weight="bold" fill="#1c1c1c">Skill library</text>
+    <text x="1068" y="122" fill="#1c1c1c">grasp · place · insert</text>
+    <text x="1068" y="146" fill="#595959" font-style="italic">each takes parameters</text>
+  </g>
+  <g stroke="#595959" stroke-width="2.5" fill="none" marker-end="url(#arr)">
+    <line x1="256" y1="110" x2="318" y2="110"/>
+    <line x1="568" y1="110" x2="630" y2="110"/>
+    <line x1="880" y1="110" x2="942" y2="110"/>
+  </g>
+  <g font-size="14" fill="#595959" text-anchor="middle">
+    <text x="288" y="196">noisy</text><text x="288" y="213">rollouts</text>
+    <text x="600" y="196">warm</text><text x="600" y="213">start</text>
+  </g>
+
+  <!-- row 2: stitching skills with code -->
+  <text x="10" y="282" font-size="22" font-weight="bold" fill="#8d2233">2. Stitch skills with code, per task</text>
+  <g font-size="17" text-anchor="middle">
+    <rect x="10" y="300" width="244" height="100" rx="14" fill="#e3effa" stroke="#2a6fb0" stroke-width="2"/>
+    <text x="132" y="342" font-size="20" font-weight="bold" fill="#2a6fb0">Write</text>
+    <text x="132" y="370" fill="#1c1c1c">agent writes run(api)</text>
+
+    <rect x="322" y="300" width="244" height="100" rx="14" fill="#f6e1e4" stroke="#8d2233" stroke-width="2"/>
+    <text x="444" y="342" font-size="20" font-weight="bold" fill="#8d2233">Test</text>
+    <text x="444" y="370" fill="#1c1c1c">runs it in simulation</text>
+
+    <rect x="634" y="300" width="244" height="100" rx="14" fill="#fdeedb" stroke="#d27a1e" stroke-width="2"/>
+    <text x="756" y="342" font-size="20" font-weight="bold" fill="#b3600f">Evaluate</text>
+    <text x="756" y="370" fill="#1c1c1c">reads what each skill did</text>
+
+    <rect x="946" y="300" width="244" height="100" rx="14" fill="#e3effa" stroke="#2a6fb0" stroke-width="2"/>
+    <text x="1068" y="342" font-size="20" font-weight="bold" fill="#2a6fb0">Refine</text>
+    <text x="1068" y="370" fill="#1c1c1c">fixes the script</text>
+  </g>
+  <g stroke="#595959" stroke-width="2.5" fill="none" marker-end="url(#arr)">
+    <line x1="256" y1="350" x2="318" y2="350"/>
+    <line x1="568" y1="350" x2="630" y2="350"/>
+    <line x1="880" y1="350" x2="942" y2="350"/>
+    <path d="M1068,402 L1068,450 L132,450 L132,404"/>
+  </g>
+  <text x="600" y="472" font-size="15" fill="#595959" text-anchor="middle">repeat until the script works on a few trial episodes</text>
+  <!-- the program calls the skills -->
+  <path d="M1068,172 L1068,236 L444,236 L444,296" stroke="#8d2233" stroke-width="2" stroke-dasharray="7,5" fill="none" marker-end="url(#arr)"/>
+  <text x="756" y="228" font-size="15" fill="#8d2233" text-anchor="middle" font-style="italic">the program calls the skills</text>
+</svg>
