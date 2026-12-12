@@ -1,0 +1,676 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1130.4pt" height="857.088pt" viewBox="0 0 1130.4 857.088" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T22:46:27.753750</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 857.088 
+L 1130.4 857.088 
+L 1130.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 160.092 116.4168 
+L 479.268 116.4168 
+Q 488.196 116.4168 488.196 107.5464 
+L 488.196 50.9976 
+Q 488.196 42.1272 479.268 42.1272 
+L 160.092 42.1272 
+Q 151.164 42.1272 151.164 50.9976 
+L 151.164 107.5464 
+Q 151.164 116.4168 160.092 116.4168 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #f0f0f0; stroke: #f0f0f0; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 319.68 124.989911 
+Q 319.68 137.486519 319.68 149.983128 
+" clip-path="url(#p23436f8f37)" style="fill: none; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 314.88 134.589911 
+L 319.68 124.989911 
+L 324.48 134.589911 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 324.48 140.383128 
+L 319.68 149.983128 
+L 314.88 140.383128 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 651.132 116.4168 
+L 970.308 116.4168 
+Q 979.236 116.4168 979.236 107.5464 
+L 979.236 50.9976 
+Q 979.236 42.1272 970.308 42.1272 
+L 651.132 42.1272 
+Q 642.204 42.1272 642.204 50.9976 
+L 642.204 107.5464 
+Q 642.204 116.4168 651.132 116.4168 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #f0f0f0; stroke: #f0f0f0; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 810.72 124.989911 
+Q 810.72 137.486519 810.72 149.983128 
+" clip-path="url(#p23436f8f37)" style="fill: none; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 805.92 134.589911 
+L 810.72 124.989911 
+L 815.52 134.589911 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 815.52 140.383128 
+L 810.72 149.983128 
+L 805.92 140.383128 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 31.752 518.3568 
+L 1098.648 518.3568 
+Q 1107.576 518.3568 1107.576 509.4864 
+L 1107.576 167.4216 
+Q 1107.576 158.5512 1098.648 158.5512 
+L 31.752 158.5512 
+Q 22.824 158.5512 22.824 167.4216 
+L 22.824 509.4864 
+Q 22.824 518.3568 31.752 518.3568 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #fafafa; stroke: #e2e2e2; stroke-width: 2.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 48.492 382.5288 
+L 233.748 382.5288 
+Q 242.676 382.5288 242.676 373.6584 
+L 242.676 225.6336 
+Q 242.676 216.7632 233.748 216.7632 
+L 48.492 216.7632 
+Q 39.564 216.7632 39.564 225.6336 
+L 39.564 373.6584 
+Q 39.564 382.5288 48.492 382.5288 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #ffffff; stroke: #19723a; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 48.492 242.2656 
+L 233.748 242.2656 
+Q 242.676 242.2656 242.676 233.3952 
+L 242.676 225.6336 
+Q 242.676 216.7632 233.748 216.7632 
+L 48.492 216.7632 
+Q 39.564 216.7632 39.564 225.6336 
+L 39.564 233.3952 
+Q 39.564 242.2656 48.492 242.2656 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #19723a; stroke: #19723a; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 260.532 382.5288 
+L 445.788 382.5288 
+Q 454.716 382.5288 454.716 373.6584 
+L 454.716 225.6336 
+Q 454.716 216.7632 445.788 216.7632 
+L 260.532 216.7632 
+Q 251.604 216.7632 251.604 225.6336 
+L 251.604 373.6584 
+Q 251.604 382.5288 260.532 382.5288 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #ffffff; stroke: #19723a; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 260.532 242.2656 
+L 445.788 242.2656 
+Q 454.716 242.2656 454.716 233.3952 
+L 454.716 225.6336 
+Q 454.716 216.7632 445.788 216.7632 
+L 260.532 216.7632 
+Q 251.604 216.7632 251.604 225.6336 
+L 251.604 233.3952 
+Q 251.604 242.2656 260.532 242.2656 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #19723a; stroke: #19723a; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 472.572 382.5288 
+L 657.828 382.5288 
+Q 666.756 382.5288 666.756 373.6584 
+L 666.756 225.6336 
+Q 666.756 216.7632 657.828 216.7632 
+L 472.572 216.7632 
+Q 463.644 216.7632 463.644 225.6336 
+L 463.644 373.6584 
+Q 463.644 382.5288 472.572 382.5288 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #ffffff; stroke: #6a4ce2; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 472.572 242.2656 
+L 657.828 242.2656 
+Q 666.756 242.2656 666.756 233.3952 
+L 666.756 225.6336 
+Q 666.756 216.7632 657.828 216.7632 
+L 472.572 216.7632 
+Q 463.644 216.7632 463.644 225.6336 
+L 463.644 233.3952 
+Q 463.644 242.2656 472.572 242.2656 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #6a4ce2; stroke: #6a4ce2; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 684.612 382.5288 
+L 869.868 382.5288 
+Q 878.796 382.5288 878.796 373.6584 
+L 878.796 225.6336 
+Q 878.796 216.7632 869.868 216.7632 
+L 684.612 216.7632 
+Q 675.684 216.7632 675.684 225.6336 
+L 675.684 373.6584 
+Q 675.684 382.5288 684.612 382.5288 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #ffffff; stroke: #6a4ce2; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 684.612 242.2656 
+L 869.868 242.2656 
+Q 878.796 242.2656 878.796 233.3952 
+L 878.796 225.6336 
+Q 878.796 216.7632 869.868 216.7632 
+L 684.612 216.7632 
+Q 675.684 216.7632 675.684 225.6336 
+L 675.684 233.3952 
+Q 675.684 242.2656 684.612 242.2656 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #6a4ce2; stroke: #6a4ce2; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 896.652 382.5288 
+L 1081.908 382.5288 
+Q 1090.836 382.5288 1090.836 373.6584 
+L 1090.836 225.6336 
+Q 1090.836 216.7632 1081.908 216.7632 
+L 896.652 216.7632 
+Q 887.724 216.7632 887.724 225.6336 
+L 887.724 373.6584 
+Q 887.724 382.5288 896.652 382.5288 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #ffffff; stroke: #6a4ce2; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 896.652 242.2656 
+L 1081.908 242.2656 
+Q 1090.836 242.2656 1090.836 233.3952 
+L 1090.836 225.6336 
+Q 1090.836 216.7632 1081.908 216.7632 
+L 896.652 216.7632 
+Q 887.724 216.7632 887.724 225.6336 
+L 887.724 233.3952 
+Q 887.724 242.2656 896.652 242.2656 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #6a4ce2; stroke: #6a4ce2; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 472.572 498.9528 
+L 1081.908 498.9528 
+Q 1090.836 498.9528 1090.836 490.0824 
+L 1090.836 416.9016 
+Q 1090.836 408.0312 1081.908 408.0312 
+L 472.572 408.0312 
+Q 463.644 408.0312 463.644 416.9016 
+L 463.644 490.0824 
+Q 463.644 498.9528 472.572 498.9528 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #ffffff; stroke: #6a4ce2; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 565.2 385.418827 
+Q 565.2 394.725176 565.2 401.124638 
+" clip-path="url(#p23436f8f37)" style="fill: none; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 570 391.524638 
+L 565.2 401.124638 
+L 560.4 391.524638 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 777.24 385.418827 
+Q 777.24 394.725176 777.24 401.124638 
+" clip-path="url(#p23436f8f37)" style="fill: none; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 782.04 391.524638 
+L 777.24 401.124638 
+L 772.44 391.524638 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 989.28 385.418827 
+Q 989.28 394.725176 989.28 401.124638 
+" clip-path="url(#p23436f8f37)" style="fill: none; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 994.08 391.524638 
+L 989.28 401.124638 
+L 984.48 391.524638 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 48.492 498.9528 
+L 311.868 498.9528 
+Q 320.796 498.9528 320.796 490.0824 
+L 320.796 416.9016 
+Q 320.796 408.0312 311.868 408.0312 
+L 48.492 408.0312 
+Q 39.564 408.0312 39.564 416.9016 
+L 39.564 490.0824 
+Q 39.564 498.9528 48.492 498.9528 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #ffffff; stroke: #19723a; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 48.492 839.9088 
+L 233.748 839.9088 
+Q 242.676 839.9088 242.676 831.0384 
+L 242.676 627.5736 
+Q 242.676 618.7032 233.748 618.7032 
+L 48.492 618.7032 
+Q 39.564 618.7032 39.564 627.5736 
+L 39.564 831.0384 
+Q 39.564 839.9088 48.492 839.9088 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #ffffff; stroke: #8a8a8a; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 48.492 644.2056 
+L 233.748 644.2056 
+Q 242.676 644.2056 242.676 635.3352 
+L 242.676 627.5736 
+Q 242.676 618.7032 233.748 618.7032 
+L 48.492 618.7032 
+Q 39.564 618.7032 39.564 627.5736 
+L 39.564 635.3352 
+Q 39.564 644.2056 48.492 644.2056 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #8a8a8a; stroke: #8a8a8a; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 260.532 839.9088 
+L 445.788 839.9088 
+Q 454.716 839.9088 454.716 831.0384 
+L 454.716 627.5736 
+Q 454.716 618.7032 445.788 618.7032 
+L 260.532 618.7032 
+Q 251.604 618.7032 251.604 627.5736 
+L 251.604 831.0384 
+Q 251.604 839.9088 260.532 839.9088 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #ffffff; stroke: #8a8a8a; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 260.532 644.2056 
+L 445.788 644.2056 
+Q 454.716 644.2056 454.716 635.3352 
+L 454.716 627.5736 
+Q 454.716 618.7032 445.788 618.7032 
+L 260.532 618.7032 
+Q 251.604 618.7032 251.604 627.5736 
+L 251.604 635.3352 
+Q 251.604 644.2056 260.532 644.2056 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #8a8a8a; stroke: #8a8a8a; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 472.572 839.9088 
+L 1081.908 839.9088 
+Q 1090.836 839.9088 1090.836 831.0384 
+L 1090.836 627.5736 
+Q 1090.836 618.7032 1081.908 618.7032 
+L 472.572 618.7032 
+Q 463.644 618.7032 463.644 627.5736 
+L 463.644 831.0384 
+Q 463.644 839.9088 472.572 839.9088 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #ffffff; stroke: #8a8a8a; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 472.572 644.2056 
+L 1081.908 644.2056 
+Q 1090.836 644.2056 1090.836 635.3352 
+L 1090.836 627.5736 
+Q 1090.836 618.7032 1081.908 618.7032 
+L 472.572 618.7032 
+Q 463.644 618.7032 463.644 627.5736 
+L 463.644 635.3352 
+Q 463.644 644.2056 472.572 644.2056 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #8a8a8a; stroke: #8a8a8a; stroke-width: 3.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 492.102 826.0488 
+L 660.618 826.0488 
+Q 669.546 826.0488 669.546 817.1784 
+L 669.546 721.8216 
+Q 669.546 712.9512 660.618 712.9512 
+L 492.102 712.9512 
+Q 483.174 712.9512 483.174 721.8216 
+L 483.174 817.1784 
+Q 483.174 826.0488 492.102 826.0488 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #f0f0f0; stroke: #f0f0f0; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 692.982 826.0488 
+L 861.498 826.0488 
+Q 870.426 826.0488 870.426 817.1784 
+L 870.426 721.8216 
+Q 870.426 712.9512 861.498 712.9512 
+L 692.982 712.9512 
+Q 684.054 712.9512 684.054 721.8216 
+L 684.054 817.1784 
+Q 684.054 826.0488 692.982 826.0488 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #f0f0f0; stroke: #f0f0f0; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 893.862 826.0488 
+L 1062.378 826.0488 
+Q 1071.306 826.0488 1071.306 817.1784 
+L 1071.306 721.8216 
+Q 1071.306 712.9512 1062.378 712.9512 
+L 893.862 712.9512 
+Q 884.934 712.9512 884.934 721.8216 
+L 884.934 817.1784 
+Q 884.934 826.0488 893.862 826.0488 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #f0f0f0; stroke: #f0f0f0; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 141.12 525.820468 
+Q 141.12 568.25306 141.12 610.685652 
+" clip-path="url(#p23436f8f37)" style="fill: none; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 136.32 535.420468 
+L 141.12 525.820468 
+L 145.92 535.420468 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 145.92 601.085652 
+L 141.12 610.685652 
+L 136.32 601.085652 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 353.16 385.416543 
+Q 353.16 499.505587 353.16 610.687744 
+" clip-path="url(#p23436f8f37)" style="fill: none; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 357.96 601.087744 
+L 353.16 610.687744 
+L 348.36 601.087744 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 777.24 505.860511 
+Q 777.24 558.274585 777.24 610.688659 
+" clip-path="url(#p23436f8f37)" style="fill: none; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 772.44 515.460511 
+L 777.24 505.860511 
+L 782.04 515.460511 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+    <path d="M 782.04 601.088659 
+L 777.24 610.688659 
+L 772.44 601.088659 
+z
+" clip-path="url(#p23436f8f37)" style="fill: #191919; stroke: #191919; stroke-width: 2.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: start; fill: #666666" x="23.94" y="27.695125" transform="rotate(-0 23.94 27.695125)">1   CLIENTS</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="319.68" y="66.779063" transform="rotate(-0 319.68 66.779063)">Educator browser</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; text-anchor: middle; fill: #191919" x="319.68" y="87.741234" transform="rotate(-0 319.68 87.741234)">/studio/*</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #666666" x="319.68" y="105.371362" transform="rotate(-0 319.68 105.371362)">Learning Studio  ·  React 19 client components</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="810.72" y="66.779063" transform="rotate(-0 810.72 66.779063)">Student browser</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; text-anchor: middle; fill: #191919" x="810.72" y="87.741234" transform="rotate(-0 810.72 87.741234)">/learn/*</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #666666" x="810.72" y="105.371362" transform="rotate(-0 810.72 105.371362)">Student Portal  ·  React 19 client components</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: start; fill: #666666" x="333.63" y="140.298562" transform="rotate(-0 333.63 140.298562)">HTTPS  ·  server actions  ·  route handlers</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: start; fill: #666666" x="824.67" y="140.298562" transform="rotate(-0 824.67 140.298562)">HTTPS  ·  tutor reply streamed as NDJSON</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: start; fill: #666666" x="40.68" y="182.927125" transform="rotate(-0 40.68 182.927125)">2   APPLICATION</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: start; fill: #666666" x="216.45" y="182.237281" transform="rotate(-0 216.45 182.237281)">Next.js 16 App Router on Vercel (Node.js runtime)  ·  TypeScript  ·  course content validated with zod</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; text-anchor: start; fill: #191919" x="40.68" y="204.081656" transform="rotate(-0 40.68 204.081656)">src/proxy.ts</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: start; fill: #666666" x="132.75" y="204.054562" transform="rotate(-0 132.75 204.054562)">refreshes the Supabase session and redirects signed-out requests; role checks run in server code and in Postgres row-level security</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #ffffff" x="141.12" y="233.242081" transform="rotate(-0 141.12 233.242081)">CODE ONLY</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="141.12" y="266.168453" transform="rotate(-0 141.12 266.168453)">Lessons and grading</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(77.5455 288.292237)">lib/learning/engine.ts</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(100.6635 300.271162)">server actions</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(65.380219 336.470869)">Deterministic grading against</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(63.080438 349.442719)">the answer key; mastery gate.</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(49.388531 362.414569)">question_attempts, lesson_progress</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #ffffff" x="353.16" y="233.242081" transform="rotate(-0 353.16 233.242081)">CODE ONLY</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="353.16" y="266.225094" transform="rotate(-0 353.16 266.225094)">Materials intake</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(306.924 288.233737)">POST /api/ingest</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(318.483 300.212662)">lib/ingest/*</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(266.236078 336.329025)">unpdf, mammoth, jszip parse files</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(295.639172 349.300875)">into source_segments.</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(264.743531 362.556412)">One ingestion_jobs row per upload</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #ffffff" x="565.2" y="233.242081" transform="rotate(-0 565.2 233.242081)">USES A MODEL</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="565.2" y="266.225094" transform="rotate(-0 565.2 266.225094)">Course builder</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(475.61775 288.233737)">POST /api/authoring, /api/edits</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(521.85375 300.212662)">lib/authoring/*</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(468.632297 336.470869)">Outline, then lessons, then questions.</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(479.705672 349.442719)">Resumable authoring_runs with a</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(506.873531 362.698256)">per-build spending cap</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #ffffff" x="777.24" y="233.242081" transform="rotate(-0 777.24 233.242081)">USES A MODEL</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="777.24" y="266.225094" transform="rotate(-0 777.24 266.225094)">Tutor</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(733.89375 288.325237)">POST /api/tutor</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(728.11425 300.238162)">lib/tutor/plan.ts</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(703.140984 336.612712)">Code picks the mode: hint N,</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(698.227453 349.584562)">solution or neither. Answer key</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(691.67475 362.556412)">redacted; leak check on the reply</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #ffffff" x="989.28" y="233.242081" transform="rotate(-0 989.28 233.242081)">USES A MODEL</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="989.28" y="266.168453" transform="rotate(-0 989.28 266.168453)">Analytics</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(945.93375 288.191737)">lib/analytics/*</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(940.15425 300.104662)">dashboard_configs</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(900.686625 336.612712)">SQL rollups compute every metric.</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(896.667984 349.584562)">The model returns only a dashboard</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(913.403156 362.556412)">configuration, never numbers</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="777.24" y="431.379653" transform="rotate(-0 777.24 431.379653)">Model gateway</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; text-anchor: start; fill: #191919" x="874.89" y="430.0767" transform="rotate(-0 874.89 430.0767)">lib/models/gateway.ts  runModel()</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(487.492266 457.052869)">Before any spend: $4 per organisation per UTC day, then 100 calls per user per 10 min  ·  redact name and email</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(500.611219 470.024719)">Route to cheap or strong tier  ·  45 s timeout, 2 retries on 429, 5xx, network  ·  600 output tokens by default</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(552.442359 482.996569)">Every call logged to model_calls: tokens in, out and cached, cost, prompt id and version</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="180.18" y="431.436294" transform="rotate(-0 180.18 431.436294)">Scheduled sweep</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(99.89325 457.052869)">Vercel Schedules, every 15 min</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(92.627344 470.024719)">GET /api/ingest and /api/authoring</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(66.841266 482.996569)">Bearer CRON_SECRET; re-claims stalled jobs</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: end; fill: #666666" x="1106.46" y="598.727125" transform="rotate(-0 1106.46 598.727125)">3   EXTERNAL SERVICES</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #ffffff" x="141.12" y="635.182081" transform="rotate(-0 141.12 635.182081)">DATA</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="141.12" y="668.165094" transform="rotate(-0 141.12 668.165094)">Supabase</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(103.55325 690.265237)">@supabase/ssr</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(80.43525 702.178162)">@supabase/supabase-js</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(73.093172 746.814937)">Auth: email and password,</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(104.067703 759.786787)">cookie session</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(66.656813 772.758637)">Postgres: 21 tables, all under</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(95.894953 785.730487)">row-level security</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(79.434703 798.702337)">Storage bucket: sources</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(48.161344 811.674187)">Auth email by SMTP through Resend</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #ffffff" x="353.16" y="635.182081" transform="rotate(-0 353.16 635.182081)">SPEECH TO TEXT</text>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="353.16" y="668.165094" transform="rotate(-0 353.16 668.165094)">Transcription</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(295.365 690.265237)">POST /api/transcribe</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #191919" transform="translate(306.924 702.178162)">OpenAI audio API</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(276.926156 753.159019)">gpt-transcribe turns uploaded</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(303.250125 766.130869)">recordings into text</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(353.16 779.102719)"/>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(280.047516 792.074569)">Usage logged to model_calls</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(286.227281 805.330106)">alongside the model costs</text>
+   </g>
+   <g id="text_48">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #ffffff" x="777.24" y="635.182081" transform="rotate(-0 777.24 635.182081)">LANGUAGE MODELS</text>
+   </g>
+   <g id="text_49">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="777.24" y="668.165094" transform="rotate(-0 777.24 668.165094)">Model API</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; text-anchor: middle; fill: #191919" x="777.24" y="696.0882" transform="rotate(-0 777.24 696.0882)">OpenAI-compatible  POST {base}/chat/completions  ·  stream_options.include_usage</text>
+   </g>
+   <g id="text_51">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="576.36" y="734.141219" transform="rotate(-0 576.36 734.141219)">Cheap tier</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; text-anchor: middle; fill: #191919" x="576.36" y="753.8793" transform="rotate(-0 576.36 753.8793)">claude-haiku-5.5</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(499.560531 783.978562)">$0.10 in, $0.50 out per M tokens</text>
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(530.924953 795.933012)">cached input $0.01</text>
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(501.062328 807.887462)">Tutor default; light builder steps</text>
+   </g>
+   <g id="text_54">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="777.24" y="734.092391" transform="rotate(-0 777.24 734.092391)">Strong tier</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; text-anchor: middle; fill: #191919" x="777.24" y="753.8793" transform="rotate(-0 777.24 753.8793)">claude-sonnet-5.5</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(712.399094 783.978562)">$2 in, $10 out per M tokens</text>
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(731.804953 795.933012)">cached input $0.20</text>
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(700.475781 807.887462)">Course building; tutor escalation</text>
+   </g>
+   <g id="text_57">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: middle; fill: #191919" x="978.12" y="734.141219" transform="rotate(-0 978.12 734.141219)">Prefix cache</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; text-anchor: middle; fill: #191919" x="978.12" y="753.7203" transform="rotate(-0 978.12 753.7203)">usage.cached_tokens</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(907.119891 783.978562)">Per model, exact-prefix match</text>
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(915.224453 795.933012)">Append-only tutor prompt:</text>
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(892.986844 807.887462)">9% to 70% of input read from cache</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(152.28 558.483033)">User-scoped client: row-level</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(152.28 571.067362)">security applies. Service-role</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(152.28 583.651692)">client: server only</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; text-anchor: start; fill: #666666" x="364.32" y="571.067362" transform="rotate(-0 364.32 571.067362)">audio</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(788.4 549.806398)">Request: system prompt and messages</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans', Verdana, Geneva, sans-serif; fill: #666666" transform="translate(788.4 562.390727)">Response: text or SSE chunks, with token usage</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p23436f8f37">
+   <rect x="7.2" y="7.2" width="1116" height="842.688"/>
+  </clipPath>
+ </defs>
+</svg>
