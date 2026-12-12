@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="656" height="398" viewBox="0 0 656 398"
+     role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">A loop stops after its third line. How many summaries did the model compute?</title>
+  <desc id="figure-description">Each box is one of ten input lines. Ordinary execution requested three summaries on demand, used all three, and took a median of 1.45 seconds. Eager speculation launched ten calls early. The same three summaries were used and seven went unused. Its median runtime was 0.90 seconds. The times are from five matched repetitions per mode with one run at a time.</desc>
+  <defs>
+    <pattern id="unused-hatching" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f1f4f3"/>
+      <path d="M-2 2 L2 -2 M0 8 L8 0 M6 10 L10 6" fill="none" stroke="#b2c0bf" stroke-width="1.25"/>
+    </pattern>
+    <rect id="used" width="52" height="46" rx="5" fill="#006b67"/>
+    <rect id="skipped" width="52" height="46" rx="5" fill="#fff" stroke="#78878a" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect id="unused" width="52" height="46" rx="5" fill="url(#unused-hatching)" stroke="#526569" stroke-width="1.5"/>
+    <g id="first-three">
+      <use href="#used" x="26"/><use href="#used" x="86"/><use href="#used" x="146"/>
+      <g fill="#fff">
+        <text x="52" y="31">1</text><text x="112" y="31">2</text><text x="172" y="31">3</text>
+      </g>
+    </g>
+    <g id="last-seven-numbers">
+      <text x="244" y="31">4</text><text x="304" y="31">5</text><text x="364" y="31">6</text>
+      <text x="424" y="31">7</text><text x="484" y="31">8</text><text x="544" y="31">9</text><text x="604" y="31">10</text>
+    </g>
+  </defs>
+  <rect width="656" height="398" fill="#fff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#20313a">
+    <g font-size="29" font-weight="700">
+      <text x="26" y="38">Ordinary execution</text>
+      <text x="630" y="38" text-anchor="end">1.45 s</text>
+    </g>
+    <text x="26" y="69" font-size="21">Calls start as the loop reaches each line.</text>
+    <g transform="translate(0 90)" font-size="23" font-weight="650" text-anchor="middle">
+      <use href="#first-three"/>
+      <use href="#skipped" x="218"/><use href="#skipped" x="278"/><use href="#skipped" x="338"/>
+      <use href="#skipped" x="398"/><use href="#skipped" x="458"/><use href="#skipped" x="518"/><use href="#skipped" x="578"/>
+      <use href="#last-seven-numbers" fill="#526168"/>
+    </g>
+    <g font-size="20" font-weight="600">
+      <text x="26" y="164">3 answers used</text>
+      <text x="218" y="164">7 lines skipped</text>
+    </g>
+    <path d="M26 184H630" stroke="#cbd3d4" stroke-width="1.5"/>
+    <g font-size="29" font-weight="700">
+      <text x="26" y="222">Eager speculation</text>
+      <text x="630" y="222" text-anchor="end">0.90 s</text>
+    </g>
+    <text x="26" y="253" font-size="21">Calls can start while the main model is still writing.</text>
+    <g transform="translate(0 274)" font-size="23" font-weight="650" text-anchor="middle">
+      <use href="#first-three"/>
+      <use href="#unused" x="218"/><use href="#unused" x="278"/><use href="#unused" x="338"/>
+      <use href="#unused" x="398"/><use href="#unused" x="458"/><use href="#unused" x="518"/><use href="#unused" x="578"/>
+      <use href="#last-seven-numbers" style="paint-order:stroke fill;stroke:#f1f4f3;stroke-width:4;stroke-linejoin:round"/>
+    </g>
+    <g font-size="20" font-weight="600">
+      <text x="26" y="348">3 answers used</text>
+      <text x="218" y="348">7 answers went unused</text>
+    </g>
+    <text x="26" y="379" font-size="19" fill="#47585e">Median of five matched runs per mode, one run at a time.</text>
+  </g>
+</svg>
