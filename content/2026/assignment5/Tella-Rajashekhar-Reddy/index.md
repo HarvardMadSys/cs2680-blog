@@ -6,6 +6,8 @@ summary: "Across three assignments, my harness, not the model, limited my agent'
 tags: ["agent-design", "caching", "llm-serving", "benchmarking", "evaluation"]
 draft: false
 # cover: "cover.webp"   # optional: a figure to show on the listing
+cover: "figures/2-harness-vs-model-ceiling.svg"
+coverInBody: true
 ---
 
 In this post I share four lessons:

@@ -6,6 +6,8 @@ summary: "Across four assignments building coding agents and their inference sys
 tags: ["agent-design", "context-management", "observability", "inference-serving", "benchmarking"]
 draft: false
 toc: true
+cover: "local_vs_board.svg"
+coverInBody: true
 ---
 
 In the following, I describe some valuable lessons I learned while dealing with the assignments in CS2680:

@@ -22,6 +22,14 @@ highlights:
   - /2026/project/aisha-ahmed
   - /2026/project/advikarananthkumar
   - /2026/project/sebastianattlan
+  - /2026/assignment5/zoejingyiliu
+  - /2026/assignment5/jiayicoraguo
+  - /2026/assignment5/sijiazhao
+  - /2026/assignment5/Tella-Rajashekhar-Reddy
+  - /2026/assignment5/eliastrapp
+  - /2026/assignment5/felixwang
+  - /2026/assignment5/zhuohanwang
+  - /2026/assignment5/tianyu-wu
 ---
 
 Student blog posts on optimizing LLM agent systems.
