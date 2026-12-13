@@ -1,22 +1,35 @@
 {{/* One post in a list. `data-filter` is the haystack the filter box searches:
-     title, authors and tags, lowercased. */}}
+     title, authors and tags, lowercased.
+
+     Takes the page, or a dict of "page" and "quote". With "quote" true, a post
+     without a cover shows its summary in the cover's place, as a pull quote,
+     so it lines up with its neighbours in a grid of equal rows (the front
+     page's Highlight). */}}
+{{- $page := . -}}
+{{- $quote := false -}}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $quote = .quote }}{{ end -}}
+{{- with $page -}}
 {{- $authors := or .Params.authors slice -}}
 {{- $summary := or .Params.summary .Description (.Summary | plainify | chomp) -}}
 {{- $cover := partial "cover.html" (dict "page" . "width" "640x") -}}
-<a class="post-card{{ if .Draft }} is-draft{{ end }}{{ if $cover }} has-cover{{ end }}" href="{{ .RelPermalink }}"
+{{- $quoted := and $quote (not $cover) $summary -}}
+<a class="post-card{{ if .Draft }} is-draft{{ end }}{{ if or $cover $quoted }} has-cover{{ end }}" href="{{ .RelPermalink }}"
   data-filter="{{ lower (printf "%s %s %s" .Title (delimit $authors " ") (delimit (or .Params.tags slice) " ")) }}">
   {{- with $cover }}
   {{/* Decorative: the title and summary below already say what this is, so a
        screen reader gains nothing from a second description of it. */}}
   <span class="post-card-cover"><img src="{{ . }}" alt="" loading="lazy" decoding="async"></span>
-  {{- end }}
+  {{- else }}{{ if $quoted }}
+  <span class="post-card-cover post-card-quote"><span>{{ $summary | truncate 220 }}</span></span>
+  {{- end }}{{ end }}
   <span class="post-card-byline">
-    {{- with $authors }}{{ delimit . ", " }}{{ else }}{{ or $.Params.author "Unattributed" }}{{ end -}}
+    {{- with $authors }}{{ delimit . ", " }}{{ else }}{{ or $page.Params.author "Unattributed" }}{{ end -}}
     {{ if not .Date.IsZero }}<span class="post-card-date">{{ .Date.Format "Jan 2, 2006" }}</span>{{ end }}
     {{- if .Draft }}<span class="post-card-date">draft</span>{{ end }}
   </span>
   <span class="post-card-title">{{ .Title }}</span>
-  {{- with $summary }}
-  <span class="post-card-summary">{{ . | truncate 400 }}</span>
+  {{- if and $summary (not $quoted) }}
+  <span class="post-card-summary">{{ $summary | truncate 400 }}</span>
   {{- end }}
 </a>
+{{- end -}}

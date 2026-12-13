@@ -4,7 +4,7 @@
      a short card padded out with empty space as tall as the screenshot.
 
      Include it once, straight after the last .post-list on the page; it lays
-     out every one of them. It runs there rather than on DOMContentLoaded so
+     out every one of them except a .post-list.is-grid, which stays a grid. It runs there rather than on DOMContentLoaded so
      the cards are placed before the first paint.
 
      Placing in order, left column first on a tie, keeps the newest post top
@@ -25,7 +25,7 @@
 <script>
   (function () {
     if (!window.ResizeObserver || !window.MutationObserver) return;
-    Array.prototype.forEach.call(document.querySelectorAll('.post-list'), function (list) {
+    Array.prototype.forEach.call(document.querySelectorAll('.post-list:not(.is-grid)'), function (list) {
 
     var layout = function () {
       var style = getComputedStyle(list);
