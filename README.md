@@ -39,7 +39,7 @@ Open <http://localhost:1313>.
 | Template | Role |
 | --- | --- |
 | `baseof.html` | Wraps every page in the header and footer |
-| `home.html` | Front page: assignment tiles, highlighted posts, earlier offerings |
+| `home.html` | Front page: assignment tiles, highlighted posts (`highlights` in `content/_index.md`), earlier offerings |
 | `list.html` | Offering pages and assignment pages |
 | `single.html` | One post, and standalone pages such as the publishing guide |
 | `taxonomy.html`, `term.html` | Author and tag indexes |
