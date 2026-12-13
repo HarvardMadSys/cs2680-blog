@@ -43,24 +43,21 @@
 {{- end }}
 {{- $posts = first 12 (sort $posts "Date" "desc") }}
 {{- end }}
-{{- with $posts }}
-<div class="section{{ if $highlights }} highlight-section{{ end }}">
-  <h1>{{ if $highlights }}Highlight{{ else }}Latest posts{{ end }}</h1>
-  {{- if $highlights }}
-  <p class="section-lede">A selection of this term's posts, grouped by topic.</p>
-  {{/* One group per topic, in the order each topic first appears in the
-       list, each under a heading that links to the topic's own page. */}}
-  {{- $topics := slice }}
-  {{- $seen := slice }}
-  {{- range $highlights }}
-  {{- if not (in $seen .Parent.Path) }}
-  {{- $seen = $seen | append .Parent.Path }}
-  {{- $topics = $topics | append .Parent }}
-  {{- end }}
-  {{- end }}
-  {{- range $topics }}
-  {{- $topic := . }}
-  <h2 class="list-heading"><a href="{{ .RelPermalink }}">{{ or .Params.label .Title }}</a></h2>
+{{- if $highlights }}
+{{/* One section per topic, in the order each topic first appears in the
+     list, each headed by the topic's name and linking to its own page. */}}
+{{- $topics := slice }}
+{{- $seen := slice }}
+{{- range $highlights }}
+{{- if not (in $seen .Parent.Path) }}
+{{- $seen = $seen | append .Parent.Path }}
+{{- $topics = $topics | append .Parent }}
+{{- end }}
+{{- end }}
+{{- range $topics }}
+{{- $topic := . }}
+<div class="section highlight-section">
+  <h1><a href="{{ .RelPermalink }}">{{ or .Params.label .Title }} highlights</a></h1>
   {{/* A grid of equal rows rather than the cascade: nearly every highlight
        has a cover, and aligned rows read as a curated set. A post without a
        cover shows its summary as a pull quote in the cover's place. */}}
@@ -70,8 +67,12 @@
     {{- end }}{{ end }}
   </div>
   <p class="read-more"><a href="{{ .RelPermalink }}">Read more: all {{ len .RegularPages }} {{ or .Params.label .Title }} posts &rarr;</a></p>
-  {{- end }}
-  {{- else }}
+</div>
+{{- end }}
+{{- else }}
+{{- with $posts }}
+<div class="section">
+  <h1>Latest posts</h1>
   {{ partial "browse-links.html" . }}
   <div class="post-list" id="post-list">
     {{- range . }}
@@ -79,8 +80,8 @@
     {{- end }}
   </div>
   {{ partial "post-cascade.html" . }}
-  {{- end }}
 </div>
+{{- end }}
 {{- end }}
 
 {{- with $past }}

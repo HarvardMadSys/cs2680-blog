@@ -491,31 +491,21 @@ body {
     margin: var(--s2) 0 0;
 }
 
-/* The home page's Highlight block. A rule above it sets it apart from the
-   Topics tiles, and its posts are grouped under one heading per topic. */
+/* The home page's highlight sections, one per topic. A rule above each sets
+   it apart from the Topics tiles and from the topic before it. */
 .highlight-section {
     margin-top: var(--s7);
     padding-top: var(--s6);
     border-top: 1px solid var(--border-soft);
 }
 
-.highlight-section .list-heading {
-    margin-top: var(--s6);
-}
-
-.highlight-section .list-heading a {
+.highlight-section h1 a {
     color: inherit;
     text-decoration: none;
 }
 
-.highlight-section .list-heading a:hover {
+.highlight-section h1 a:hover {
     color: var(--crimson);
-}
-
-.section-lede {
-    font-size: 16px;
-    color: var(--ink-3);
-    margin: var(--s2) 0 0;
 }
 
 /* The highlights sit in a grid of equal rows rather than the cascade, so a

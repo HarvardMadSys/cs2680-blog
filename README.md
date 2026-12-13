@@ -40,7 +40,7 @@ Open <http://localhost:1313>.
 | --- | --- |
 | `baseof.html` | Wraps every page in the header and footer |
 | `home.html` | Front page: assignment tiles, highlighted posts (`highlights` in `content/_index.md`), earlier offerings |
-| `list.html` | Offering pages and assignment pages |
+| `list.html` | Offering pages and assignment pages; newest first, or in the section's `order` |
 | `single.html` | One post, and standalone pages such as the publishing guide |
 | `taxonomy.html`, `term.html` | Author and tag indexes |
 | `_partials/site-header.html` | Brand and three-item menu; the mark is inline SVG |
@@ -153,8 +153,12 @@ rendered from `favicon.svg` at 512px and downsampled. Regenerate them if it chan
   on one page. `_partials/post-filter.html` emits every card into a JSON island and swaps in
   matches. At eighty posts the island is about 7 KB gzipped. `static/_redirects` sends the
   old `/page/N/` URLs to the list they were part of.
-- **The home page's Highlight section** lists `highlights` from `content/_index.md`,
-  grouped under a heading per topic, in the order each topic first appears in the list.
+- **The home page's highlight sections** list `highlights` from `content/_index.md`: one
+  section per topic, in the order each topic first appears in the list.
+- **An assignment page lists its posts newest first**, unless its `_index.md` sets `order`:
+  post paths in the order to show them. Posts it leaves out follow, newest first, and a path
+  that names no published post, such as a draft, is skipped. Assignment 5 uses it to rank
+  its posts by quality.
 - **Adding an assignment** means adding a section under the year with an `assignment` param
   in its `_index.md`, plus an archetype of the same name. The home page and offering page
   pick it up automatically; the tile row reflows.
