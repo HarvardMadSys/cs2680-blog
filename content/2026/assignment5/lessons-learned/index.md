@@ -105,7 +105,7 @@ What worked was a signal from outside the model: grader or test feedback ([Denny
 - Output lost on the way to the grader: plain `git diff` dropped deleted files ([Ebenezer Tseh](/2026/assignment5/ebenezer-tseh/), [Ibrahim Khaliliya](/2026/assignment5/ibrahimkhaliliya/)).
 - The task never reached the model: [Aisha Ahmed](/2026/assignment5/aishaahmed/)'s first A5 upload scored 3/89 because prompts had "(none)" blocks; fixed, 34/89.
 - Wrong facts about the environment: [Eric Sun](/2026/assignment5/ericsun/)'s network check wrongly reported no internet in 20 of 89 tasks.
-- Settings inherited from the last assignment: dollar caps from A3 stopped 15 of 25 A4 tasks early for [Sijia Zhao](/2026/assignment5/sijiazhao/); [Avon Yang](/2026/assignment5/avonyang/)'s $8 cap ended the baseline run at 38.8 of 240 minutes; [Holden Schermer](/2026/assignment5/holden-schermer/)'s eight-cent budget gave 0/8 on a self-served model that cost nothing.
+- Settings inherited from the last assignment: dollar caps from A3 stopped 15 of 25 A4 tasks early for [Sijia Zhao](/2026/assignment5/sijiazhao/); [Avon Yang](/2026/assignment5/avonyang/)'s <span>$8</span> cap ended the baseline run at 38.8 of 240 minutes; [Holden Schermer](/2026/assignment5/holden-schermer/)'s eight-cent budget gave 0/8 on a self-served model that cost nothing.
 - Replies cut off mid-reasoning were read as the end of the run ([Holden Schermer](/2026/assignment5/holden-schermer/): cutoffs in 22 of 66 traces).
 
 ## Serving: memory, not compute, set the limit
@@ -175,9 +175,9 @@ On one GPU with a time limit, a stronger dense model could lose to a faster one.
 
 **Thinking competes with turns.** [Advikar Ananthkumar](/2026/assignment5/advikarananthkumar/): "thinking tokens directly compete with the number of turns an agent can take." [Xiangcheng Zhang](/2026/assignment5/xiangchengzhang/)'s timed-out tasks wrote 2.6 times as many tokens per turn as the rest. [Sebastian Attlan](/2026/assignment5/sebastianattlan/) turned reasoning off in A3 and solved more, faster: "Tokens are free, but time isn't."
 
-**Use the expensive model selectively, if at all.** In the A3 API assignment, the Expert model took most of the spend: 87.8% for [Ebenezer Tseh](/2026/assignment5/ebenezer-tseh/), 94% in [Plumbing, Memory, and the Clock](/2026/assignment5/plumbing-memory-clock/). [Gil Harari](/2026/assignment5/gilharari/) solved more with Expert only as a rescue (4 calls, $0.28) than everywhere (116 calls, $7.13). Expert review cost [William Wu](/2026/assignment5/willyamwu/) $2.63–$3.38 per run for the same 11/26 as $1.75 without it.
+**Use the expensive model selectively, if at all.** In the A3 API assignment, the Expert model took most of the spend: 87.8% for [Ebenezer Tseh](/2026/assignment5/ebenezer-tseh/), 94% in [Plumbing, Memory, and the Clock](/2026/assignment5/plumbing-memory-clock/). [Gil Harari](/2026/assignment5/gilharari/) solved more with Expert only as a rescue (4 calls, <span>$0.28</span>) than everywhere (116 calls, <span>$7.13</span>). Expert review cost [William Wu](/2026/assignment5/willyamwu/) <span>$2.63</span>–<span>$3.38</span> per run for the same 11/26 as <span>$1.75</span> without it.
 
-**Keep the conversation append-only.** Rewriting earlier messages invalidated cached prefixes; fixing it cut [Lynnix Zou](/2026/assignment5/lynnixzou/)'s cost per solve from $0.33 to $0.23 while solves rose. [Kojo Acheampong](/2026/assignment5/kojoacheampong/) had 98.7% of tokens cached and an 86% cost reduction.
+**Keep the conversation append-only.** Rewriting earlier messages invalidated cached prefixes; fixing it cut [Lynnix Zou](/2026/assignment5/lynnixzou/)'s cost per solve from <span>$0.33</span> to <span>$0.23</span> while solves rose. [Kojo Acheampong](/2026/assignment5/kojoacheampong/) had 98.7% of tokens cached and an 86% cost reduction.
 
 ## Working with coding agents
 
