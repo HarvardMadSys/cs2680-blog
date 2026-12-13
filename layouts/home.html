@@ -57,7 +57,7 @@
 {{- range $topics }}
 {{- $topic := . }}
 <div class="section highlight-section">
-  <h1><a href="{{ .RelPermalink }}">{{ or .Params.label .Title }} highlights</a></h1>
+  <h1><a href="{{ .RelPermalink }}">{{ or .Params.label .Title }}</a></h1>
   {{/* A grid of equal rows rather than the cascade: nearly every highlight
        has a cover, and aligned rows read as a curated set. A post without a
        cover shows its summary as a pull quote in the cover's place. */}}
