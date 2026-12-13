@@ -4,7 +4,7 @@ date: 2026-12-13
 authors: ["cs2680-staff"]
 summary: "A summary of the 63 Assignment 5 posts. The system around the model decided scores more than the model or the prompt: measure noise first, size concurrency to the KV cache, give the agent facts and hard checks, and stop doomed work early."
 tags: ["agent-design", "evaluation", "serving", "caching", "testing"]
-draft: false
+draft: true
 toc: true
 ---
 
@@ -193,7 +193,7 @@ Most students built and ran their experiments through Claude Code, often with su
 
 **Long-running loops need alarms.** [Linus Habetha](/2026/assignment5/linushabetha/)'s tunnel was down for 119 hours without notice, a chat "auto-approve" left [Jiayi Cora Guo](/2026/assignment5/jiayicoraguo/)'s run idle for 8.5 hours, and a sleeping laptop cost [Advikar Ananthkumar](/2026/assignment5/advikarananthkumar/) the last two A5 gradings.
 
-## Advice for next year's students
+## Advice for anyone working on agents
 
 Asked what they would do differently, students converged on a short list. Most items are about measuring before building.
 
