@@ -6,6 +6,9 @@ summary: "A summary of the 63 Assignment 5 posts. The system around the model de
 tags: ["agent-design", "evaluation", "serving", "caching", "testing"]
 draft: false
 toc: true
+cover: "cover.webp"
+coverAlt: "Sixty-three small post cards, threaded into a notebook that shows cache hit rates rising and six icons for the lessons: noise, testing the tests, GPU memory, speed versus time, a simple checked loop, and a compass."
+coverCaption: "Sixty-three posts, six lessons. Illustration drawn for this post."
 ---
 
 ## Overview
