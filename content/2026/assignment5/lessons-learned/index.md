@@ -4,7 +4,7 @@ date: 2026-12-13
 authors: ["cs2680-staff"]
 summary: "A summary of the 63 Assignment 5 posts. The system around the model decided scores more than the model or the prompt: measure noise first, size concurrency to the KV cache, give the agent facts and hard checks, and stop doomed work early."
 tags: ["agent-design", "evaluation", "serving", "caching", "testing"]
-draft: true
+draft: false
 toc: true
 ---
 
