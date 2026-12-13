@@ -6,6 +6,7 @@ title: "CS2680 Student Blog"
 # The final projects are ordered by a review score (question, artifact,
 # evidence, figures, honesty, writing), highest first.
 highlights:
+  - /2026/assignment5/lessons-learned
   - /2026/assignment5/zoejingyiliu
   - /2026/assignment5/jiayicoraguo
   - /2026/assignment5/sijiazhao
