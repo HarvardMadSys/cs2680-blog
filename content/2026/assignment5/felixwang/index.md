@@ -5,6 +5,8 @@ authors: ["Felix Wang"]
 summary: "For each assignment, I always let my Claude Code make the simplest version that is runnable, then iterate from it to reach higher goals. From those processes, here are the most important 4 lessons I took."
 tags: ["agent-design", "human-in-the-loop", "evaluation", "serving", "reasoning"]
 draft: false
+cover: "fig1_workflow.svg"
+coverInBody: true
 ---
 
 This title summarizes the regular process I used across all my assignments this semester, except A1, which was basically one-shot prompted. For each assignment, I always let my Claude Code make the simplest version that is runnable, then iterate from it to reach higher goals. From those processes, here are the most important 4 lessons I took.

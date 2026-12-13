@@ -7,6 +7,8 @@ tags: ["agents", "agentic-systems", "optimization"]
 draft: false
 toc: true
 # cover: "cover.webp"   # optional: a figure to show on the listing
+cover: "fig2_evaluation_simple.svg"
+coverInBody: true
 ---
 
 ## Introduction: From Building an Agent to Optimizing a System
