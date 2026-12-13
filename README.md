@@ -153,8 +153,8 @@ rendered from `favicon.svg` at 512px and downsampled. Regenerate them if it chan
   on one page. `_partials/post-filter.html` emits every card into a JSON island and swaps in
   matches. At eighty posts the island is about 7 KB gzipped. `static/_redirects` sends the
   old `/page/N/` URLs to the list they were part of.
-- **The home page's Highlight section** lists `highlights` from `content/_index.md`,
-  grouped under a heading per topic, in the order each topic first appears in the list.
+- **The home page's highlight sections** list `highlights` from `content/_index.md`: one
+  section per topic, in the order each topic first appears in the list.
 - **An assignment page lists its posts newest first**, unless its `_index.md` sets `order`:
   post paths in the order to show them. Posts it leaves out follow, newest first, and a path
   that names no published post, such as a draft, is skipped. Assignment 5 uses it to rank

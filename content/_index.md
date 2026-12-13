@@ -1,8 +1,8 @@
 ---
 title: "CS2680 Student Blog"
-# The posts the front page's Highlight section shows, in this order. They
-# are grouped by topic, and the topics appear in the order of their first
-# post here. Each is a page path; a path that names no page fails the build.
+# The posts the front page highlights, in this order. Each topic gets its
+# own section, and the sections appear in the order of their first post
+# here. Each is a page path; a path that names no page fails the build.
 # The final projects are ordered by a review score (question, artifact,
 # evidence, figures, honesty, writing), highest first.
 highlights:
@@ -29,6 +29,10 @@ highlights:
   - /2026/project/lixuanwei
   - /2026/project/gilharari
   - /2026/project/nathanalam
+  - /2026/assignment1/agentic-coding-lessons
+  - /2026/assignment1/top-designs
+  - /2026/assignment1/raulromero
+  - /2026/assignment1/why-bash
 ---
 
 Student blog posts on optimizing LLM agent systems.
