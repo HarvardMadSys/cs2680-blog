@@ -7,6 +7,8 @@ tags: ["agents", "evaluation", "terminal-bench"]
 toc: true
 mermaid: true
 draft: false
+cover: "fig_pareto.svg"
+coverInBody: true
 ---
 
 

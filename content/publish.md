@@ -76,6 +76,7 @@ draft: true
 | `cover` | no | A file in your post folder, e.g. `"cover.webp"`. Shown at the top of your post, as the thumbnail on the assignment page, and as the preview when someone shares the link. |
 | `coverAlt` | no | Alt text for the cover, for screen readers. |
 | `coverCaption` | no | A caption under the cover on the post page. |
+| `coverInBody` | no | `true` when the cover is also a figure in your post, so it is not shown twice. |
 | `toc` | no | `true` adds a contents list at the top. Worth it if it has more than five sections. |
 | `mermaid` | no | `true` enables Mermaid diagrams in ` ```mermaid ` blocks. |
 
@@ -84,13 +85,15 @@ an Assignment 1 showcase it should be a screenshot of your interface — that is
 way to tell a reader what your app looks like before they click.
 
 Hand it a full-size screenshot; it is resized for you. It appears in two places and is
-treated differently in each: whole at the top of your post, and cropped to 16:9 for the
-thumbnail on the assignment page. Anything roughly landscape survives that crop; a tall
-portrait screenshot will lose its top and bottom, so if you have one, put it in the body of
-your post instead and leave `cover` out.
+treated differently in each: whole at the top of your post, and fitted inside a 16:9 box
+for the thumbnail on the assignment page. Anything roughly landscape fills that box; a tall
+portrait screenshot shows up small, so if you have one, put it in the body of your post
+instead and leave `cover` out.
 
 Because the cover already appears at the top of your post, do not also embed it in the
-first paragraph — it would show twice.
+first paragraph — it would show twice. If your cover is a figure that belongs further down
+in the post, add `coverInBody: true`: the listing and link previews use it, and the top of
+your post leaves it out.
 
 ## 4. Write the post
 

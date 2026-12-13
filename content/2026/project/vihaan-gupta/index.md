@@ -6,6 +6,8 @@ summary: "With the increase in the use of AI agents for complex long-horizon tas
 tags: ["AI Agents", "Agent Debugging", "Observability", "LLM Systems", "Artifact Provenance", "Agent Steering"]
 draft: false
 # cover: "cover.webp"
+cover: "Dashboard.png"
+coverInBody: true
 ---
 
 ## Introduction

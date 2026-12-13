@@ -78,7 +78,9 @@ screenshots. SVG files and absolute `http(s)` URLs pass through unprocessed. A p
 cover gets `twitter:card: summary_large_image`; one without gets `summary` and no
 `og:image`.
 
-The card crops the cover to 16:9; the post page shows it whole.
+The card fits the cover inside a 16:9 box without cropping it; the post page shows it
+whole at the top, unless `coverInBody: true` says the cover is already a figure in the
+post. Listings run three columns wide above 1100px, two down to 861px, then one.
 
 ## Styling
 

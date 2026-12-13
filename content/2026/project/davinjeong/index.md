@@ -5,6 +5,8 @@ authors: ["Davin Jeong"]
 summary: "Steer adds a chat box to YouTube Music, run by a small open model in a purpose-built harness. In 14 simulated listening sessions, 64% of the songs Steer played while it could change the queue matched the request, against 24% with the like and dislike buttons and 29% with Claude Opus 5.5 limited to removing songs."
 tags: ["agent-harness", "tool-use", "evaluation"]
 draft: false
+cover: "steer_app.webp"
+coverInBody: true
 ---
 
 Say you are listening to the Beatles on YouTube Music and want more of their songs. The radio plays a different band, so you skip; it plays another, so you skip again. The app gives you a like, a dislike and a skip, but no way to say "more early Beatles." In my tests of requests for more songs by one artist, a simulated user who liked and disliked its way through each session heard that artist in only about one song in seven.

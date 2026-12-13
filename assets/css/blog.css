@@ -511,6 +511,15 @@ body {
     gap: var(--s4);
 }
 
+/* Three columns where a card is still wide enough for a readable cover and
+   summary: about 370px at the widest container. Two columns left a listing
+   of twenty cards running ten deep. */
+@media (min-width: 1100px) {
+    .post-list {
+        --columns: 3;
+    }
+}
+
 @media (max-width: 860px) {
     .post-list {
         --columns: 1;
@@ -560,8 +569,10 @@ body {
    label -- and applying them here made the author read as a category the card
    had been filed under rather than as who wrote it. */
 /* An optional `cover` in the front matter -- a screenshot for an Assignment 1
-   showcase, usually. It bleeds to the card's inner edges and is clipped to a
-   fixed 16:9 box, so a tall screenshot cannot run a card down half the list.
+   showcase, or a figure from the post. It bleeds to the card's inner edges and
+   sits in a fixed 16:9 box, so a tall screenshot cannot run a card down half
+   the list. It is fitted inside the box rather than cropped to fill it: most
+   covers are diagrams and charts, and a crop cut off their labels and axes.
    The box also gives the card its height before the image loads, which the
    cascade relies on to place the cards below it. Cards without one simply
    start at the byline. */
@@ -575,7 +586,10 @@ body {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    object-fit: cover;
+    object-fit: contain;
+    /* Keeps a figure's edges off the card's edges; the box stays 16:9. */
+    box-sizing: border-box;
+    padding: 6px;
     /* A screenshot is mostly flat colour, so its top edge can vanish into the
        card. The hairline keeps the two apart without drawing a box. */
     border-bottom: 1px solid var(--border-soft);

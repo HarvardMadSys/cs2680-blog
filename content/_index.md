@@ -1,8 +1,7 @@
 ---
 title: "CS2680 Student Blog"
-# The posts the front page's Highlight section shows, in this order: those
-# with a cover image first, then the rest. Each is a page path; a path that
-# names no page fails the build.
+# The posts the front page's Highlight section shows, in this order. Each is
+# a page path; a path that names no page fails the build.
 highlights:
   - /2026/project/alexanderaghili
   - /2026/project/yidebian

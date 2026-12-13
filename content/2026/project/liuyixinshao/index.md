@@ -6,6 +6,8 @@ summary: "I designed an agent harness using Claude Sonnet 5.5 for the Sales and 
 tags: ["agent-harness", "agent-design", "evaluation", "benchmarking", "reasoning"]
 draft: false
 toc: true
+cover: "harness-architecture.svg"
+coverInBody: true
 ---
 
 My final project focused on Go-to-Market (GTM) tasks in AutomationBench. I designed an agent harness using Claude Sonnet 5.5 for the Sales and Marketing tasks and compared it with AutomationBench's own runner and Claude Code.

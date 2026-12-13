@@ -6,6 +6,8 @@ summary: "Code is now written faster than people can read it, so I built FlowMap
 tags: ["evaluation", "agent-design", "benchmarking", "code-understanding"]
 toc: false
 draft: false
+cover: "fig-pr15.svg"
+coverInBody: true
 ---
 
 Code is now written faster than people can read it. Coding agents open pull requests in minutes, and

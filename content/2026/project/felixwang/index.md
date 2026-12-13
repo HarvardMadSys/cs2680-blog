@@ -6,6 +6,8 @@ summary: "I put two decision models, Jev and OpenAI Decisions, at two points in 
 tags: ["agent-harness", "verification", "evaluation", "reasoning"]
 draft: false
 toc: true
+cover: "fig_design.svg"
+coverInBody: true
 ---
 
 Coding agents make two calls on their own all the time: how hard to think before each step, and when they're done.
