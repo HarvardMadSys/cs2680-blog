@@ -190,9 +190,14 @@ Across all 10 scenarios at $T_t \le 1$ and with 2 to 5 draft tokens, speculative
 - **The tail is excluded from the entropy plot.** Tokens above 4 bits (0.7% of tokens) are left
   out of section 4.
 
-## Proposal goal
+## Proposal goal and what changed
 
-The project reached the 100% goal in my proposal.
+The project reached the 125% goal in my proposal.
+
+The proposal set out to study how a mixture-of-experts (MoE) model affects speculative decoding.
+I did not study the effect of activated parameters, because it is hard to measure in isolation.
+Instead I measured the factors that more directly decide acceptance: the entropy of each
+scenario, the draft length $k$, and the sampling temperature and verification method.
 
 ## Poster and links
 
