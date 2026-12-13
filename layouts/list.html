@@ -24,9 +24,8 @@
   {{- if $isYear }}<h2 class="list-heading">All posts</h2>{{ end }}
   {{ partial "browse-links.html" . }}
   {{ partial "post-filter.html" (dict "noun" "posts" "pages" $posts) }}
-  {{- $paginator := .Paginate $posts }}
   <div class="post-list" id="post-list">
-    {{- range $paginator.Pages }}
+    {{- range $posts }}
     {{ partial "post-card.html" . }}
     {{- end }}
   </div>
@@ -34,7 +33,6 @@
   <div class="empty-state" id="post-filter-empty" hidden>
     <p>No post matches that filter.</p>
   </div>
-  {{ partial "pager.html" . }}
   {{- else }}
   <div class="empty-state">
     <p><strong>No posts yet.</strong></p>

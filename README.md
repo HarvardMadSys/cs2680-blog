@@ -21,7 +21,7 @@ Open <http://localhost:1313>.
 
 | Path | Contents |
 | --- | --- |
-| `hugo.toml` | Configuration: params, menu, taxonomies, pagination |
+| `hugo.toml` | Configuration: params, menu, taxonomies |
 | `content/2026/` | One offering. `_index.md` is its landing page |
 | `content/2026/assignment{1,3,5}/` | Posts, one folder per student |
 | `content/publish.md` | The publishing guide |
@@ -47,7 +47,6 @@ Open <http://localhost:1313>.
 | `_partials/post-card.html` | One post in a list |
 | `_partials/post-filter.html` | Filter box and its search index |
 | `_partials/post-cascade.html` | Lays a post list out as a cascade: each card at its own height, in the shortest column |
-| `_partials/pager.html` | Pagination row |
 | `_partials/cover.html` | Resolves a post's `cover:` field to a URL |
 | `_partials/assignment-tiles.html` | Tile row, shared by the home and offering pages |
 | `_partials/offerings.html`, `_partials/browse-links.html` | Shared page fragments |
@@ -101,7 +100,7 @@ curl -sL https://cs2680.com/css/main.css -o assets/css/course.css
 It is vendored rather than linked cross-origin so the site builds offline and so a change
 to the course site cannot restyle the blog mid-semester.
 
-`blog.css` holds assignment tiles, post cards, the filter, bylines, tag pills, the pager
+`blog.css` holds assignment tiles, post cards, the filter, bylines, tag pills
 and the author index. Its colours are all tokens defined in `course.css`. It also overrides
 `course.css` where the blog needs different behaviour — for example `.instructor-note >
 summary`, which the course site sets in uppercase and the `collapse` shortcode needs in
@@ -150,9 +149,12 @@ rendered from `favicon.svg` at 512px and downsampled. Regenerate them if it chan
   amber stripe.
 - **Posts are filed by year.** `content/2026/assignment5/jdoe/index.md` publishes at
   `/2026/assignment5/jdoe/`. Adding a later year does not move existing URLs.
-- **Lists paginate at 20; the filter does not.** `_partials/post-filter.html` emits every
-  card into a JSON island and swaps in matches, so the filter searches the whole collection
-  rather than the current page. At eighty posts the island is about 7 KB gzipped.
+- **Lists are not paginated.** A topic, offering, author or tag page shows all of its posts
+  on one page. `_partials/post-filter.html` emits every card into a JSON island and swaps in
+  matches. At eighty posts the island is about 7 KB gzipped. `static/_redirects` sends the
+  old `/page/N/` URLs to the list they were part of.
+- **The home page's Highlight section** lists `highlights` from `content/_index.md`,
+  grouped under a heading per topic, in the order each topic first appears in the list.
 - **Adding an assignment** means adding a section under the year with an `assignment` param
   in its `_index.md`, plus an archetype of the same name. The home page and offering page
   pick it up automatically; the tile row reflows.

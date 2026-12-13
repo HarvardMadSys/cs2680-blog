@@ -43,14 +43,36 @@
 {{- $posts = first 12 (sort $posts "Date" "desc") }}
 {{- end }}
 {{- with $posts }}
-<div class="section">
+<div class="section{{ if $highlights }} highlight-section{{ end }}">
   <h1>{{ if $highlights }}Highlight{{ else }}Latest posts{{ end }}</h1>
   {{ partial "browse-links.html" . }}
+  {{- if $highlights }}
+  {{/* One group per topic, in the order each topic first appears in the
+       list, each under a heading that links to the topic's own page. */}}
+  {{- $topics := slice }}
+  {{- $seen := slice }}
+  {{- range $highlights }}
+  {{- if not (in $seen .Parent.Path) }}
+  {{- $seen = $seen | append .Parent.Path }}
+  {{- $topics = $topics | append .Parent }}
+  {{- end }}
+  {{- end }}
+  {{- range $topics }}
+  {{- $topic := . }}
+  <h2 class="list-heading"><a href="{{ .RelPermalink }}">{{ or .Params.label .Title }}</a></h2>
+  <div class="post-list">
+    {{- range $highlights }}{{ if eq .Parent.Path $topic.Path }}
+    {{ partial "post-card.html" . }}
+    {{- end }}{{ end }}
+  </div>
+  {{- end }}
+  {{- else }}
   <div class="post-list" id="post-list">
     {{- range . }}
     {{ partial "post-card.html" . }}
     {{- end }}
   </div>
+  {{- end }}
   {{ partial "post-cascade.html" . }}
 </div>
 {{- end }}

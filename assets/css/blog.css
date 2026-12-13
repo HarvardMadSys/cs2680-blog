@@ -491,6 +491,27 @@ body {
     margin: var(--s2) 0 0;
 }
 
+/* The home page's Highlight block. A rule above it sets it apart from the
+   Topics tiles, and its posts are grouped under one heading per topic. */
+.highlight-section {
+    margin-top: var(--s7);
+    padding-top: var(--s6);
+    border-top: 1px solid var(--border-soft);
+}
+
+.highlight-section .list-heading {
+    margin-top: var(--s6);
+}
+
+.highlight-section .list-heading a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.highlight-section .list-heading a:hover {
+    color: var(--crimson);
+}
+
 /* ------------------------------------------------------------
    Post list
    Eighty posts to an assignment, so a card is compact: one line
@@ -709,89 +730,6 @@ body {
 
 .empty-state p:last-child {
     margin-bottom: 0;
-}
-
-/* ------------------------------------------------------------
-   Pager
-   Twenty posts to a page. The row is centred under the list and
-   reads as one object: arrows at the ends, the window of page
-   numbers between them, and the position spelled out underneath
-   for anyone who would rather read it than count.
-   ------------------------------------------------------------ */
-
-.pager {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--s2);
-    margin-top: var(--s6);
-    padding-top: var(--s5);
-    border-top: 1px solid var(--border-soft);
-}
-
-.pager-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: var(--s1);
-}
-
-.pager-num,
-.pager-step {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 36px;
-    height: 36px;
-    padding: 0 10px;
-    border: 1px solid var(--border-soft);
-    border-radius: var(--r-sm);
-    font-size: 15px;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-2);
-    text-decoration: none;
-    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-}
-
-a.pager-num:hover,
-a.pager-step:hover {
-    color: var(--crimson);
-    background-color: var(--crimson-050);
-    border-color: var(--crimson-200);
-    text-decoration: none;
-}
-
-.pager-num.is-current {
-    font-weight: 700;
-    color: var(--on-crimson);
-    background-color: var(--crimson);
-    border-color: var(--crimson);
-}
-
-/* The arrow at the end of the run stays in place rather than disappearing,
-   so the row does not shift sideways as you page through it. */
-.pager-step.is-off {
-    color: var(--ink-4);
-    opacity: 0.45;
-}
-
-.pager-gap {
-    padding: 0 2px;
-    color: var(--ink-4);
-}
-
-.pager-status {
-    font-size: 13px;
-    color: var(--ink-3);
-    font-variant-numeric: tabular-nums;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .pager-num,
-    .pager-step {
-        transition: none;
-    }
 }
 
 /* ------------------------------------------------------------
