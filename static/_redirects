@@ -8,8 +8,14 @@
 /assignment5/*   /2026/assignment5/:splat   301
 #
 # Lists stopped paginating on 2026-12-13: every topic shows all of its posts on
-# one page. These send the old page URLs to the list they were part of.
+# one page. These send the old page URLs to the list they were part of. Pages
+# matches a rule's trailing slash exactly, and Hugo's page links ended in one,
+# so each rule comes in both forms.
 /2026/page/:n               /2026/              301
+/2026/page/:n/              /2026/              301
 /2026/:topic/page/:n        /2026/:topic/       301
+/2026/:topic/page/:n/       /2026/:topic/       301
 /authors/:name/page/:n      /authors/:name/     301
+/authors/:name/page/:n/     /authors/:name/     301
 /tags/:name/page/:n         /tags/:name/        301
+/tags/:name/page/:n/        /tags/:name/        301
