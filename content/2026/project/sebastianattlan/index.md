@@ -6,6 +6,8 @@ summary: "I tested whether a coding-agent guard that gates only the actions it c
 tags: ["agent-design", "evaluation", "tool-use", "safety"]
 draft: false
 toc: true
+cover: "fig0_architecture.svg"
+coverInBody: true
 ---
 
 Coding agents now run shell commands on our laptops, and the standard safety layer is a second model that looks at every command before it runs and blocks the suspicious ones. My project asked a simple question about that design: since most of what an agent does on a machine can be undone, why check it in advance at all? Maybe you only need to stop the few actions that can't be taken back, like a push or an upload, and clean up everything else afterwards.

@@ -6,6 +6,8 @@ summary: "On fixed transcripts, 4-bit quantization of Qwen3-8B leaves its solve 
 tags: ["quantization", "agent-harness", "evaluation", "kv-cache"]
 toc: true
 draft: false
+cover: "capability.webp"
+coverInBody: true
 ---
 
 This project examines the impact of compression (quantization) on the verification / "done" gate in an agent harness. The main takeaways are that 4-bit quantization of Qwen3-8B leaves its task solve rate unchanged but, on fixed transcripts, makes the agent report false "done" more often. In the live loop the effect only shows up for the 14B model. The model is still aware that the test fails but stops checking as the result goes further back in context. Forcing the harness to re-run tests, state results, and repeat the gate conditions recover false reports.

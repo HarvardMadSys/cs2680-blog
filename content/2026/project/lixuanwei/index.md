@@ -6,6 +6,8 @@ summary: "OmniRAG stores each file by its structure, answers with SQL and search
 tags: ["rag", "agents", "evaluation", "cost"]
 draft: false
 toc: true
+cover: "fig03-pipeline.webp"
+coverInBody: true
 ---
 
 ## Background
