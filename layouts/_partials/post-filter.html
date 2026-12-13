@@ -1,13 +1,11 @@
-{{/* Filter for a long list of posts. Takes a dict: `pages`, the whole
-     collection the list is paginated from, and `noun` for the count.
+{{/* Filter for a long list of posts. Takes a dict: `pages`, the posts the
+     list below shows, and `noun` for the count.
 
-     The list below this box shows one page of twenty. The filter searches all
-     of them, which is the point of it -- a filter that only searched the
-     twenty in front of you would tell a student their classmate's post does
-     not exist. So every post's card is rendered once here into a JSON island
-     and the matches are swapped into the list when a query is typed. The
-     cards come from post-card.html, the same partial the page itself uses, so
-     a filtered card cannot drift from an unfiltered one.
+     Every post's card is rendered once here into a JSON island and the
+     matches are swapped into the list when a query is typed. The cards come
+     from post-card.html, the same partial the page itself uses, so a filtered
+     card cannot drift from an unfiltered one. Lists are not paginated: a
+     topic shows all of its posts on one page.
 
      At eighty posts the island is about 7 KB gzipped, which is cheaper than
      the figures in any one post. The box stays hidden without JS, because
@@ -38,7 +36,6 @@
     var count = document.getElementById('post-filter-count');
     var list = document.getElementById('post-list');
     var empty = document.getElementById('post-filter-empty');
-    var pager = document.getElementById('post-pager');
     var raw = document.getElementById('post-filter-index');
     if (!box || !input || !list || !raw) return;
 
@@ -53,12 +50,11 @@
     box.classList.add('is-ready');
 
     var noun = {{ $noun }};
-    // The server-rendered page of results, to put back when the box is cleared.
+    // The server-rendered list, to put back when the box is cleared.
     var pageHTML = list.innerHTML;
 
     var show = function (html, shown, filtering) {
       list.innerHTML = html;
-      if (pager) pager.hidden = filtering;
       count.textContent = filtering
         ? shown + ' of ' + index.length + ' ' + noun
         : index.length + ' ' + noun;

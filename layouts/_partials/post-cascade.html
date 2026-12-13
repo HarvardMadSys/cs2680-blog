@@ -3,8 +3,9 @@
      with a cover screenshot stretched the card beside it to match, which left
      a short card padded out with empty space as tall as the screenshot.
 
-     Include it straight after the #post-list element. It runs there rather
-     than on DOMContentLoaded so the cards are placed before the first paint.
+     Include it once, straight after the last .post-list on the page; it lays
+     out every one of them. It runs there rather than on DOMContentLoaded so
+     the cards are placed before the first paint.
 
      Placing in order, left column first on a tie, keeps the newest post top
      left and reading order roughly across then down. The DOM order is left
@@ -23,8 +24,8 @@
      Firefox ship it, this script can go in favour of one line in blog.css. */}}
 <script>
   (function () {
-    var list = document.getElementById('post-list');
-    if (!list || !window.ResizeObserver || !window.MutationObserver) return;
+    if (!window.ResizeObserver || !window.MutationObserver) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.post-list'), function (list) {
 
     var layout = function () {
       var style = getComputedStyle(list);
@@ -81,5 +82,6 @@
 
     watch();
     layout();
+    });
   })();
 </script>
