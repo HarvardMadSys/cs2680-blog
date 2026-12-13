@@ -512,12 +512,86 @@ body {
     color: var(--crimson);
 }
 
+.section-lede {
+    font-size: 16px;
+    color: var(--ink-3);
+    margin: var(--s2) 0 0;
+}
+
+/* The highlights sit in a grid of equal rows rather than the cascade, so a
+   row's covers, bylines and titles line up. Titles and summaries are capped
+   a little shorter than elsewhere so one long card does not set the height
+   of its whole row. */
+.post-list.is-grid > .post-card .post-card-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.post-list.is-grid > .post-card.has-cover .post-card-summary {
+    -webkit-line-clamp: 3;
+}
+
+/* A highlight without a cover shows its summary here instead, as a pull
+   quote in the same 16:9 box, so it keeps its row's line. */
+.post-card-quote {
+    position: relative;
+    display: flex;
+    align-items: center;
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    padding: 18px 26px 18px 44px;
+    background-color: var(--crimson-050);
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 16.5px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-2);
+}
+
+.post-card-quote::before {
+    content: "\201C";
+    position: absolute;
+    top: 6px;
+    left: 14px;
+    font-size: 56px;
+    font-style: normal;
+    line-height: 1;
+    color: var(--crimson-200);
+}
+
+.post-card-quote > span {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
 /* Under each group, the way on to the rest of that topic's posts. */
 .highlight-section .read-more {
     margin: var(--s4) 0 0;
     text-align: right;
     font-size: 15px;
     font-weight: 600;
+}
+
+/* The way to the publishing guide, at the foot of the front page: a quiet
+   note rather than a section of its own. */
+.publish-note {
+    margin: var(--s7) 0 0;
+    padding: 14px 18px;
+    background-color: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-left: 3px solid var(--crimson);
+    border-radius: var(--r);
+    font-size: 15.5px;
+    color: var(--ink-2);
+}
+
+.publish-note strong {
+    color: var(--ink);
+    margin-right: var(--s1);
 }
 
 /* ------------------------------------------------------------

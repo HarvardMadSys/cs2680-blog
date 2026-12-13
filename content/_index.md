@@ -3,6 +3,8 @@ title: "CS2680 Student Blog"
 # The posts the front page's Highlight section shows, in this order. They
 # are grouped by topic, and the topics appear in the order of their first
 # post here. Each is a page path; a path that names no page fails the build.
+# The final projects are ordered by a review score (question, artifact,
+# evidence, figures, honesty, writing), highest first.
 highlights:
   - /2026/assignment5/zoejingyiliu
   - /2026/assignment5/jiayicoraguo
@@ -13,24 +15,20 @@ highlights:
   - /2026/assignment5/zhuohanwang
   - /2026/assignment5/tianyu-wu
   - /2026/assignment5/sebastianattlan
-  - /2026/assignment5/alexander-aghili
-  - /2026/project/alexanderaghili
-  - /2026/project/yidebian
-  - /2026/project/dennycao
-  - /2026/project/gilharari
-  - /2026/project/djordjeivanovic
-  - /2026/project/matthiasjammot
-  - /2026/project/riteshkanchi
-  - /2026/project/zoejingyiliu
-  - /2026/project/jacquelinepan
-  - /2026/project/nathanalam
-  - /2026/project/vihaan-gupta
   - /2026/project/davinjeong
-  - /2026/project/chuqingqiao
-  - /2026/project/liuyixinshao
-  - /2026/project/felixwang
-  - /2026/project/lixuanwei
+  - /2026/project/matthiasjammot
+  - /2026/project/jacquelinepan
   - /2026/project/sebastianattlan
+  - /2026/project/yidebian
+  - /2026/project/riteshkanchi
+  - /2026/project/djordjeivanovic
+  - /2026/project/zoejingyiliu
+  - /2026/project/felixwang
+  - /2026/project/chuqingqiao
+  - /2026/project/alexanderaghili
+  - /2026/project/lixuanwei
+  - /2026/project/gilharari
+  - /2026/project/nathanalam
 ---
 
 Student blog posts on optimizing LLM agent systems.

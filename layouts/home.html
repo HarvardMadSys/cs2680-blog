@@ -22,6 +22,7 @@
 <div class="section">
   <h1>Topics</h1>
   {{ partial "assignment-tiles.html" . }}
+  {{ partial "browse-links.html" . }}
 </div>
 {{- end }}
 
@@ -45,8 +46,8 @@
 {{- with $posts }}
 <div class="section{{ if $highlights }} highlight-section{{ end }}">
   <h1>{{ if $highlights }}Highlight{{ else }}Latest posts{{ end }}</h1>
-  {{ partial "browse-links.html" . }}
   {{- if $highlights }}
+  <p class="section-lede">A selection of this term's posts, grouped by topic.</p>
   {{/* One group per topic, in the order each topic first appears in the
        list, each under a heading that links to the topic's own page. */}}
   {{- $topics := slice }}
@@ -60,21 +61,25 @@
   {{- range $topics }}
   {{- $topic := . }}
   <h2 class="list-heading"><a href="{{ .RelPermalink }}">{{ or .Params.label .Title }}</a></h2>
-  <div class="post-list">
+  {{/* A grid of equal rows rather than the cascade: nearly every highlight
+       has a cover, and aligned rows read as a curated set. A post without a
+       cover shows its summary as a pull quote in the cover's place. */}}
+  <div class="post-list is-grid">
     {{- range $highlights }}{{ if eq .Parent.Path $topic.Path }}
-    {{ partial "post-card.html" . }}
+    {{ partial "post-card.html" (dict "page" . "quote" true) }}
     {{- end }}{{ end }}
   </div>
   <p class="read-more"><a href="{{ .RelPermalink }}">Read more: all {{ len .RegularPages }} {{ or .Params.label .Title }} posts &rarr;</a></p>
   {{- end }}
   {{- else }}
+  {{ partial "browse-links.html" . }}
   <div class="post-list" id="post-list">
     {{- range . }}
     {{ partial "post-card.html" . }}
     {{- end }}
   </div>
-  {{- end }}
   {{ partial "post-cascade.html" . }}
+  {{- end }}
 </div>
 {{- end }}
 
@@ -90,11 +95,9 @@
 {{- end }}
 
 {{- with .Site.GetPage "/publish" }}
-<div class="section">
-  <h1>Publishing your post</h1>
-  <p>
-    See <a href="{{ .RelPermalink }}">publishing guide</a> for the instructions.
-  </p>
-</div>
+<aside class="publish-note">
+  <strong>Writing a post?</strong>
+  The <a href="{{ .RelPermalink }}">publishing guide</a> explains how to add yours.
+</aside>
 {{- end }}
 {{ end }}
