@@ -15,7 +15,6 @@ highlights:
   - /2026/assignment5/zhuohanwang
   - /2026/assignment5/tianyu-wu
   - /2026/assignment5/sebastianattlan
-  - /2026/assignment5/alexander-aghili
   - /2026/project/davinjeong
   - /2026/project/matthiasjammot
   - /2026/project/jacquelinepan
