@@ -65,6 +65,7 @@
     {{ partial "post-card.html" . }}
     {{- end }}{{ end }}
   </div>
+  <p class="read-more"><a href="{{ .RelPermalink }}">Read more: all {{ len .RegularPages }} {{ or .Params.label .Title }} posts &rarr;</a></p>
   {{- end }}
   {{- else }}
   <div class="post-list" id="post-list">

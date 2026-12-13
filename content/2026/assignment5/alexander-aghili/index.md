@@ -6,6 +6,8 @@ summary: "What four assignments taught me about debugging agents, spending compu
 tags: ["agent-design", "testing", "observability", "serving"]
 toc: true
 draft: false
+cover: "reasoning-tail.svg"
+coverInBody: true
 ---
 
 I used a coding agent to help build my own agent across these assignments. It wrote most of the implementation and helped me run experiments and work through the results.

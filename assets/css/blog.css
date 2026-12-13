@@ -512,6 +512,14 @@ body {
     color: var(--crimson);
 }
 
+/* Under each group, the way on to the rest of that topic's posts. */
+.highlight-section .read-more {
+    margin: var(--s4) 0 0;
+    text-align: right;
+    font-size: 15px;
+    font-weight: 600;
+}
+
 /* ------------------------------------------------------------
    Post list
    Eighty posts to an assignment, so a card is compact: one line
