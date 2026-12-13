@@ -25,20 +25,29 @@
 </div>
 {{- end }}
 
-{{/* Newest posts across every offering, so the front page stays current
-     without anyone editing it. */}}
-{{- $posts := slice }}
+{{/* The posts chosen in content/_index.md's `highlights`, in that order.
+     Without that list, the newest posts across every offering, so the front
+     page stays current without anyone editing it. */}}
+{{- $highlights := slice }}
+{{- range .Params.highlights }}
+{{- with site.GetPage . }}{{ $highlights = $highlights | append . }}
+{{- else }}{{ errorf "content/_index.md: highlight %q names no page" . }}{{ end }}
+{{- end }}
+{{- $posts := $highlights }}
+{{- if not $highlights }}
 {{- range $offerings }}
 {{- range .Sections }}
 {{- if ne .Params.assignment nil }}{{ $posts = $posts | append .RegularPages }}{{ end }}
 {{- end }}
 {{- end }}
+{{- $posts = first 12 (sort $posts "Date" "desc") }}
+{{- end }}
 {{- with $posts }}
 <div class="section">
-  <h1>Highlight</h1>
+  <h1>{{ if $highlights }}Highlight{{ else }}Latest posts{{ end }}</h1>
   {{ partial "browse-links.html" . }}
   <div class="post-list" id="post-list">
-    {{- range first 12 (sort . "Date" "desc") }}
+    {{- range . }}
     {{ partial "post-card.html" . }}
     {{- end }}
   </div>
