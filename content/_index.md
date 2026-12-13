@@ -6,6 +6,10 @@ title: "CS2680 Student Blog"
 # The final projects are ordered by a review score (question, artifact,
 # evidence, figures, honesty, writing), highest first.
 highlights:
+  - /2026/assignment1/agentic-coding-lessons
+  - /2026/assignment1/top-designs
+  - /2026/assignment1/raulromero
+  - /2026/assignment1/why-bash
   - /2026/assignment5/zoejingyiliu
   - /2026/assignment5/jiayicoraguo
   - /2026/assignment5/sijiazhao
@@ -29,10 +33,6 @@ highlights:
   - /2026/project/lixuanwei
   - /2026/project/gilharari
   - /2026/project/nathanalam
-  - /2026/assignment1/agentic-coding-lessons
-  - /2026/assignment1/top-designs
-  - /2026/assignment1/raulromero
-  - /2026/assignment1/why-bash
 ---
 
 Student blog posts on optimizing LLM agent systems.
