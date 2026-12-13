@@ -1,8 +1,17 @@
 ---
 title: "CS2680 Student Blog"
-# The posts the front page's Highlight section shows, in this order. Each is
-# a page path; a path that names no page fails the build.
+# The posts the front page's Highlight section shows, in this order. They
+# are grouped by topic, and the topics appear in the order of their first
+# post here. Each is a page path; a path that names no page fails the build.
 highlights:
+  - /2026/assignment5/zoejingyiliu
+  - /2026/assignment5/jiayicoraguo
+  - /2026/assignment5/sijiazhao
+  - /2026/assignment5/Tella-Rajashekhar-Reddy
+  - /2026/assignment5/eliastrapp
+  - /2026/assignment5/felixwang
+  - /2026/assignment5/zhuohanwang
+  - /2026/assignment5/tianyu-wu
   - /2026/project/alexanderaghili
   - /2026/project/yidebian
   - /2026/project/dennycao
@@ -19,17 +28,7 @@ highlights:
   - /2026/project/liuyixinshao
   - /2026/project/felixwang
   - /2026/project/lixuanwei
-  - /2026/project/aisha-ahmed
-  - /2026/project/advikarananthkumar
   - /2026/project/sebastianattlan
-  - /2026/assignment5/zoejingyiliu
-  - /2026/assignment5/jiayicoraguo
-  - /2026/assignment5/sijiazhao
-  - /2026/assignment5/Tella-Rajashekhar-Reddy
-  - /2026/assignment5/eliastrapp
-  - /2026/assignment5/felixwang
-  - /2026/assignment5/zhuohanwang
-  - /2026/assignment5/tianyu-wu
 ---
 
 Student blog posts on optimizing LLM agent systems.
