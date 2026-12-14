@@ -5,6 +5,8 @@ authors: ["Haoxuan Tang"]
 summary: "A 35B open model on one lab GPU, given tested assay tools, beat the same model writing plain Python on fresh scRNA and imaging data in a pre-registered round, after failing the first one. A frontier model in a sandbox still names cell types better."
 tags: ["agent-design", "evaluation", "local-models", "biology"]
 kicker: "Final project · Haoxuan Tang"
+cover: "cover.webp"
+coverAlt: "A flow cytometry gate plot from the app, with the CD4+ gate at 62.8%. An arrow links the gate to the citation the model writes, [[flow/metric/pct_cd4_of_cd3/m1]], and the report shows it as: CD4+ cells were 62.8% of CD3+ cells. A sentence where the model typed about 65% is rejected because no tool stored 65%."
 draft: false
 ---
 
