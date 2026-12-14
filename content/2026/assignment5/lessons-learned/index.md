@@ -4,8 +4,11 @@ date: 2026-12-13
 authors: ["cs2680-staff"]
 summary: "A summary of the 63 Assignment 5 posts. The system around the model decided scores more than the model or the prompt: measure noise first, size concurrency to the KV cache, give the agent facts and hard checks, and stop doomed work early."
 tags: ["agent-design", "evaluation", "serving", "caching", "testing"]
-draft: true
+draft: false
 toc: true
+cover: "cover.webp"
+coverAlt: "Sixty-three small post cards, threaded into a notebook that shows cache hit rates rising and six icons for the lessons: noise, testing the tests, GPU memory, speed versus time, a simple checked loop, and a compass."
+coverCaption: "Sixty-three posts, six lessons. Illustration drawn for this post."
 ---
 
 ## Overview

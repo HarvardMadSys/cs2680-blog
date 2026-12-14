@@ -10,6 +10,7 @@ highlights:
   - /2026/assignment1/top-designs
   - /2026/assignment1/raulromero
   - /2026/assignment1/why-bash
+  - /2026/assignment5/lessons-learned
   - /2026/assignment5/zoejingyiliu
   - /2026/assignment5/jiayicoraguo
   - /2026/assignment5/sijiazhao
